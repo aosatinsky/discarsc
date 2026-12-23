@@ -41,6 +41,13 @@ const negocio = () => ({
   sameAs: NEGOCIO.redes,
 });
 
+export interface Articulo {
+  titulo: string;
+  /** Fechas en formato AAAA-MM-DD */
+  publicado: string;
+  modificado: string;
+}
+
 interface Opciones {
   url: string;
   nombre?: string;
@@ -48,10 +55,25 @@ interface Opciones {
   servicio?: Solucion;
   tipo?: "AboutPage";
   cobertura?: { servicio: string; provincias: string[] };
+  seccion?: { slug: string; nombre: string };
+  articulo?: Articulo;
+  imagen: string;
+  descripcion: string;
 }
 
 /** Datos estructurados (schema.org) de cada página. */
-export const esquema = ({ url, nombre, preguntas = [], servicio, tipo, cobertura }: Opciones) => {
+export const esquema = ({
+  url,
+  nombre,
+  preguntas = [],
+  servicio,
+  tipo,
+  cobertura,
+  seccion,
+  articulo,
+  imagen,
+  descripcion,
+}: Opciones) => {
   const grafo: object[] = [negocio()];
   if (tipo) grafo.push({ "@type": tipo, name: nombre, url, mainEntity: { "@id": LOCAL } });
   if (servicio)
@@ -72,6 +94,19 @@ export const esquema = ({ url, nombre, preguntas = [], servicio, tipo, cobertura
       areaServed: cobertura.provincias.map((name) => ({ "@type": "State", name: `${name}, Argentina` })),
       url,
     });
+  if (articulo)
+    grafo.push({
+      "@type": "BlogPosting",
+      headline: articulo.titulo,
+      description: descripcion,
+      image: imagen,
+      datePublished: articulo.publicado,
+      dateModified: articulo.modificado,
+      inLanguage: "es-AR",
+      author: { "@id": LOCAL },
+      publisher: { "@id": LOCAL },
+      mainEntityOfPage: url,
+    });
   if (preguntas.length)
     grafo.push({
       "@type": "FAQPage",
@@ -85,9 +120,10 @@ export const esquema = ({ url, nombre, preguntas = [], servicio, tipo, cobertura
     grafo.push({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: `${NEGOCIO.url}/` },
-        { "@type": "ListItem", position: 2, name: nombre, item: url },
-      ],
+        { name: "Inicio", item: `${NEGOCIO.url}/` },
+        ...(seccion ? [{ name: seccion.nombre, item: `${NEGOCIO.url}/${seccion.slug}/` }] : []),
+        { name: nombre, item: url },
+      ].map((p, i) => ({ "@type": "ListItem", position: i + 1, ...p })),
     });
   return JSON.stringify({ "@context": "https://schema.org", "@graph": grafo }).replaceAll("</", "<\\/");
 };

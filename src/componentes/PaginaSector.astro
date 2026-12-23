@@ -1,6 +1,7 @@
 ---
 import ArmarConsulta from "./ArmarConsulta.astro";
 import BotonWhatsApp from "./BotonWhatsApp.astro";
+import Guias from "./Guias.astro";
 import Migas from "./Migas.astro";
 import Opciones from "./Opciones.astro";
 import Preguntas from "./Preguntas.astro";
@@ -57,3 +58,4 @@ const { sector: s } = Astro.props;
   </div>
 </section>
 <Preguntas lista={s.preguntas} />
+<Guias titulo="Guías para decidir mejor" pagina={s.slug} />

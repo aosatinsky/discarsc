@@ -1,8 +1,10 @@
 ---
+import { ruta } from "../util/enlaces";
 interface Props {
   nombre: string;
+  seccion?: { slug: string; nombre: string };
 }
-const { nombre } = Astro.props;
+const { nombre, seccion } = Astro.props;
 ---
 
 <nav class="mig" aria-label="Camino">
@@ -11,6 +13,11 @@ const { nombre } = Astro.props;
       <li>
         <a href="/">Inicio</a>
       </li>
+      {seccion && (
+        <li>
+          <a href={ruta(seccion.slug)}>{seccion.nombre}</a>
+        </li>
+      )}
       <li aria-current="page">{nombre}</li>
     </ol>
   </div>

@@ -1,0 +1,110 @@
+---
+// Una página por cada nota de src/contenido/blog/.
+import { render } from "astro:content";
+import BotonWhatsApp from "../../componentes/BotonWhatsApp.astro";
+import Migas from "../../componentes/Migas.astro";
+import Preguntas from "../../componentes/Preguntas.astro";
+import TarjetaNota from "../../componentes/TarjetaNota.astro";
+import Ventana from "../../componentes/Ventana.astro";
+import { BLOG } from "../../datos/blog";
+import Base from "../../layouts/Base.astro";
+import { diaISO, fechaLarga, minutos, notas, revisada, seguirLeyendo, type Nota } from "../../util/blog";
+import { enFrase, pagina, ruta } from "../../util/enlaces";
+
+export const getStaticPaths = async () =>
+  (await notas()).map((nota) => ({ params: { slug: nota.id }, props: { nota } }));
+interface Props {
+  nota: Nota;
+}
+const { nota } = Astro.props;
+const n = nota.data;
+const { Content, headings } = await render(nota);
+const servicio = pagina(n.paginas[0]);
+---
+
+<Base
+  seo={{ titulo: n.tituloGoogle, descripcion: n.descripcion }}
+  nombre={n.titulo}
+  seccion={BLOG}
+  preguntas={n.preguntas}
+  articulo={{ titulo: n.titulo, publicado: diaISO(n.fecha), modificado: diaISO(revisada(nota)) }}
+>
+  <Migas nombre={n.titulo} seccion={BLOG} />
+  <article>
+    <header class="s int nota-cab">
+      <div class="w dos">
+        <div>
+          <h1>{n.titulo}</h1>
+          <p class="baj">{n.bajada}</p>
+          <p class="n">
+            Discar, <time datetime={diaISO(revisada(nota))}>{fechaLarga(revisada(nota))}</time>. Se lee en{" "}
+            {minutos(nota)} min.
+          </p>
+        </div>
+        <Ventana imagen={{ foto: n.foto }} prioridad />
+      </div>
+    </header>
+    <div class="s resp">
+      <div class="w nota-cuerpo">
+        <nav aria-label="En esta guía">
+          <h2>En esta guía</h2>
+          <ol>
+            {headings
+              .filter((h) => h.depth === 2)
+              .map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+          </ol>
+        </nav>
+        <div class="prosa">
+          <p class="corta">
+            <strong>En pocas palabras.</strong> {n.respuesta}
+          </p>
+          <Content />
+          {n.fuentes.length > 0 && (
+            <>
+              <h2>Fuentes</h2>
+              <ul>
+                {n.fuentes.map((f) => (
+                  <li>
+                    <a href={f.url} rel="noopener">
+                      {f.nombre}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </article>
+  <section class="s rojo">
+    <div class="w">
+      <h2>¿Lo vemos juntos?</h2>
+      <p class="baj">
+        Contanos tu caso por WhatsApp o vení a Córdoba 429, San Miguel de Tucumán. Te decimos qué conviene antes de que
+        gastes.
+      </p>
+      <div class="fila">
+        <BotonWhatsApp mensaje={n.mensaje} clase="d-boton--blanco" />
+        <a class="d-boton d-boton--carbon" href={ruta(servicio.slug)}>
+          Ver {enFrase(servicio.nombre)}
+        </a>
+      </div>
+    </div>
+  </section>
+  {n.preguntas.length > 0 && <Preguntas lista={n.preguntas} />}
+  <section class="s nieb">
+    <div class="w">
+      <h2>Seguí leyendo</h2>
+      <div class="notas">
+        {(await seguirLeyendo(nota)).map((otra) => (
+          <TarjetaNota nota={otra} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

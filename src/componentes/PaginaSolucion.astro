@@ -2,6 +2,7 @@
 import BotonWhatsApp from "./BotonWhatsApp.astro";
 import ComoTrabajamos from "./ComoTrabajamos.astro";
 import Ejemplos from "./Ejemplos.astro";
+import Guias from "./Guias.astro";
 import Migas from "./Migas.astro";
 import Opciones from "./Opciones.astro";
 import Preguntas from "./Preguntas.astro";
@@ -37,6 +38,7 @@ const { solucion: s } = Astro.props;
 <Ejemplos solucion={s} />
 <ComoTrabajamos />
 <Preguntas lista={s.preguntas} />
+<Guias titulo="Guías para decidir mejor" pagina={s.slug} />
 <section class="s nieb">
   <div class="w">
     <h2>Suele ir de la mano con</h2>

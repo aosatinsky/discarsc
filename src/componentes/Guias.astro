@@ -1,0 +1,31 @@
+---
+// Franja con notas del blog. En una página de servicio o de sector muestra solo las suyas.
+import TarjetaNota from "./TarjetaNota.astro";
+import { notasPara } from "../util/blog";
+interface Props {
+  titulo: string;
+  pagina?: string;
+}
+const { titulo, pagina } = Astro.props;
+const lista = await notasPara(pagina);
+---
+
+{lista.length > 0 && (
+  <section class="s">
+    <div class="w">
+      <h2>{titulo}</h2>
+      <div class="notas">
+        {lista.map((nota) => (
+          <TarjetaNota nota={nota} />
+        ))}
+      </div>
+      {!pagina && (
+        <div class="fila">
+          <a class="d-boton d-boton--carbon" href="/blog/">
+            Ver todas las guías
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+)}

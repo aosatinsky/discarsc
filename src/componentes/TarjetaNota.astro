@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { minutos, rutaNota, type Nota } from "../util/blog";
+interface Props {
+  nota: Nota;
+}
+const { nota } = Astro.props;
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../assets/fotos/*.webp", { eager: true });
+const foto = fotos[`../assets/fotos/${nota.data.foto}.webp`]?.default;
+if (!foto) throw new Error(`Falta src/assets/fotos/${nota.data.foto}.webp`);
+---
+
+<a class="nota" href={rutaNota(nota)}>
+  <Image src={foto} alt="" widths={[480, 800, 1300]} sizes="(max-width: 860px) 92vw, 570px" loading="lazy" />
+  <div class="nota__t">
+    <h3>{nota.data.titulo}</h3>
+    <p>{nota.data.bajada}</p>
+    <span class="d-ir">Leer en {minutos(nota)} min</span>
+  </div>
+</a>

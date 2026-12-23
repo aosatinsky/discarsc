@@ -4,11 +4,12 @@ import "../estilos/componentes.css";
 import "../estilos/sitio.css";
 import "../estilos/nosotros.css";
 import "../estilos/payway.css";
+import "../estilos/blog.css";
 import Cabecera from "../componentes/Cabecera.astro";
 import Pie from "../componentes/Pie.astro";
 import WhatsAppFlotante from "../componentes/WhatsAppFlotante.astro";
 import type { Pregunta, Solucion } from "../datos/tipos";
-import { esquema } from "../util/esquema";
+import { esquema, type Articulo } from "../util/esquema";
 interface Props {
   seo: { titulo: string; descripcion: string };
   /** Nombre para las migas de pan. Se omite en la portada. */
@@ -16,14 +17,18 @@ interface Props {
   preguntas?: Pregunta[];
   servicio?: Solucion;
   noindex?: boolean;
+  /** Página de la que cuelga esta, para las migas de pan. */
+  seccion?: { slug: string; nombre: string };
+  /** Solo en las notas del blog. */
+  articulo?: Articulo;
   tipo?: "AboutPage";
   /** Servicio con cobertura propia, distinta de la del resto del negocio. */
   cobertura?: { servicio: string; provincias: string[] };
 }
-const { seo, nombre, preguntas, servicio, noindex, tipo, cobertura } = Astro.props;
+const { seo, nombre, preguntas, servicio, noindex, tipo, cobertura, seccion, articulo } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 // Se generan con herramientas/compartir.mjs
-const slug = Astro.url.pathname.replaceAll("/", "");
+const slug = Astro.url.pathname.replace(/^\/|\/$/g, "");
 const imagen = new URL(`/compartir/${noindex || !slug ? "inicio" : slug}.jpg`, Astro.site).href;
 ---
 
@@ -35,7 +40,9 @@ const imagen = new URL(`/compartir/${noindex || !slug ? "inicio" : slug}.jpg`, A
     <title>{seo.titulo}</title>
     <meta name="description" content={seo.descripcion} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={articulo ? "article" : "website"} />
+    {articulo && <meta property="article:published_time" content={articulo.publicado} />}
+    {articulo && <meta property="article:modified_time" content={articulo.modificado} />}
     <meta property="og:site_name" content="Discar" />
     <meta property="og:title" content={seo.titulo} />
     <meta property="og:description" content={seo.descripcion} />
@@ -54,7 +61,18 @@ const imagen = new URL(`/compartir/${noindex || !slug ? "inicio" : slug}.jpg`, A
       <script
         is:inline
         type="application/ld+json"
-        set:html={esquema({ url, nombre, preguntas, servicio, tipo, cobertura })}
+        set:html={esquema({
+          url,
+          nombre,
+          preguntas,
+          servicio,
+          tipo,
+          cobertura,
+          seccion,
+          articulo,
+          imagen,
+          descripcion: seo.descripcion,
+        })}
       />
     )}
   </head>

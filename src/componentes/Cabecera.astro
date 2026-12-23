@@ -10,9 +10,11 @@ const MENU = [
   ["soporte-tecnico", "Soporte"],
   ["payway", "Payway"],
   ["quienes-somos", "Nosotros"],
+  ["blog", "Blog"],
   ["contacto", "Contacto"],
 ];
-const aca = (slug: string) => (actual === ruta(slug) ? "page" : undefined);
+const aca = (slug: string) =>
+  actual === ruta(slug) ? "page" : slug === "blog" && actual.startsWith("/blog/") ? "true" : undefined;
 ---
 
 <header class="cab">

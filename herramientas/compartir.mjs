@@ -2,7 +2,8 @@
 // por WhatsApp, Facebook o X. Se corre a mano cuando cambia un título o una foto:
 //   npm run build && npx serve dist -l 4400    (en otra terminal)
 //   npx -y -p playwright node herramientas/compartir.mjs
-import { readFileSync } from "node:fs";
+// Para generar solo algunas: SOLO=blog node herramientas/compartir.mjs
+import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -17,7 +18,10 @@ const PIE = { payway: "Tucumán, Salta, Jujuy, Catamarca y La Rioja" };
 const EQUIPO = { productos: "inalambrico", contacto: "telefono" };
 
 const mapa = await (await fetch(`${BASE}/sitemap.xml`)).text();
-const slugs = [...mapa.matchAll(/<loc>https:\/\/[^/]+\/([^<]*?)\/?<\/loc>/g)].map((m) => m[1]);
+const slugs = [...mapa.matchAll(/<loc>https:\/\/[^/]+\/([^<]*?)\/?<\/loc>/g)]
+  .map((m) => m[1])
+  .filter((s) => !process.env.SOLO || s.startsWith(process.env.SOLO));
+mkdirSync(new URL("../public/compartir/blog", import.meta.url), { recursive: true });
 const nav = await chromium.launch();
 const ctx = await nav.newContext({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce" });
 

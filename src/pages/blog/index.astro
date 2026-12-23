@@ -1,0 +1,32 @@
+---
+import Migas from "../../componentes/Migas.astro";
+import TarjetaNota from "../../componentes/TarjetaNota.astro";
+import BotonWhatsApp from "../../componentes/BotonWhatsApp.astro";
+import { BLOG } from "../../datos/blog";
+import Base from "../../layouts/Base.astro";
+import { notas } from "../../util/blog";
+---
+
+<Base seo={BLOG.seo} nombre={BLOG.nombre}>
+  <Migas nombre={BLOG.nombre} />
+  <section class="s int">
+    <div class="w">
+      <h1>{BLOG.h1}</h1>
+      <p class="baj">{BLOG.bajada}</p>
+      <div class="notas">
+        {(await notas()).map((nota) => (
+          <TarjetaNota nota={nota} />
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="s rojo">
+    <div class="w">
+      <h2>¿Tu duda no está acá?</h2>
+      <p class="baj">Mandanos una foto o contanos el caso por WhatsApp y te decimos qué conviene.</p>
+      <div class="fila">
+        <BotonWhatsApp mensaje="Hola Discar, tengo una duda: " clase="d-boton--blanco" texto="Preguntanos" />
+      </div>
+    </div>
+  </section>
+</Base>

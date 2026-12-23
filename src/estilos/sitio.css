@@ -205,7 +205,7 @@ img {
   color: var(--carbon);
   cursor: pointer;
 }
-@media (max-width: 1060px) {
+@media (max-width: 1200px) {
   .bm {
     display: block;
   }

@@ -40,6 +40,16 @@ Al cambiar textos, actualizá la fecha `ACTUALIZADO` en `src/datos/negocio.ts`.
 | `npm run build`  | Genera el sitio en `dist/`        |
 | `npm run deploy` | Compila y despliega en Cloudflare |
 
+### Blog
+
+Cada nota es un archivo `.md` en `src/contenido/blog/`; el nombre del archivo es su dirección. Para sumar una, copiá otra y cambiá los datos de arriba. Si falta alguno o un título se pasa de largo, la compilación falla y dice cuál (`src/content.config.ts`).
+
+- `paginas` son las páginas del sitio donde aparece la nota; la primera es el servicio que se ofrece al final.
+- `respuesta` es lo que suelen citar Google y las IA: que conteste la pregunta en dos o tres frases.
+- Si cambiás algo de fondo, agregá `actualizado: AAAA-MM-DD`.
+- Los datos legales y técnicos llevan su fuente en `fuentes`.
+- Después generá su imagen: `SOLO=blog node herramientas/compartir.mjs`.
+
 ### Imágenes para compartir
 
 Lo que se ve al mandar un enlace por WhatsApp está en `public/compartir/`, una imagen por página. Si cambia un título o una foto, o se suma una página, se regeneran con `herramientas/compartir.mjs` (las instrucciones están adentro del archivo).
