@@ -100,7 +100,7 @@ export const RECORRIDO = [
     enlace: "Ver redes y wifi",
   },
   {
-    equipo: "posnet",
+    equipo: "payway",
     tono: "niebla",
     titulo: "Y el negocio cobra",
     texto: "Somos representantes de Payway en Tucumán: tarjeta, QR y sin contacto.",

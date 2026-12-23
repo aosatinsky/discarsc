@@ -1,0 +1,10 @@
+---
+// Logo oficial de Payway. No cambiarle el color, la proporción ni ponerlo sobre rojo:
+// Payway solo permite usar material aprobado y respetando sus reglas de marca.
+interface Props {
+  ancho?: number;
+}
+const { ancho = 220 } = Astro.props;
+---
+
+<img class="pw-logo" src="/img/payway/logo.svg" alt="Payway" width={ancho} height={Math.round(ancho * 0.166)} />

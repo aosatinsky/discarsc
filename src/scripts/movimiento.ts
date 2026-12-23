@@ -69,7 +69,9 @@ export function movimiento() {
       const salida = Math.max(0, q);
       const e = suave(entrada);
       const sube = angosta ? Math.max(0, -q) * 7 : -q * 7;
-      imagen.style.transform = `translate3d(0,${sube.toFixed(2)}vh,0) rotate(${(q * 13).toFixed(2)}deg) scale(${(0.8 + e * 0.2 + salida * 0.07).toFixed(3)})`;
+      // El material oficial de otras marcas (data-quieta) no se gira ni se deforma.
+      if (!("quieta" in imagen.dataset))
+        imagen.style.transform = `translate3d(0,${sube.toFixed(2)}vh,0) rotate(${(q * 13).toFixed(2)}deg) scale(${(0.8 + e * 0.2 + salida * 0.07).toFixed(3)})`;
       ondas.style.transform = `translate(-50%,-50%) scale(${(0.55 + e * 0.45 + salida * 0.28).toFixed(3)}) rotate(${(q * 10).toFixed(2)}deg)`;
       texto.style.transform = `translate3d(0,${((1 - e) * 54 - salida * (angosta ? 8 : 34)).toFixed(1)}px,0)`;
     });

@@ -26,9 +26,17 @@ await Promise.all(
     await p.goto(`${BASE}/${slug ? `${slug}/` : ""}`);
     await p.evaluate(
       ({ logo, titulo, equipo }) => {
-        const dibujo = document.querySelector("main .edi, main .treinta, main .d-ventana")?.cloneNode(true);
+        const dibujo = document
+          .querySelector("main .edi, main .treinta, main .d-ventana, main .pw-hero .pw-logo")
+          ?.cloneNode(true);
         const texto = titulo ?? document.querySelector("h1").textContent.trim();
-        const clase = dibujo?.classList.contains("edi") ? "e" : dibujo?.classList.contains("treinta") ? "t" : "v";
+        const clase = dibujo?.classList.contains("edi")
+          ? "e"
+          : dibujo?.classList.contains("treinta")
+            ? "t"
+            : dibujo?.classList.contains("pw-logo")
+              ? "p"
+              : "v";
         document.body.innerHTML = `<style>
           body{margin:0;width:1200px;height:630px;overflow:hidden;background:#e4312a!important;color:#fff!important;position:relative}
           .lo{position:absolute;left:56px;top:50px;width:430px}.lo svg{display:block;width:100%;height:auto}
@@ -40,6 +48,7 @@ await Promise.all(
           .fi.v .d-ventana__d:not(.foto){background:#fff}.fi .d-ventana .sale{transform:none!important}
           .fi.e .edi{position:absolute;left:26px;top:36px;width:440px;max-width:none;margin:0}
           .fi.t .treinta{position:absolute;left:-40px;top:178px;width:560px}
+          .fi.p{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px}.fi.p img:first-child{width:320px}
           .suelto{position:absolute;left:30px;top:66px;width:440px;height:498px;background:#fff;border-radius:0 249px 249px 0}
           .suelto img{position:absolute;left:8%;top:8%;width:76%;height:84%;object-fit:contain}
         </style><div class="lo">${logo}</div><div class="ti"><h1></h1></div><p class="di">Córdoba 429, San Miguel de Tucumán</p><div class="fi ${clase}"></div>`;
@@ -47,6 +56,8 @@ await Promise.all(
         h1.textContent = texto;
         const fi = document.querySelector(".fi");
         if (equipo || !dibujo) fi.innerHTML = `<div class="suelto"><img src="/img/o-${equipo ?? "camara"}.webp"></div>`;
+        else if (clase === "p")
+          fi.innerHTML = `<img src="/img/payway/logo.svg"><img class="pw-foto" src="/img/payway/terminal.webp">`;
         else fi.append(dibujo);
         for (let t = 82; t > 44 && (h1.offsetHeight > 340 || h1.scrollWidth > 612); t -= 2)
           h1.style.setProperty("font-size", `${t}px`, "important");

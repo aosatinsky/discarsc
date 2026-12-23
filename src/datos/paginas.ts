@@ -96,41 +96,30 @@ export const PAYWAY = {
   icono: "posnet",
   corta: "Tarjeta, QR y sin contacto, con soporte acá en Tucumán.",
   seo: {
-    titulo: "Payway en Tucumán: posnet para tu comercio | Discar",
+    titulo: "Payway en Tucumán: terminales para tu comercio | Discar",
     descripcion:
       "Somos representantes de Payway en Tucumán. Alta y soporte de tu terminal para cobrar con tarjeta, QR y sin contacto.",
   },
-  h1: "Payway en Tucumán: cobrá con tarjeta y QR",
+  h1: "Tu terminal Payway, en Tucumán",
   respuesta: {
-    pregunta: "¿Cómo conseguir un posnet Payway en Tucumán?",
+    pregunta: "¿Cómo conseguir una terminal Payway en Tucumán?",
     texto:
       "Discar es representante de Payway en Tucumán. Podés pedir la terminal para tu comercio en Córdoba 429, San Miguel de Tucumán, o por WhatsApp al 381 593-8628. Con ella cobrás con débito, crédito, QR y pagos sin contacto, y tenés soporte local.",
   },
+  // Datos publicados por Payway en payway.com.ar/terminales-punto-venta
+  terminal: [
+    { titulo: "Inalámbrica", texto: "La llevás a la mesa o al mostrador." },
+    { titulo: "Wifi, Bluetooth y 4G", texto: "Con los datos móviles incluidos." },
+    { titulo: "Pantalla de 5 pulgadas", texto: "Con sistema Android, como un celular." },
+    { titulo: "Batería de larga duración", texto: "Para trabajar sin estar enchufado." },
+  ],
   incluye: [
-    {
-      titulo: "Tarjetas",
-      texto: "Débito y crédito de las principales marcas.",
-    },
-    {
-      titulo: "QR",
-      texto: "Tus clientes pagan con su billetera digital.",
-    },
-    {
-      titulo: "Sin contacto",
-      texto: "Con tarjeta, celular o reloj.",
-    },
-    {
-      titulo: "Control de ventas",
-      texto: "Consultás los movimientos desde la aplicación o la web.",
-    },
-    {
-      titulo: "Alta",
-      texto: "Te decimos qué documentación hace falta.",
-    },
-    {
-      titulo: "Soporte",
-      texto: "Si la terminal falla, nos escribís a nosotros.",
-    },
+    { titulo: "Tarjetas", texto: "Débito y crédito de las principales marcas." },
+    { titulo: "QR", texto: "Tus clientes pagan con su billetera digital." },
+    { titulo: "Sin contacto", texto: "Con tarjeta, celular o reloj." },
+    { titulo: "Cuotas", texto: "Con los planes que ofrece Payway." },
+    { titulo: "Control de ventas", texto: "Consultás los movimientos en Mi Payway." },
+    { titulo: "Alta", texto: "Te decimos qué documentación hace falta." },
   ],
   preguntas: [
     {
@@ -138,12 +127,18 @@ export const PAYWAY = {
       respuesta: "No. Discar es una empresa tucumana que actúa como representante de Payway en la provincia.",
     },
     {
+      pregunta: "¿Es lo mismo que un posnet?",
+      respuesta:
+        "Cumple la misma función: cobrar con tarjeta. Mucha gente le dice posnet a cualquier terminal, pero Posnet es otra marca. Nosotros trabajamos con las terminales de Payway.",
+    },
+    {
       pregunta: "¿Qué costos y plazos tiene?",
       respuesta: "Dependen del plan y del rubro. Escribinos y te pasamos las condiciones vigentes.",
     },
     {
       pregunta: "¿Dan soporte si mi terminal ya es de Payway?",
-      respuesta: "Sí. Decinos el modelo de la terminal y qué mensaje aparece.",
+      respuesta:
+        "Sí. Decinos el modelo de la terminal y qué mensaje aparece. Payway también atiende el soporte técnico en el 0810 333 0300, todos los días de 8 a 21.",
     },
   ],
 };
