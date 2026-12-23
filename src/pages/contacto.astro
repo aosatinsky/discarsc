@@ -1,5 +1,6 @@
 ---
 import ArmarConsulta from "../componentes/ArmarConsulta.astro";
+import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
 import Migas from "../componentes/Migas.astro";
 import { HORARIO_TEXTO, NEGOCIO } from "../datos/negocio";
 import { CONTACTO as p } from "../datos/paginas";
@@ -32,6 +33,8 @@ import Base from "../layouts/Base.astro";
             <br />
             {HORARIO_TEXTO.sabado}
           </dd>
+          <dt>Zona</dt>
+          <dd>Tucumán. Proyectos grandes, también en otras provincias.</dd>
           <dt>WhatsApp</dt>
           <dd>
             <a href={`https://wa.me/${NEGOCIO.whatsappEnlace}`}>{NEGOCIO.whatsapp}</a>
@@ -49,6 +52,22 @@ import Base from "../layouts/Base.astro";
       <div class="nieb" style="padding:clamp(16px,3vw,34px)">
         <h2 style="margin-bottom:20px">Armá tu consulta</h2>
         <ArmarConsulta />
+      </div>
+    </div>
+  </section>
+  <section class="s rojo">
+    <div class="w">
+      <h2>¿Tu proyecto está en otra provincia?</h2>
+      <p class="baj">
+        Trabajamos en Tucumán, pero si es un proyecto grande también viajamos: un edificio, una planta, una cadena de
+        locales. Contanos dónde es y qué necesitás, y vemos cómo hacerlo.
+      </p>
+      <div class="fila">
+        <BotonWhatsApp
+          mensaje="Hola Discar, tengo un proyecto fuera de Tucumán. Provincia y ciudad: … Tipo de lugar: … Qué necesito: …"
+          texto="Contanos tu proyecto"
+          clase="d-boton--blanco"
+        />
       </div>
     </div>
   </section>
