@@ -56,12 +56,11 @@ El logo y las fotos de `public/img/payway/` son material oficial de Payway (el l
 
 ### Automático, desde GitHub
 
-En Cloudflare: **Workers & Pages → Create application → GitHub**, elegir `discarsc`, dejar el nombre `discarsc` y completar:
+Cada push a `main` compila, revisa y despliega la web (`.github/workflows/desplegar.yml`). Los pull requests solo se compilan y se revisan: no despliegan ni ven claves.
 
-- Build command: `npx cf build`
-- Deploy command: `npx cf deploy --prebuilt`
+La clave es el secreto `CLOUDFLARE_API_TOKEN` del entorno `produccion` de GitHub, que solo acepta la rama `main`. Tiene que ser un token de cuenta limitado al Worker `discarsc` (Editor) y a la zona `discarsc.com.ar` (Workers Routes, Write). No usar uno con acceso a otros Workers: quien puede cambiar `main` puede usarlo.
 
-Cada push a `main` actualiza la web.
+Para volver a desplegar sin cambios: **Actions → Desplegar → Run workflow**.
 
 ### A mano
 
