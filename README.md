@@ -43,7 +43,7 @@ Al cambiar textos, actualizá la fecha `ACTUALIZADO` en `src/datos/negocio.ts`.
 
 ### Automático, desde GitHub
 
-En Cloudflare: **Workers & Pages → Create → Import a repository**, elegir `discarsc` y completar:
+En Cloudflare: **Workers & Pages → Create application → GitHub**, elegir `discarsc`, dejar el nombre `discarsc` y completar:
 
 - Build command: `npx cf build`
 - Deploy command: `npx cf deploy --prebuilt`
