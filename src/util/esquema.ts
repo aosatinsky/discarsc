@@ -23,7 +23,7 @@ const negocio = () => ({
   legalName: NEGOCIO.razonSocial,
   foundingDate: NEGOCIO.fundacion,
   url: `${NEGOCIO.url}/`,
-  logo: `${NEGOCIO.url}/img/discar-logo.svg`,
+  logo: `${NEGOCIO.url}/img/logo-discar.svg`,
   image: `${NEGOCIO.url}/compartir/inicio.jpg`,
   telephone: NEGOCIO.telefonoEnlace,
   email: NEGOCIO.correo,
