@@ -5,6 +5,7 @@ import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
 import Cinta from "../componentes/Cinta.astro";
 import ComoTrabajamos from "../componentes/ComoTrabajamos.astro";
 import Edificio from "../componentes/Edificio.astro";
+import MarcaPayway from "../componentes/MarcaPayway.astro";
 import NosotrosBreve from "../componentes/NosotrosBreve.astro";
 import Preguntas from "../componentes/Preguntas.astro";
 import Recorrido from "../componentes/Recorrido.astro";
@@ -100,16 +101,28 @@ import { ruta } from "../util/enlaces";
     </div>
   </section>
   <section class="pay">
-    <div class="rojo">
-      <h2>Representantes de Payway en Tucumán</h2>
-      <p>
-        Cobrá con tarjeta, QR y sin contacto en tu comercio. Te ayudamos con el alta y con el soporte de la terminal.
-      </p>
-      <div class="fila">
-        <a class="d-boton d-boton--blanco" href="/payway/">
-          Quiero mi terminal
-        </a>
+    <div class="pw-panel">
+      <div>
+        <MarcaPayway ancho={210} />
+        <h2>Somos representantes en Tucumán</h2>
+        <p>
+          Cobrá con tarjeta, QR y sin contacto en tu comercio. Te ayudamos con el alta y con el soporte de la terminal.
+        </p>
+        <div class="fila">
+          <a class="d-boton" href="/payway/">
+            {" "}
+            Quiero mi terminal{" "}
+          </a>
+        </div>
       </div>
+      <img
+        class="pw-foto"
+        src="/img/payway/terminal.webp"
+        alt="Terminal Payway"
+        width="360"
+        height="360"
+        loading="lazy"
+      />
     </div>
     <div class="nieb">
       <h2>¿Se rompió? Traelo</h2>

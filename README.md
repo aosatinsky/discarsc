@@ -44,6 +44,10 @@ Al cambiar textos, actualizá la fecha `ACTUALIZADO` en `src/datos/negocio.ts`.
 
 Lo que se ve al mandar un enlace por WhatsApp está en `public/compartir/`, una imagen por página. Si cambia un título o una foto, o se suma una página, se regeneran con `herramientas/compartir.mjs` (las instrucciones están adentro del archivo).
 
+### Payway
+
+El logo y las fotos de `public/img/payway/` son material oficial de Payway (el logo es el de julio de 2026). Sus condiciones piden **autorización previa por escrito** y usar solo material aprobado: no cambiar color ni proporción, no ponerlo sobre rojo ni recortarlo en D. No decirles "posnet" a sus terminales, porque Posnet es otra marca.
+
 ## Desplegar
 
 ### Automático, desde GitHub

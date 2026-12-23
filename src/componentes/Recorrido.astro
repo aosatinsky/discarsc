@@ -8,7 +8,7 @@ const TONO = { rojo: "r", niebla: "ni", led: "l", carbon: "c" };
 <section class="rec" aria-label="Todo conectado">
   <div class="fijo">
     {RECORRIDO.map((e) => (
-      <div class:list={["capa", TONO[e.tono]]}>
+      <div class:list={["capa", TONO[e.tono], { pw: e.equipo === "payway" }]}>
         <svg class="ondas" viewBox="-500 -500 1000 1000" aria-hidden="true">
           {[190, 290, 390, 480].map((r) => (
             <circle r={r} pathLength="100"></circle>
@@ -23,7 +23,19 @@ const TONO = { rojo: "r", niebla: "ni", led: "l", carbon: "c" };
             </a>
           </div>
           <div class="eq">
-            <img src={`/img/o-${e.equipo}.webp`} alt="" loading="lazy" />
+            {e.equipo === "payway" ? (
+              <img
+                class="pw-foto"
+                data-quieta
+                src="/img/payway/terminal.webp"
+                alt="Terminal Payway"
+                width="360"
+                height="360"
+                loading="lazy"
+              />
+            ) : (
+              <img src={`/img/o-${e.equipo}.webp`} alt="" loading="lazy" />
+            )}
           </div>
         </div>
       </div>
