@@ -1,4 +1,4 @@
-// Las seis especialidades. Cada una genera su página en /slug/.
+// Las especialidades. Conviene que sean un número par: la grilla va de a cuatro. Cada una genera su página en /slug/.
 import type { Solucion } from "./tipos";
 
 export const SOLUCIONES: Solucion[] = [
@@ -112,7 +112,7 @@ export const SOLUCIONES: Solucion[] = [
         respuesta: "Depende del grabador. Mandanos una foto de la etiqueta y te decimos qué es compatible.",
       },
     ],
-    relacionadas: ["videoporteros", "control-de-acceso", "redes-y-wifi"],
+    relacionadas: ["alarmas", "videoporteros", "redes-y-wifi"],
   },
   {
     slug: "porteros-electricos",
@@ -203,8 +203,12 @@ export const SOLUCIONES: Solucion[] = [
         pregunta: "¿Se puede sumar una cerradura eléctrica?",
         respuesta: "Sí. Vendemos cerraduras de pestillo y magnéticas, y las conectamos al portero.",
       },
+      {
+        pregunta: "¿Reparan porteros que ya están instalados?",
+        respuesta: "Sí, vamos a domicilio a casas, edificios y empresas. Mandanos una foto y contanos qué le pasa.",
+      },
     ],
-    relacionadas: ["videoporteros", "control-de-acceso", "edificios-y-consorcios"],
+    relacionadas: ["videoporteros", "servicio-tecnico-a-domicilio", "edificios-y-consorcios"],
   },
   {
     slug: "videoporteros",
@@ -601,5 +605,209 @@ export const SOLUCIONES: Solucion[] = [
       },
     ],
     relacionadas: ["centrales-telefonicas", "camaras-de-seguridad", "edificios-y-consorcios"],
+  },
+  {
+    slug: "alarmas",
+    nombre: "Alarmas",
+    icono: "alarma",
+    corta: "Para tu casa o tu negocio, con sensores, sirena y aviso al celular.",
+    seo: {
+      titulo: "Alarmas para casas y comercios en Tucumán | Discar",
+      descripcion:
+        "Alarmas inalámbricas y cableadas para casas, comercios y edificios. Las instalamos en Tucumán y te enseñamos a usarlas. Córdoba 429.",
+    },
+    h1: "Alarmas para casas y comercios en Tucumán",
+    bajada: "Sensores en puertas y ventanas, sirena y aviso al celular. Las instalamos y te enseñamos a usarlas.",
+    imagen: {
+      equipo: "alarma",
+    },
+    respuesta: {
+      pregunta: "¿Quién instala alarmas para casas en Tucumán?",
+      texto:
+        "Discar vende e instala alarmas inalámbricas y cableadas para casas, comercios y edificios en Tucumán. Vamos a tu domicilio, vemos por dónde se puede entrar, colocamos los sensores y la sirena, y la dejamos andando. Estamos en Córdoba 429, San Miguel de Tucumán, y también damos soporte técnico.",
+    },
+    opciones: {
+      titulo: "Qué lleva una alarma",
+      lista: [
+        {
+          titulo: "Central",
+          texto: "Recibe el aviso de cada sensor y dispara la sirena. Lleva batería para seguir andando sin luz.",
+        },
+        {
+          titulo: "Sensor de apertura",
+          texto: "Va en puertas y ventanas. Avisa apenas se abren.",
+        },
+        {
+          titulo: "Sensor de movimiento",
+          texto: "Cubre un ambiente entero. Hay modelos pensados para casas con mascotas.",
+        },
+        {
+          titulo: "Sirena",
+          texto: "Una adentro y otra afuera, para que se escuche en la cuadra.",
+        },
+        {
+          titulo: "Aviso al celular",
+          texto: "Por wifi o con un chip, según el modelo.",
+        },
+        {
+          titulo: "Teclado, control o aplicación",
+          texto: "Para activarla y desactivarla. Cada persona puede tener su clave.",
+        },
+      ],
+    },
+    ejemplos: [
+      {
+        titulo: "Un departamento",
+        icono: "edificio",
+        incluye: ["Sensor en la puerta de entrada", "Un sensor de movimiento", "Sirena interior y aviso al celular"],
+      },
+      {
+        titulo: "Una casa con patio",
+        icono: "casa",
+        incluye: [
+          "Sensores en puertas y ventanas",
+          "Movimiento en el living y el pasillo",
+          "Sirena exterior a la vista",
+        ],
+      },
+      {
+        titulo: "Un comercio",
+        icono: "empresa",
+        incluye: [
+          "Sensores en la vidriera, la persiana y el depósito",
+          "Una clave por empleado",
+          "Cámaras para ver qué la hizo sonar",
+        ],
+      },
+    ],
+    marcas: [],
+    preguntas: [
+      {
+        pregunta: "¿Conviene una alarma inalámbrica o una cableada?",
+        respuesta:
+          "La inalámbrica se instala rápido y casi sin romper: es la más elegida en casas ya terminadas. La cableada no usa pilas en los sensores y conviene en obras, locales grandes o donde ya hay cañería.",
+      },
+      {
+        pregunta: "¿La alarma funciona si se corta la luz?",
+        respuesta:
+          "Sí, por unas horas, porque la central tiene batería. Si avisa por wifi, el router también se apaga en el corte. Para que igual te llegue el aviso, conviene un modelo con chip.",
+      },
+      {
+        pregunta: "Tengo perro o gato, ¿va a sonar a cada rato?",
+        respuesta:
+          "No tiene por qué. Hay sensores que no se activan con animales chicos, y también se puede proteger solo con sensores en puertas y ventanas.",
+      },
+      {
+        pregunta: "¿Se puede sumar a las cámaras que ya tengo?",
+        respuesta:
+          "Se pueden usar juntas: la alarma avisa y las cámaras te muestran qué pasó. Mandanos los modelos y te decimos si además se manejan desde la misma aplicación.",
+      },
+    ],
+    relacionadas: ["camaras-de-seguridad", "videoporteros", "servicio-tecnico-a-domicilio"],
+  },
+  {
+    slug: "servicio-tecnico-a-domicilio",
+    nombre: "Servicio a domicilio",
+    icono: "domicilio",
+    corta: "Vamos a reparar porteros, cámaras, alarmas, centrales y redes.",
+    seo: {
+      titulo: "Reparación de porteros eléctricos en Tucumán | Discar",
+      descripcion:
+        "Servicio técnico a domicilio de porteros eléctricos, videoporteros, cámaras, alarmas, centrales y redes en Tucumán. Casas, edificios y empresas.",
+    },
+    h1: "Reparación de porteros eléctricos y servicio técnico a domicilio",
+    bajada: "Lo que está instalado no se puede traer al local. Vamos nosotros, a tu casa, tu edificio o tu empresa.",
+    imagen: {
+      foto: "reparacion",
+    },
+    respuesta: {
+      pregunta: "¿Quién repara porteros eléctricos a domicilio en Tucumán?",
+      texto:
+        "Discar repara porteros eléctricos y videoporteros a domicilio en Tucumán, en casas, edificios y empresas. También vamos por cámaras, alarmas, control de acceso, centrales telefónicas y redes. Mandanos por WhatsApp al 381 593-8628 una foto del equipo y contanos qué le pasa, y coordinamos la visita.",
+    },
+    opciones: {
+      titulo: "Qué reparamos en el lugar",
+      lista: [
+        {
+          titulo: "Porteros eléctricos",
+          texto: "No suena, no se escucha, hace ruido o no abre la puerta.",
+        },
+        {
+          titulo: "Videoporteros",
+          texto: "Sin imagen, imagen oscura o monitor que no prende.",
+        },
+        {
+          titulo: "Cámaras y grabadores",
+          texto: "Cámaras caídas, sin grabación o sin acceso desde el celular.",
+        },
+        {
+          titulo: "Alarmas y accesos",
+          texto: "Suena sola, no se activa, o hay que dar de alta y de baja personas.",
+        },
+        {
+          titulo: "Centrales telefónicas",
+          texto: "Internos sin tono, cambios de programación y ampliaciones.",
+        },
+        {
+          titulo: "Redes y wifi",
+          texto: "Zonas sin señal, cortes y cableado desordenado.",
+        },
+      ],
+    },
+    textosEjemplos: {
+      titulo: "Problemas que resolvemos",
+      bajada: "¿Te pasa algo parecido? Contanos cuál es el equipo y desde cuándo falla.",
+      boton: "Pedir una visita",
+      mensaje: "Hola Discar, necesito una visita técnica en",
+    },
+    ejemplos: [
+      {
+        titulo: "Una casa",
+        icono: "casa",
+        incluye: [
+          "El portero dejó de sonar",
+          "La cámara del patio se desconecta",
+          "La cerradura no abre desde adentro",
+        ],
+      },
+      {
+        titulo: "Un edificio",
+        icono: "edificio",
+        incluye: [
+          "Un piso entero sin portero",
+          "Frente de calle golpeado o gastado",
+          "Teléfonos internos para reemplazar",
+        ],
+      },
+      {
+        titulo: "Una empresa",
+        icono: "empresa",
+        incluye: ["Internos que se mudan de puesto", "Cámaras que dejaron de grabar", "Reloj de asistencia que no lee"],
+      },
+    ],
+    marcas: ["Commax", "Netyer", "Hikvision", "Panasonic"],
+    preguntas: [
+      {
+        pregunta: "¿Cuánto sale la visita?",
+        respuesta:
+          "Depende del lugar y del trabajo. Escribinos con tu dirección y qué le pasa al equipo, y te pasamos el valor.",
+      },
+      {
+        pregunta: "¿Qué les mando para que vengan preparados?",
+        respuesta:
+          "Una foto del equipo donde se vea la marca, qué hace y desde cuándo. Si es un edificio, contanos si falla en un departamento o en varios.",
+      },
+      {
+        pregunta: "¿Reparan equipos que no instalaron ustedes?",
+        respuesta:
+          "Muchas veces sí: depende de la marca y de que se consigan los repuestos. Mandanos el modelo y te decimos si conviene repararlo o cambiarlo.",
+      },
+      {
+        pregunta: "¿Puedo llevar el equipo al local?",
+        respuesta:
+          "Sí, si es algo portátil, como un teléfono, un handy o un teléfono de portero ya desconectado. Te esperamos en Córdoba 429.",
+      },
+    ],
+    relacionadas: ["porteros-electricos", "camaras-de-seguridad", "soporte-tecnico"],
   },
 ];

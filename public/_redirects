@@ -1,8 +1,9 @@
 # Direcciones de la tienda anterior (Tiendanube) y su página nueva.
 # Generado el 23/12/2026 a partir de su sitemap. No borrar: conserva lo ganado en Google.
-/alarmas/ /productos/ 301
-/alarmas/cableadas/ /productos/ 301
-/alarmas/inalambricas/ /productos/ 301
+/alarmas/cableadas/ /alarmas/ 301
+/alarmas/inalambricas/ /alarmas/ 301
+/productos/kit-de-alarma-cableada/ /alarmas/ 301
+/productos/kit-alarma-casa-inalambrica-gsm-marshall-3-domiciliaria/ /alarmas/ 301
 /computacion/ /productos/ 301
 /computacion/cargadores/ /productos/ 301
 /computacion/computadoras/ /productos/ 301
@@ -108,7 +109,7 @@
 /productos/repetidor-tp-link-tl-wa850re-blanco/ /redes-y-wifi/ 301
 /productos/router-tp-link-tl-wr840n/ /redes-y-wifi/ 301
 /productos/router-tp-link-wr941hp-941hp-450-mbps-wifi-rompemuros-v2-0/ /redes-y-wifi/ 301
-/productos/servicio-tecnico-a-domicilio/ /soporte-tecnico/ 301
+/productos/servicio-tecnico-a-domicilio/ /servicio-tecnico-a-domicilio/ 301
 /productos/servicio-tecnico-en-el-local/ /soporte-tecnico/ 301
 /productos/switch-tp-link-5-puertos-tl-sf100-5d-10-100-mbps/ /redes-y-wifi/ 301
 /productos/tarjeta-magnetica-de-acceso/ /control-de-acceso/ 301
@@ -133,7 +134,6 @@
 /checkout/* /productos/ 301
 /telefonia/* /productos/ 301
 /porteros/* /porteros-electricos/ 301
-/alarmas/* /productos/ 301
 /computacion/* /productos/ 301
 /controles-de-acceso/* /control-de-acceso/ 301
 /radios-comunicacion/* /productos/ 301

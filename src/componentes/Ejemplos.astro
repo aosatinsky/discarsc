@@ -4,15 +4,24 @@ import { enFrase, whatsapp } from "../util/enlaces";
 interface Props {
   solucion: Solucion;
 }
-const { nombre, ejemplos, marcas } = Astro.props.solucion;
+const { nombre, ejemplos, marcas, textosEjemplos } = Astro.props.solucion;
+const textos = textosEjemplos ?? {
+  titulo: "Así se arma en la práctica",
+  bajada: "Son ejemplos para orientarte. El tuyo lo diseñamos según el lugar y lo que ya tengas.",
+  boton: "Quiero algo así",
+};
 const mensaje = (t: string) =>
-  whatsapp(`Hola Discar, vi en la web un ejemplo de ${enFrase(nombre)} para ${enFrase(t)}. Quiero algo así. `);
+  whatsapp(
+    textosEjemplos
+      ? `${textosEjemplos.mensaje} ${enFrase(t)}. Qué pasa: `
+      : `Hola Discar, vi en la web un ejemplo de ${enFrase(nombre)} para ${enFrase(t)}. Quiero algo así. `,
+  );
 ---
 
 <section class="s nieb">
   <div class="w">
-    <h2>Así se arma en la práctica</h2>
-    <p class="baj">Son ejemplos para orientarte. El tuyo lo diseñamos según el lugar y lo que ya tengas.</p>
+    <h2>{textos.titulo}</h2>
+    <p class="baj">{textos.bajada}</p>
     <div class="g3 ejs">
       {ejemplos.map((e) => (
         <article class="ej">
@@ -26,13 +35,15 @@ const mensaje = (t: string) =>
             ))}
           </ul>
           <a class="d-ir" href={mensaje(e.titulo)}>
-            Quiero algo así
+            {textos.boton}
           </a>
         </article>
       ))}
     </div>
-    <p class="marcas">
-      Trabajamos con <Fragment set:html={marcas.map((m) => `<b>${m}</b>`).join(", ")} /> y otras marcas.
-    </p>
+    {marcas.length > 0 && (
+      <p class="marcas">
+        Trabajamos con <Fragment set:html={marcas.map((m) => `<b>${m}</b>`).join(", ")} /> y otras marcas.
+      </p>
+    )}
   </div>
 </section>

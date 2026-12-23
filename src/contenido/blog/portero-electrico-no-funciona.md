@@ -5,7 +5,7 @@ descripcion: "No suena, no se escucha o no abre la puerta. Qué significa cada f
 bajada: "No suena, no se escucha o no abre. Cada síntoma apunta a una parte distinta."
 fecha: 2026-12-23
 foto: tubo
-paginas: [porteros-electricos, edificios-y-consorcios]
+paginas: [servicio-tecnico-a-domicilio, porteros-electricos, edificios-y-consorcios]
 mensaje: "Hola Discar, mi portero no funciona. Marca: … Qué le pasa: … Es en una casa / un edificio."
 respuesta: "Primero fijate si falla en un solo departamento o en todos. Si es en uno, el problema suele estar en ese teléfono o su cable. Si es en todos, suele ser la fuente de alimentación o el frente de calle. Probá que el tubo esté bien colgado, el volumen y la térmica; lo demás, dejalo para un técnico."
 preguntas:
@@ -56,7 +56,7 @@ Con ese dato, el técnico sabe por dónde empezar.
 - Qué hace y desde cuándo. "Dejó de sonar después de la tormenta" sirve mucho.
 - Si le pasa a un departamento o a varios.
 
-Si es solo el teléfono, podés descolgarlo y traerlo a Córdoba 429 después de sacarle una foto a los cables conectados. Lo revisamos y te decimos si tiene arreglo.
+Si es solo el teléfono, podés descolgarlo y traerlo a Córdoba 429 después de sacarle una foto a los cables conectados. Lo revisamos y te decimos si tiene arreglo. Si la falla está en el frente, la fuente o el cable, [vamos a domicilio](/servicio-tecnico-a-domicilio/).
 
 ## Si hay que cambiarlo
 

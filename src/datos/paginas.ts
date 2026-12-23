@@ -89,7 +89,8 @@ export const SOPORTE = {
     },
     {
       pregunta: "¿Tengo que llevar el equipo?",
-      respuesta: "Lo portátil, sí: teléfonos, radios y handies. Para instalaciones fijas, escribinos primero.",
+      respuesta:
+        "Lo portátil, sí: teléfonos, radios y handies. Si es algo instalado, como un portero, una cámara o una alarma, vamos a domicilio.",
     },
   ],
 };

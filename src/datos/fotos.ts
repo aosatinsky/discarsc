@@ -10,11 +10,13 @@ export const FOTOS: Record<string, string> = {
   industria: "Un operario usa un handy en una planta de limones",
   mostrador: "Dos personas miran un plano y una cámara sobre el mostrador",
   edificio: "Edificio de departamentos al anochecer",
+  reparacion: "Un técnico repara el frente de un portero eléctrico",
   noche: "Cámara de seguridad bajo el alero de una casa al anochecer",
   tubo: "Una mano levanta el tubo de un portero eléctrico en la cocina",
   router: "Router wifi en un estante, con el pasillo de la casa detrás",
 };
 export const EQUIPOS: Record<string, string> = {
+  alarma: "Kit de alarma con central, sensores y sirena",
   facial: "Terminal de reconocimiento facial",
   monitor: "Monitor de videoportero",
   radio: "Radio portátil profesional",

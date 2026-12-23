@@ -203,8 +203,8 @@ export const SECTORES: Sector[] = [
       "videoporteros",
       "porteros-electricos",
       "redes-y-wifi",
-      "productos",
-      "soporte-tecnico",
+      "alarmas",
+      "servicio-tecnico-a-domicilio",
     ],
     preseleccion: ["Cámaras", "Videoportero"],
     preguntas: [
