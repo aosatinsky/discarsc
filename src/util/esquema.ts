@@ -24,7 +24,7 @@ const negocio = () => ({
   foundingDate: NEGOCIO.fundacion,
   url: `${NEGOCIO.url}/`,
   logo: `${NEGOCIO.url}/img/discar-logo.svg`,
-  image: `${NEGOCIO.url}/compartir.jpg`,
+  image: `${NEGOCIO.url}/compartir/inicio.jpg`,
   telephone: NEGOCIO.telefonoEnlace,
   email: NEGOCIO.correo,
   address: {

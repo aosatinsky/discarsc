@@ -40,6 +40,10 @@ Al cambiar textos, actualizá la fecha `ACTUALIZADO` en `src/datos/negocio.ts`.
 | `npm run build`  | Genera el sitio en `dist/`        |
 | `npm run deploy` | Compila y despliega en Cloudflare |
 
+### Imágenes para compartir
+
+Lo que se ve al mandar un enlace por WhatsApp está en `public/compartir/`, una imagen por página. Si cambia un título o una foto, o se suma una página, se regeneran con `herramientas/compartir.mjs` (las instrucciones están adentro del archivo).
+
 ## Desplegar
 
 ### Automático, desde GitHub
