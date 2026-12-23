@@ -674,7 +674,8 @@ img {
   top: 7%;
   height: 86%;
   width: auto;
-  max-width: none;
+  max-width: 86%;
+  object-fit: contain;
 }
 .d-ventana__a {
   transform-origin: 28% 50%;
