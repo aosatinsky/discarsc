@@ -136,20 +136,62 @@ img {
   background: var(--rojo);
   transform: rotate(90deg);
 }
+/* El desplegable nace justo debajo de la doble línea de la cabecera:
+   mitad de la barra (74px / 2) más el alto de la línea (9px). */
 .cab .sub {
   position: absolute;
-  top: 100%;
-  left: -22px;
-  background: #fff;
-  border: 1px solid var(--linea);
-  border-radius: 0 0 34px 0;
-  padding: 14px 26px 20px 22px;
+  top: calc(50% + 47.4px);
+  left: -20px;
+  width: 322px;
+  padding: 12px 0 18px;
   display: grid;
-  width: 270px;
-  box-shadow: 0 22px 40px -24px #0007;
+  background: #fff;
+  border-radius: 0 0 44px 0;
+  box-shadow:
+    0 0 0 1px #1a171814,
+    0 26px 44px -18px #1a171866;
 }
 .cab .sub a {
-  padding: 9px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 20px;
+  margin-right: 14px;
+  border-radius: 0 99px 99px 0;
+  transition: background 0.15s;
+}
+.cab .sub img {
+  width: 28px;
+  height: 28px;
+}
+.cab nav .sub a:hover,
+.cab nav .sub a[aria-current="page"] {
+  background: var(--niebla);
+  box-shadow: none;
+}
+.cab nav .sub a:focus-visible {
+  outline-offset: -3px;
+}
+.cab summary::after {
+  transition: transform 0.2s;
+}
+.cab details[open] summary {
+  box-shadow: inset 0 -3px var(--rojo);
+  outline: none;
+}
+.cab details[open] summary::after {
+  transform: rotate(270deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cab details[open] .sub {
+    animation: baja 0.18s ease-out;
+  }
+}
+@keyframes baja {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 .bm {
   display: none;
@@ -198,9 +240,11 @@ img {
   .cab .sub {
     position: static;
     width: auto;
-    border: 0;
     box-shadow: none;
-    padding: 0 0 10px 16px;
+    padding: 0 0 10px;
+  }
+  .cab .sub a {
+    padding-left: 8px;
   }
   .cab nav .d-boton {
     margin-top: 14px;

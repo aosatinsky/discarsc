@@ -29,6 +29,7 @@ const aca = (slug: string) => (actual === ruta(slug) ? "page" : undefined);
         <div class="sub">
           {SOLUCIONES.map((s) => (
             <a href={ruta(s.slug)} aria-current={aca(s.slug)}>
+              <img src={`/img/${s.icono}.svg`} alt="" width="28" height="28" />
               {s.nombre}
             </a>
           ))}
