@@ -47,10 +47,11 @@ interface Opciones {
   preguntas?: Pregunta[];
   servicio?: Solucion;
   tipo?: "AboutPage";
+  cobertura?: { servicio: string; provincias: string[] };
 }
 
 /** Datos estructurados (schema.org) de cada página. */
-export const esquema = ({ url, nombre, preguntas = [], servicio, tipo }: Opciones) => {
+export const esquema = ({ url, nombre, preguntas = [], servicio, tipo, cobertura }: Opciones) => {
   const grafo: object[] = [negocio()];
   if (tipo) grafo.push({ "@type": tipo, name: nombre, url, mainEntity: { "@id": LOCAL } });
   if (servicio)
@@ -61,6 +62,14 @@ export const esquema = ({ url, nombre, preguntas = [], servicio, tipo }: Opcione
       description: servicio.respuesta.texto,
       provider: { "@id": LOCAL },
       areaServed: ZONA,
+      url,
+    });
+  if (cobertura)
+    grafo.push({
+      "@type": "Service",
+      name: cobertura.servicio,
+      provider: { "@id": LOCAL },
+      areaServed: cobertura.provincias.map((name) => ({ "@type": "State", name: `${name}, Argentina` })),
       url,
     });
   if (preguntas.length)

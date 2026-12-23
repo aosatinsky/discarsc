@@ -6,7 +6,7 @@ export const NEGOCIO = {
   fundacion: "1996",
   url: "https://discarsc.com.ar",
   descripcion:
-    "Empresa de seguridad y comunicación de San Miguel de Tucumán, Argentina. Vende, instala y da soporte a cámaras, porteros, videoporteros, control de acceso, centrales telefónicas y redes. Representante de Payway en Tucumán.",
+    "Empresa de seguridad y comunicación de San Miguel de Tucumán, Argentina. Vende, instala y da soporte a cámaras, porteros, videoporteros, control de acceso, centrales telefónicas y redes. Representante de Payway en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
   calle: "Córdoba 429",
   ciudad: "San Miguel de Tucumán",
   provincia: "Tucumán",
@@ -21,6 +21,9 @@ export const NEGOCIO = {
   correo: "info@discarsc.com.ar",
   redes: ["https://www.instagram.com/discar.tuc/", "https://www.facebook.com/DiscarSC"],
 } as const;
+
+/** Provincias donde Discar representa a Payway. El resto de los servicios es en Tucumán. */
+export const PROVINCIAS_PAYWAY = ["Tucumán", "Salta", "Jujuy", "Catamarca", "La Rioja"];
 
 /** Turnos por día, de 0 (domingo) a 6 (sábado), en hora de Argentina. */
 const SEMANA = [

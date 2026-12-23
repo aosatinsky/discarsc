@@ -5,11 +5,18 @@ import Migas from "../componentes/Migas.astro";
 import Opciones from "../componentes/Opciones.astro";
 import Preguntas from "../componentes/Preguntas.astro";
 import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
+import { PROVINCIAS_PAYWAY } from "../datos/negocio";
 import { PAYWAY as p } from "../datos/paginas";
 import Base from "../layouts/Base.astro";
+import { whatsapp } from "../util/enlaces";
 ---
 
-<Base seo={p.seo} nombre={p.nombre} preguntas={p.preguntas}>
+<Base
+  seo={p.seo}
+  nombre={p.nombre}
+  preguntas={p.preguntas}
+  cobertura={{ servicio: "Terminales de cobro Payway", provincias: PROVINCIAS_PAYWAY }}
+>
   <Migas nombre={p.nombre} />
   <section class="s int pw-hero">
     <div class="w dos">
@@ -17,11 +24,12 @@ import Base from "../layouts/Base.astro";
         <MarcaPayway ancho={250} />
         <h1>{p.h1}</h1>
         <p class="baj">
-          Somos representantes de Payway. Te ayudamos con el alta y con el soporte de tu terminal, acá, en la provincia.
+          Somos representantes en Tucumán, Salta, Jujuy, Catamarca y La Rioja. Te ayudamos con el alta y con el soporte
+          de tu terminal.
         </p>
         <div class="fila">
           <BotonWhatsApp
-            mensaje="Hola Discar, quiero una terminal Payway para mi comercio. Rubro: …"
+            mensaje="Hola Discar, quiero una terminal Payway para mi comercio. Provincia: … Rubro: …"
             texto="Quiero mi terminal"
           />
         </div>
@@ -60,12 +68,26 @@ import Base from "../layouts/Base.astro";
       </div>
     </div>
   </section>
+  <section class="s carb">
+    <div class="w">
+      <h2>¿Dónde está tu comercio?</h2>
+      <p class="baj">Tocá tu provincia y escribinos. Coordinamos el alta y el soporte desde ahí.</p>
+      <ul class="marcario provincias">
+        {PROVINCIAS_PAYWAY.map((x) => (
+          <li>
+            <a href={whatsapp(`Hola Discar, tengo un comercio en ${x} y quiero una terminal Payway. Rubro: …`)}>{x}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
   <Opciones titulo="Qué vas a poder hacer" lista={p.incluye} />
   <Preguntas lista={p.preguntas} niebla />
   <section class="s pw-legal">
     <div class="w">
       <p>
-        Payway y su logo son marcas de Payway S.A.U. Discar S.A.S. es representante en Tucumán. Más información en
+        Payway y su logo son marcas de Payway S.A.U. Discar S.A.S. es representante en Tucumán, Salta, Jujuy, Catamarca
+        y La Rioja. Más información en
         <a href="https://www.payway.com.ar/" rel="noopener">
           payway.com.ar
         </a>

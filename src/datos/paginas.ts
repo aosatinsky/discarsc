@@ -94,17 +94,17 @@ export const PAYWAY = {
   slug: "payway",
   nombre: "Payway",
   icono: "posnet",
-  corta: "Tarjeta, QR y sin contacto, con soporte acá en Tucumán.",
+  corta: "Tarjeta, QR y sin contacto, en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
   seo: {
-    titulo: "Payway en Tucumán: terminales para tu comercio | Discar",
+    titulo: "Payway en Tucumán, Salta, Jujuy, Catamarca y La Rioja | Discar",
     descripcion:
-      "Somos representantes de Payway en Tucumán. Alta y soporte de tu terminal para cobrar con tarjeta, QR y sin contacto.",
+      "Representantes de Payway en cinco provincias del norte. Pedí tu terminal para cobrar con tarjeta, QR y sin contacto, con soporte cercano.",
   },
-  h1: "Tu terminal Payway, en Tucumán",
+  h1: "Tu terminal Payway, cerca tuyo",
   respuesta: {
-    pregunta: "¿Cómo conseguir una terminal Payway en Tucumán?",
+    pregunta: "¿Cómo conseguir una terminal Payway en el norte argentino?",
     texto:
-      "Discar es representante de Payway en Tucumán. Podés pedir la terminal para tu comercio en Córdoba 429, San Miguel de Tucumán, o por WhatsApp al 381 593-8628. Con ella cobrás con débito, crédito, QR y pagos sin contacto, y tenés soporte local.",
+      "Discar es representante de Payway en Tucumán, Salta, Jujuy, Catamarca y La Rioja. Podés pedir la terminal para tu comercio por WhatsApp al 381 593-8628 o en Córdoba 429, San Miguel de Tucumán. Con ella cobrás con débito, crédito, QR y pagos sin contacto.",
   },
   // Datos publicados por Payway en payway.com.ar/terminales-punto-venta
   terminal: [
@@ -124,7 +124,13 @@ export const PAYWAY = {
   preguntas: [
     {
       pregunta: "¿Discar es Payway?",
-      respuesta: "No. Discar es una empresa tucumana que actúa como representante de Payway en la provincia.",
+      respuesta:
+        "No. Discar es una empresa tucumana que actúa como representante de Payway en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
+    },
+    {
+      pregunta: "¿En qué provincias trabajan con Payway?",
+      respuesta:
+        "En Tucumán, Salta, Jujuy, Catamarca y La Rioja. Escribinos por WhatsApp desde donde estés y coordinamos el alta de tu terminal.",
     },
     {
       pregunta: "¿Es lo mismo que un posnet?",

@@ -64,3 +64,30 @@
     width: min(100%, 280px);
   }
 }
+
+.provincias {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.provincias li {
+  padding: 0;
+}
+.provincias a {
+  display: block;
+  padding: 24px 26px 24px 22px;
+  color: inherit;
+  text-decoration: none;
+}
+.carb .provincias a:focus-visible {
+  outline-color: var(--led);
+}
+@media (max-width: 1000px) {
+  .provincias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .provincias a {
+    padding: 20px 14px;
+  }
+  .provincias li:last-child {
+    grid-column: 1 / -1;
+  }
+}

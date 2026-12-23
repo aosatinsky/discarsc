@@ -103,7 +103,7 @@ export const RECORRIDO = [
     equipo: "payway",
     tono: "niebla",
     titulo: "Y el negocio cobra",
-    texto: "Somos representantes de Payway en Tucumán: tarjeta, QR y sin contacto.",
+    texto: "Tarjeta, QR y sin contacto. Somos representantes de Payway en cinco provincias del norte.",
     slug: "payway",
     enlace: "Ver Payway",
   },
@@ -132,7 +132,7 @@ export const PREGUNTAS_INICIO = [
   {
     pregunta: "¿Qué hace Discar?",
     respuesta:
-      "Vendemos, instalamos y damos soporte a cámaras de seguridad, porteros, videoporteros, control de acceso, centrales telefónicas y redes. También vendemos telefonía, radios, alarmas y tecnología, y somos representantes de Payway en Tucumán.",
+      "Vendemos, instalamos y damos soporte a cámaras de seguridad, porteros, videoporteros, control de acceso, centrales telefónicas y redes. También vendemos telefonía, radios, alarmas y tecnología, y somos representantes de Payway en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
   },
   {
     pregunta: "¿Dónde están y en qué horario atienden?",

@@ -10,9 +10,10 @@ const BASE = process.env.BASE ?? "http://localhost:4400";
 const logo = readFileSync(new URL("./logo-sobre-rojo.svg", import.meta.url), "utf8");
 const CORTOS = {
   "": "Seguridad y comunicación en Tucumán",
-  payway: "Cobrá con Payway en Tucumán",
+  payway: "Tu terminal Payway, cerca tuyo",
   productos: "Telefonía, radios y tecnología",
 };
+const PIE = { payway: "Tucumán, Salta, Jujuy, Catamarca y La Rioja" };
 const EQUIPO = { productos: "inalambrico", contacto: "telefono" };
 
 const mapa = await (await fetch(`${BASE}/sitemap.xml`)).text();
@@ -25,7 +26,7 @@ await Promise.all(
     const p = await ctx.newPage();
     await p.goto(`${BASE}/${slug ? `${slug}/` : ""}`);
     await p.evaluate(
-      ({ logo, titulo, equipo }) => {
+      ({ logo, titulo, equipo, pie }) => {
         const dibujo = document
           .querySelector("main .edi, main .treinta, main .d-ventana, main .pw-hero .pw-logo")
           ?.cloneNode(true);
@@ -51,7 +52,7 @@ await Promise.all(
           .fi.p{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px}.fi.p img:first-child{width:320px}
           .suelto{position:absolute;left:30px;top:66px;width:440px;height:498px;background:#fff;border-radius:0 249px 249px 0}
           .suelto img{position:absolute;left:8%;top:8%;width:76%;height:84%;object-fit:contain}
-        </style><div class="lo">${logo}</div><div class="ti"><h1></h1></div><p class="di">Córdoba 429, San Miguel de Tucumán</p><div class="fi ${clase}"></div>`;
+        </style><div class="lo">${logo}</div><div class="ti"><h1></h1></div><p class="di">${pie}</p><div class="fi ${clase}"></div>`;
         const h1 = document.querySelector("h1");
         h1.textContent = texto;
         const fi = document.querySelector(".fi");
@@ -62,7 +63,7 @@ await Promise.all(
         for (let t = 82; t > 44 && (h1.offsetHeight > 340 || h1.scrollWidth > 612); t -= 2)
           h1.style.setProperty("font-size", `${t}px`, "important");
       },
-      { logo, titulo: CORTOS[slug], equipo: EQUIPO[slug] },
+      { logo, titulo: CORTOS[slug], equipo: EQUIPO[slug], pie: PIE[slug] ?? "Córdoba 429, San Miguel de Tucumán" },
     );
     await p.evaluate(() =>
       Promise.all([
