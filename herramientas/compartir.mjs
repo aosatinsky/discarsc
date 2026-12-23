@@ -10,7 +10,7 @@ const BASE = process.env.BASE ?? "http://localhost:4400";
 const logo = readFileSync(new URL("./logo-sobre-rojo.svg", import.meta.url), "utf8");
 const CORTOS = {
   "": "Seguridad y comunicación en Tucumán",
-  payway: "Tu terminal Payway, cerca tuyo",
+  payway: "Cobrá con tarjeta en tu negocio",
   productos: "Telefonía, radios y tecnología",
 };
 const PIE = { payway: "Tucumán, Salta, Jujuy, Catamarca y La Rioja" };

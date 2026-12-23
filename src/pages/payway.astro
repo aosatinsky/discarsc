@@ -5,7 +5,7 @@ import Migas from "../componentes/Migas.astro";
 import Opciones from "../componentes/Opciones.astro";
 import Preguntas from "../componentes/Preguntas.astro";
 import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
-import { PROVINCIAS_PAYWAY } from "../datos/negocio";
+import { HORARIO_TEXTO, NEGOCIO, PROVINCIAS_PAYWAY } from "../datos/negocio";
 import { PAYWAY as p } from "../datos/paginas";
 import Base from "../layouts/Base.astro";
 import { whatsapp } from "../util/enlaces";
@@ -23,14 +23,11 @@ import { whatsapp } from "../util/enlaces";
       <div>
         <MarcaPayway ancho={250} />
         <h1>{p.h1}</h1>
-        <p class="baj">
-          Somos representantes en Tucumán, Salta, Jujuy, Catamarca y La Rioja. Te ayudamos con el alta y con el soporte
-          de tu terminal.
-        </p>
+        <p class="baj">El alta, la terminal y el soporte, todo con Discar. Es más rápido que hacerlo por el banco.</p>
         <div class="fila">
           <BotonWhatsApp
-            mensaje="Hola Discar, quiero una terminal Payway para mi comercio. Provincia: … Rubro: …"
-            texto="Quiero mi terminal"
+            mensaje="Hola Discar, quiero cobrar con tarjeta en mi negocio. Provincia: … Rubro: …"
+            texto="Quiero cobrar con tarjeta"
           />
         </div>
       </div>
@@ -44,7 +41,62 @@ import { whatsapp } from "../util/enlaces";
       />
     </div>
   </section>
+  <section class="s rojo">
+    <div class="w">
+      <h2>Más rápido que por el banco</h2>
+      <p class="baj">Hablás directo con nosotros y te acompañamos hasta el primer cobro.</p>
+      <ol class="pasos">
+        {p.pasos.map((x) => (
+          <li>
+            <h3>{x.titulo}</h3>
+            <p>{x.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <div style="height:clamp(36px,5vw,64px)"></div>
   <RespuestaDirecta respuesta={p.respuesta} />
+  <section class="s nieb pw-local">
+    <div class="w dos">
+      <div>
+        <h2>¿Falló la terminal? Vení y lo vemos en el momento</h2>
+        <p class="baj">
+          Sin números de reclamo ni esperas en el teléfono. Traé tu terminal al local y te atiende una persona que la
+          conoce.
+        </p>
+        <div class="fila">
+          <a class="d-boton d-boton--carbon" href={NEGOCIO.mapa}>
+            Cómo llegar
+          </a>
+          <BotonWhatsApp
+            mensaje="Hola Discar, necesito soporte con mi terminal Payway. Modelo: … Mensaje que aparece: …"
+            texto="Avisar que voy"
+          />
+        </div>
+      </div>
+      <dl class="mapa">
+        <dt style="margin-top:0">Ahora</dt>
+        <dd>
+          <span class="d-est" data-hora style="color:#fff">
+            Lunes a sábado
+          </span>
+        </dd>
+        <dt>Dirección</dt>
+        <dd>
+          {NEGOCIO.calle}, {NEGOCIO.ciudad}
+        </dd>
+        <dt>Horario</dt>
+        <dd>
+          {HORARIO_TEXTO.semana}
+          <br />
+          {HORARIO_TEXTO.sabado}
+        </dd>
+        <dt>Si estás en otra provincia</dt>
+        <dd>Te ayudamos por WhatsApp</dd>
+      </dl>
+    </div>
+  </section>
   <section class="s">
     <div class="w dos">
       <img
@@ -75,7 +127,7 @@ import { whatsapp } from "../util/enlaces";
       <ul class="marcario provincias">
         {PROVINCIAS_PAYWAY.map((x) => (
           <li>
-            <a href={whatsapp(`Hola Discar, tengo un comercio en ${x} y quiero una terminal Payway. Rubro: …`)}>{x}</a>
+            <a href={whatsapp(`Hola Discar, tengo un comercio en ${x} y quiero cobrar con tarjeta. Rubro: …`)}>{x}</a>
           </li>
         ))}
       </ul>

@@ -80,6 +80,10 @@ export const SOPORTE = {
   ],
   preguntas: [
     {
+      pregunta: "¿Atienden terminales Payway?",
+      respuesta: "Sí. Vení al local con la terminal, en el horario de atención, y te damos soporte en el momento.",
+    },
+    {
       pregunta: "¿Reparan equipos que no compré ahí?",
       respuesta: "Consultanos con marca, modelo y falla. Te decimos si podemos revisarlo.",
     },
@@ -94,18 +98,23 @@ export const PAYWAY = {
   slug: "payway",
   nombre: "Payway",
   icono: "posnet",
-  corta: "Tarjeta, QR y sin contacto, en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
+  corta: "Cobrá con tarjeta y QR en tu negocio.",
   seo: {
     titulo: "Payway en Tucumán, Salta, Jujuy, Catamarca y La Rioja | Discar",
     descripcion:
-      "Representantes de Payway en cinco provincias del norte. Pedí tu terminal para cobrar con tarjeta, QR y sin contacto, con soporte cercano.",
+      "Cobrá con tarjeta, QR y sin contacto en tu negocio. Más rápido que por el banco y con soporte en el momento. Payway en cinco provincias.",
   },
-  h1: "Tu terminal Payway, cerca tuyo",
+  h1: "Cobrá con tarjeta en tu negocio",
   respuesta: {
-    pregunta: "¿Cómo conseguir una terminal Payway en el norte argentino?",
+    pregunta: "¿Cómo hago para cobrar con tarjeta en mi negocio?",
     texto:
-      "Discar es representante de Payway en Tucumán, Salta, Jujuy, Catamarca y La Rioja. Podés pedir la terminal para tu comercio por WhatsApp al 381 593-8628 o en Córdoba 429, San Miguel de Tucumán. Con ella cobrás con débito, crédito, QR y pagos sin contacto.",
+      "Con Discar y Payway, tu comercio cobra con débito, crédito, QR y pagos sin contacto. Nos escribís por WhatsApp al 381 593-8628, te decimos qué documentación hace falta y hacemos el alta con vos. Es más rápido que tramitarlo por el banco y, si algo falla, venís a Córdoba 429 y te damos soporte en el momento. Atendemos comercios de Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
   },
+  pasos: [
+    { titulo: "Nos escribís", texto: "Con tu rubro y tu provincia alcanza para empezar." },
+    { titulo: "Hacemos el alta con vos", texto: "Te decimos qué documentación hace falta y seguimos el trámite." },
+    { titulo: "Empezás a cobrar", texto: "Con tu terminal lista para tarjeta, QR y sin contacto." },
+  ],
   // Datos publicados por Payway en payway.com.ar/terminales-punto-venta
   terminal: [
     { titulo: "Inalámbrica", texto: "La llevás a la mesa o al mostrador." },
@@ -122,6 +131,11 @@ export const PAYWAY = {
     { titulo: "Alta", texto: "Te decimos qué documentación hace falta." },
   ],
   preguntas: [
+    {
+      pregunta: "¿Por qué con Discar y no por el banco?",
+      respuesta:
+        "Porque es más rápido. Hablás directo con nosotros, te decimos qué hace falta y seguimos el alta hasta que empezás a cobrar. Y si después tenés un problema con la terminal, venís al local y lo vemos en el momento.",
+    },
     {
       pregunta: "¿Discar es Payway?",
       respuesta:
@@ -144,7 +158,7 @@ export const PAYWAY = {
     {
       pregunta: "¿Dan soporte si mi terminal ya es de Payway?",
       respuesta:
-        "Sí. Decinos el modelo de la terminal y qué mensaje aparece. Payway también atiende el soporte técnico en el 0810 333 0300, todos los días de 8 a 21.",
+        "Sí. Traela a Córdoba 429, San Miguel de Tucumán, y te damos soporte en el momento. Si estás lejos, escribinos por WhatsApp con el modelo y el mensaje que aparece. Payway también atiende en el 0810 333 0300, todos los días de 8 a 21.",
     },
   ],
 };
