@@ -21,6 +21,7 @@ const negocio = () => ({
   "@id": LOCAL,
   name: NEGOCIO.nombre,
   legalName: NEGOCIO.razonSocial,
+  foundingDate: NEGOCIO.fundacion,
   url: `${NEGOCIO.url}/`,
   logo: `${NEGOCIO.url}/img/discar-logo.svg`,
   image: `${NEGOCIO.url}/compartir.jpg`,
@@ -45,11 +46,13 @@ interface Opciones {
   nombre?: string;
   preguntas?: Pregunta[];
   servicio?: Solucion;
+  tipo?: "AboutPage";
 }
 
 /** Datos estructurados (schema.org) de cada página. */
-export const esquema = ({ url, nombre, preguntas = [], servicio }: Opciones) => {
+export const esquema = ({ url, nombre, preguntas = [], servicio, tipo }: Opciones) => {
   const grafo: object[] = [negocio()];
+  if (tipo) grafo.push({ "@type": tipo, name: nombre, url, mainEntity: { "@id": LOCAL } });
   if (servicio)
     grafo.push({
       "@type": "Service",

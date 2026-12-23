@@ -1,0 +1,129 @@
+---
+import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
+import Migas from "../componentes/Migas.astro";
+import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
+import Treinta from "../componentes/Treinta.astro";
+import Ventana from "../componentes/Ventana.astro";
+import { ATENCION, HISTORIA, LOCAL, MARCAS, NOSOTROS as p } from "../datos/nosotros";
+import Base from "../layouts/Base.astro";
+---
+
+<Base seo={p.seo} nombre={p.nombre} tipo="AboutPage">
+  <Migas nombre={p.nombre} />
+  <section class="s rojo hero nos">
+    <div class="w">
+      <div>
+        <h1>{p.h1}</h1>
+        <p class="baj" style="font-weight:600">
+          {p.bajada}
+        </p>
+      </div>
+      <Treinta id="lente" alCargar />
+    </div>
+  </section>
+
+  <section class="s historia">
+    <div class="w">
+      <h2>Una historia que sigue el mismo cable</h2>
+      <div class="hilo">
+        <div class="cable" aria-hidden="true">
+          {["base", "vivo"].map((c) => (
+            <svg class={c} viewBox="0 0 100 400" preserveAspectRatio="none">
+              <path
+                vector-effect="non-scaling-stroke"
+                d="M50 0C50 25 25 15 25 50C25 105 75 95 75 150C75 205 25 195 25 250C25 305 75 295 75 350C75 385 50 375 50 400"
+              ></path>
+            </svg>
+          ))}
+        </div>
+        <ol>
+          {HISTORIA.map((h) => (
+            <li class="hito">
+              <div class="hito__eq">
+                <img src={`/img/o-${h.equipo}.webp`} alt="" loading="lazy" data-px="-.07" />
+              </div>
+              <div class="hito__tx">
+                <span class="hito__mo">{h.momento}</span>
+                <h3>{h.titulo}</h3>
+                <p>{h.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="s carb">
+    <div class="w">
+      <h2>Marcas reconocidas, elegidas por nosotros</h2>
+      <p class="baj">
+        Recomendamos lo que conocemos, instalamos y sabemos reparar. Por eso trabajamos con marcas que responden.
+      </p>
+      <ul class="marcario">
+        {MARCAS.map((m) => (
+          <li>{m}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w dos">
+      <Ventana imagen={{ foto: "mostrador" }} />
+      <div>
+        <h2>Una atención inigualable</h2>
+        <p class="baj">La tecnología cambia todo el tiempo. La forma de tratarte, no.</p>
+        <ul class="trato">
+          {ATENCION.map((a) => (
+            <li>
+              <h3>{a.titulo}</h3>
+              <p>{a.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s nieb">
+    <div class="w dos">
+      <div>
+        <h2>Más de 180 m² para atenderte</h2>
+        <p class="baj">
+          Estamos en Córdoba 429, en pleno centro. Todo pasa en el mismo lugar: te asesoramos, preparamos tu proyecto y
+          revisamos tus equipos.
+        </p>
+        <div class="fila">
+          <a class="d-boton d-boton--carbon" href="/contacto/">
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+      <ul class="plano" aria-label="Áreas del local">
+        {LOCAL.map((l) => (
+          <li>
+            <h3>{l.area}</h3>
+            <p>{l.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div style="height:clamp(36px,5vw,64px)"></div>
+  <RespuestaDirecta respuesta={p.respuesta} />
+
+  <section class="s rojo cierre">
+    <div class="w">
+      <h2>¿Escribimos el próximo capítulo juntos?</h2>
+      <p class="baj">Contanos qué querés cuidar o conectar.</p>
+      <div class="fila">
+        <BotonWhatsApp mensaje="Hola Discar, quiero hacer una consulta. " clase="d-boton--blanco" />
+        <a class="d-boton d-boton--carbon" href="/#especialidades">
+          Ver qué hacemos
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

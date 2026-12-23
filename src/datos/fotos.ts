@@ -8,6 +8,7 @@ export const FOTOS: Record<string, string> = {
   casa: "Frente de una casa al atardecer",
   comercio: "Pago sin contacto en un almacén",
   industria: "Un operario usa un handy en una planta de limones",
+  mostrador: "Dos personas miran un plano y una cámara sobre el mostrador",
   edificio: "Edificio de departamentos al anochecer",
 };
 export const EQUIPOS: Record<string, string> = {

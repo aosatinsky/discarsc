@@ -27,6 +27,8 @@ export function movimiento() {
     texto: $(".txt", el)!,
   }));
   const guia = $$(".guia i");
+  const hilo = $(".hilo");
+  const hitos = $$(".hito");
   let capas: Capa[] = [];
   let mouseX = 0;
   let mouseY = 0;
@@ -75,6 +77,17 @@ export function movimiento() {
     guia.forEach((g, i) => g.classList.toggle("si", i <= activa));
   }
 
+  /** El cable de "Quiénes somos" llega hasta un poco más abajo de la mitad de la pantalla. */
+  function pintarHilo(alto: number) {
+    if (!hilo) return;
+    const caja = hilo.getBoundingClientRect();
+    hilo.style.setProperty("--h", limitar((alto * 0.62 - caja.top) / caja.height, 0, 1).toFixed(4));
+    hitos.forEach((h) => {
+      const r = h.getBoundingClientRect();
+      h.classList.toggle("si", r.top + r.height * 0.42 < alto * 0.62);
+    });
+  }
+
   function pintar() {
     pendiente = false;
     const y = scrollY;
@@ -85,6 +98,7 @@ export function movimiento() {
     pintarCapas(y, alto, ancho < ANGOSTA ? 0.6 : 1);
     if (cinta) cinta.style.transform = `translate3d(${-((y * 0.55) % (cinta.scrollWidth / 2)).toFixed(1)}px,0,0)`;
     pintarRecorrido(ancho, alto);
+    pintarHilo(alto);
   }
 
   const pedir = () => {
@@ -97,18 +111,24 @@ export function movimiento() {
     (entradas) =>
       entradas.forEach((e) => {
         if (!e.isIntersecting) return;
-        e.target.classList.add(e.target.classList.contains("d-ventana") ? "vivo" : "ya");
+        e.target.classList.add(e.target.matches(".d-ventana,.treinta") ? "vivo" : "ya");
         observador.unobserve(e.target);
       }),
     { rootMargin: "0px 0px -8% 0px" },
   );
 
   function prepararApariciones() {
-    $$(".g3>*,.g4>*,.tipos>li,.pasos>li,.para>a,.d-resp,.s h2,.arm,.pay>div,.cartel").forEach((el) => {
+    $$(
+      ".g3>*,.g4>*,.tipos>li,.pasos>li,.para>a,.d-resp,.s h2,.arm,.pay>div,.cartel,.hito__tx,.marcario>li,.trato>li,.plano>li,.datos>div",
+    ).forEach((el) => {
       if (el.classList.contains("ya") || el.classList.contains("sube") || el.closest(".rec")) return;
       if (el.getBoundingClientRect().top < innerHeight * 0.95) return el.classList.add("ya");
       el.classList.add("sube");
       el.style.setProperty("--d", `${Math.min(5, [...el.parentElement!.children].indexOf(el)) * 0.07}s`);
+      observador.observe(el);
+    });
+    $$(".treinta:not(.vivo)").forEach((el) => {
+      el.classList.add("espera");
       observador.observe(el);
     });
     $$(".d-ventana:not(.vivo)").forEach((el) => observador.observe(el));

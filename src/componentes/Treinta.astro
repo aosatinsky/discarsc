@@ -1,0 +1,36 @@
+---
+// El "30" de la marca: el cero es una lente que emite señal, con una foto adentro.
+import { getImage } from "astro:assets";
+import foto from "../assets/fotos/instalador.webp";
+interface Props {
+  /** Se dibuja apenas carga la página, en vez de esperar a que se vea. */
+  alCargar?: boolean;
+  id: string;
+}
+const { alCargar, id } = Astro.props;
+const chica = await getImage({ src: foto, width: 900 });
+---
+
+<div class:list={["treinta", { vivo: alCargar }]} role="img" aria-label="30 años">
+  <svg viewBox="0 0 880 470" aria-hidden="true">
+    <defs>
+      <clipPath id={id}>
+        <circle cx="540" cy="235" r="134"></circle>
+      </clipPath>
+    </defs>
+    <image
+      href={chica.src}
+      x="250"
+      y="92"
+      width="600"
+      height="450"
+      preserveAspectRatio="xMidYMid slice"
+      clip-path={`url(#${id})`}
+    />
+    <path class="tres" pathLength="1" d="M48 62H176A86 86 0 0 1 176 234H100"></path>
+    <path class="tres" pathLength="1" d="M100 234H176A87 87 0 0 1 176 408H48"></path>
+    <circle class="cero" pathLength="1" cx="540" cy="235" r="173" transform="rotate(-90 540 235)"></circle>
+    <path class="senal" d="M720.300 54.700A255 255 0 0 1 720.300 415.300"></path>
+    <path class="senal" d="M758.500 80.300A268 268 0 0 1 758.500 389.700" transform="translate(28 0)"></path>
+  </svg>
+</div>

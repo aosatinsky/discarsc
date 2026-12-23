@@ -5,6 +5,7 @@ import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
 import Cinta from "../componentes/Cinta.astro";
 import ComoTrabajamos from "../componentes/ComoTrabajamos.astro";
 import Edificio from "../componentes/Edificio.astro";
+import NosotrosBreve from "../componentes/NosotrosBreve.astro";
 import Preguntas from "../componentes/Preguntas.astro";
 import Recorrido from "../componentes/Recorrido.astro";
 import TarjetaPagina from "../componentes/TarjetaPagina.astro";
@@ -48,7 +49,7 @@ import { ruta } from "../util/enlaces";
   </section>
   <Cinta />
   <Recorrido />
-  <section class="s">
+  <section class="s" id="especialidades">
     <div class="w">
       <h2>Nuestras especialidades</h2>
       <p class="baj">
@@ -79,6 +80,7 @@ import { ruta } from "../util/enlaces";
   </section>
   <BandaEdificio />
   <ComoTrabajamos conFoto />
+  <NosotrosBreve />
   <section class="s">
     <div class="w">
       <h2>También en el mostrador</h2>
@@ -93,9 +95,6 @@ import { ruta } from "../util/enlaces";
       <div class="fila">
         <a class="d-boton d-boton--carbon" href="/productos/">
           Ver todos los rubros
-        </a>
-        <a class="d-boton d-boton--linea" href="/soporte-tecnico/">
-          Soporte técnico
         </a>
       </div>
     </div>
@@ -113,11 +112,17 @@ import { ruta } from "../util/enlaces";
       </div>
     </div>
     <div class="nieb">
-      <h2>De la telefonía a todo lo demás</h2>
+      <h2>¿Se rompió? Traelo</h2>
       <p>
-        Somos una empresa familiar tucumana. Empezamos en 1996 con telefonía y fuimos sumando seguridad, accesos y redes
-        a medida que nuestros clientes lo pedían.
+        Revisamos teléfonos, handies, porteros, cámaras y redes. Contanos marca, modelo y qué le pasa, y te decimos si
+        conviene repararlo.
       </p>
+      <div class="fila">
+        <a class="d-boton d-boton--carbon" href="/soporte-tecnico/">
+          {" "}
+          Ver soporte técnico{" "}
+        </a>
+      </div>
     </div>
   </section>
   <section class="s carb">

@@ -3,6 +3,7 @@
 export const NEGOCIO = {
   nombre: "Discar",
   razonSocial: "DISCAR S.A.S.",
+  fundacion: "1996",
   url: "https://discarsc.com.ar",
   descripcion:
     "Empresa de seguridad y comunicación de San Miguel de Tucumán, Argentina. Vende, instala y da soporte a cámaras, porteros, videoporteros, control de acceso, centrales telefónicas y redes. Representante de Payway en Tucumán.",

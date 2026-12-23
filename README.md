@@ -23,6 +23,7 @@ npm run dev
 | Los rubros de Productos                    | `src/datos/rubros.ts`                                        |
 | Productos, Soporte, Payway y Contacto      | `src/datos/paginas.ts` y su archivo en `src/pages/`          |
 | Portada: edificio, recorrido, preguntas    | `src/datos/inicio.ts` y `src/pages/index.astro`              |
+| Quiénes somos: historia, marcas, atención  | `src/datos/nosotros.ts`                                      |
 | Fotos                                      | `src/assets/fotos/` y su descripción en `src/datos/fotos.ts` |
 | Colores y tipografías                      | `src/estilos/tokens.css`                                     |
 

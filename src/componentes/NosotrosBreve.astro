@@ -1,0 +1,31 @@
+---
+import Treinta from "./Treinta.astro";
+import { DATOS, NOSOTROS } from "../datos/nosotros";
+import { ruta } from "../util/enlaces";
+---
+
+<section class="s nieb breve">
+  <div class="w dos">
+    <Treinta id="lente-breve" />
+    <div>
+      <h2>Tres décadas conectando Tucumán</h2>
+      <p class="baj">
+        Empezamos con la telefonía en 1996 y crecimos con lo que nuestros clientes nos pedían. Trabajamos con marcas
+        reconocidas y te acompañamos con una atención inigualable, antes y después de instalar.
+      </p>
+      <dl class="datos">
+        {DATOS.map((d) => (
+          <div>
+            <dt>{d.cifra}</dt>
+            <dd>{d.texto}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="fila">
+        <a class="d-boton d-boton--carbon" href={ruta(NOSOTROS.slug)}>
+          Conocé nuestra historia
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
