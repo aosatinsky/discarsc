@@ -7,8 +7,7 @@ export default {
     observability: { enabled: true },
     // Sitio 100% estático: Cloudflare sirve los archivos, sin código en el servidor.
     assets: { notFoundHandling: "404-page" },
-    // OJO: discarsc.com.ar todavía apunta a la tienda actual. Descomentar esto y
-    // desplegar pasa el dominio a esta web. Ver "Pasar el dominio" en README.md.
-    // domains: ["discarsc.com.ar"],
+    // www.discarsc.com.ar redirige acá con una regla de la zona (301).
+    domains: ["discarsc.com.ar"],
   },
 } satisfies CloudflareConfig;

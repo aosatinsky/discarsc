@@ -60,15 +60,14 @@ npm run deploy
 
 La primera vez queda en una dirección `*.workers.dev`. Esas direcciones llevan `noindex` (ver `public/_headers`) para que Google no indexe la copia de prueba.
 
-## Pasar el dominio
+## Dominio
 
-`discarsc.com.ar` todavía apunta a la tienda anterior. Antes de cambiarlo:
+`discarsc.com.ar` sirve esta web desde el 23/12/2026 (campo `domains` de `cloudflare.config.ts`). `www` redirige al dominio sin www con una regla de la zona.
 
-1. Validar textos y marcas con el local.
-2. Reemplazar las fotos ilustrativas por trabajos propios.
-3. Crear `public/_redirects` con las direcciones viejas que tienen visitas, para no perder lo ganado en Google. Una por línea: `/direccion-vieja /camaras-de-seguridad/ 301`.
-4. Descomentar `domains` en `cloudflare.config.ts` y desplegar. Si Cloudflare avisa que ya existe un registro DNS para el dominio, hay que quitar primero el que apunta a la tienda. **No tocar los registros de correo (MX y TXT).**
-5. Enviar `https://discarsc.com.ar/sitemap.xml` en Google Search Console.
+- `public/_redirects` lleva cada dirección de la tienda anterior a su página nueva. No borrarlo: conserva lo ganado en Google.
+- **No tocar los registros de correo (MX, TXT, DKIM y DMARC).** El correo está en Zoho.
+- Para volver a la tienda anterior: quitar el dominio del Worker y crear dos registros A de `discarsc.com.ar`, solo DNS, a `185.133.35.13` y `185.133.35.14`.
+- Falta: enviar `https://discarsc.com.ar/sitemap.xml` en Google Search Console y reemplazar las fotos ilustrativas por trabajos propios.
 
 ## SEO y buscadores con IA
 
