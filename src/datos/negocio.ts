@@ -6,7 +6,7 @@ export const NEGOCIO = {
   fundacion: "1996",
   url: "https://discarsc.com.ar",
   descripcion:
-    "Empresa de seguridad y comunicación de San Miguel de Tucumán, Argentina. Vende, instala y repara a domicilio cámaras, alarmas, porteros, videoporteros, control de acceso, centrales telefónicas y redes. Representante de Payway, para que los comercios cobren con tarjeta, en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
+    "Empresa de seguridad y comunicación de San Miguel de Tucumán, Argentina. Vende, instala y repara a domicilio cámaras, alarmas, porteros, videoporteros, control de acceso, centrales telefónicas y redes. En su local también vende teléfonos, radios, cables, ventiladores, iluminación led, pilas y accesorios de computación. Representante de Payway, para que los comercios cobren con tarjeta, en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
   calle: "Córdoba 429",
   ciudad: "San Miguel de Tucumán",
   provincia: "Tucumán",

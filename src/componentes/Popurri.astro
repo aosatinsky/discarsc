@@ -1,0 +1,48 @@
+---
+// La franja de "vendemos de todo": productos amontonados y una lista larga.
+import BotonWhatsApp from "./BotonWhatsApp.astro";
+import { POPURRI } from "../datos/rubros";
+interface Props {
+  titulo: string;
+  bajada: string;
+  /** En la página de productos es el encabezado principal. */
+  principal?: boolean;
+}
+const { titulo, bajada, principal } = Astro.props;
+const Titulo = principal ? "h1" : "h2";
+const EQUIPOS = ["inalambrico", "luz", "ventilador", "cables", "radio", "energia", "router", "compu"];
+---
+
+<section class="pop">
+  <div class="w">
+    <div class="pop__texto">
+      <Titulo>{titulo}</Titulo>
+      <p class="baj">{bajada}</p>
+      <div class="fila">
+        <BotonWhatsApp mensaje="Hola Discar, estoy buscando: " texto="Decinos qué buscás" clase="d-boton--carbon" />
+        {principal ? (
+          <a class="d-boton d-boton--blanco" href="/contacto/">
+            Venir al local
+          </a>
+        ) : (
+          <a class="d-boton d-boton--blanco" href="/productos/">
+            Ver los productos
+          </a>
+        )}
+      </div>
+    </div>
+    <div class="pop__pila" aria-hidden="true">
+      {EQUIPOS.map((e) => (
+        <img src={`/img/o-${e}.webp`} alt="" loading={principal ? "eager" : "lazy"} />
+      ))}
+    </div>
+    <ul class="pop__lista" aria-label="Algunos de los productos que vendemos">
+      {POPURRI.map((p) => (
+        <li>{p}</li>
+      ))}
+    </ul>
+    <p class="pop__mas">
+      Y mucho más. <span>Esto es solo una parte: si no lo ves acá, preguntanos igual.</span>
+    </p>
+  </div>
+</section>

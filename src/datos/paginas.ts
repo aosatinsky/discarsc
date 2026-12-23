@@ -3,19 +3,26 @@ export const PRODUCTOS = {
   slug: "productos",
   nombre: "Productos",
   icono: "radio",
-  corta: "Teléfonos, radios, alarmas y tecnología, para llevar o encargar.",
+  corta: "Teléfonos, radios, cables, ventiladores y de todo un poco, para llevar.",
   seo: {
-    titulo: "Telefonía, radios, alarmas y tecnología en Tucumán | Discar",
+    titulo: "Electrónica en Tucumán: teléfonos, luces led y cables | Discar",
     descripcion:
-      "Teléfonos, handies, radios, alarmas, hogar inteligente, redes y accesorios. Vení a vernos a Córdoba 429, San Miguel de Tucumán.",
+      "Teléfonos, handies, cables, ventiladores, luces led, pilas, computación y más. Vení al local: Córdoba 429, San Miguel de Tucumán.",
   },
-  h1: "Telefonía, radios y tecnología",
+  h1: "Electrónica de todo tipo, hasta pilas",
+  bajada:
+    "Teléfonos, radios, luces led, cables, ventiladores y mucho más de lo que ves acá. Contanos qué buscás y te decimos cuánto sale y si lo tenemos hoy.",
   respuesta: {
-    pregunta: "¿Dónde comprar teléfonos, handies y alarmas en Tucumán?",
+    pregunta: "¿Dónde comprar productos de electrónica en Tucumán?",
     texto:
-      "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos telefonía, radios, alarmas, cámaras, equipos de red, hogar inteligente y accesorios. Te ayudamos a elegir y, si hace falta, lo instalamos. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
+      "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos teléfonos, radios, cables, ventiladores de pie, iluminación led, estabilizadores, pilas, accesorios de computación, cámaras, alarmas y equipos de red. Te ayudamos a elegir y, si hace falta, lo instalamos. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
   },
   preguntas: [
+    {
+      pregunta: "¿Qué productos venden en el local?",
+      respuesta:
+        "De todo: teléfonos, radios, cables, luces led, ventiladores, herramientas, accesorios de computación, equipos de seguridad y hasta pilas. Lo que ves en la web es solo una parte y va cambiando. Si no encontrás algo, preguntanos igual: muchas veces lo tenemos o lo conseguimos.",
+    },
     {
       pregunta: "¿Cómo sé el precio?",
       respuesta:

@@ -1,6 +1,6 @@
 ---
-import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
 import Migas from "../componentes/Migas.astro";
+import Popurri from "../componentes/Popurri.astro";
 import Preguntas from "../componentes/Preguntas.astro";
 import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
 import TarjetaRubro from "../componentes/TarjetaRubro.astro";
@@ -11,23 +11,11 @@ import Base from "../layouts/Base.astro";
 
 <Base seo={p.seo} nombre={p.nombre} preguntas={p.preguntas}>
   <Migas nombre={p.nombre} />
-  <section class="s int" style="padding-bottom:0">
-    <div class="w">
-      <h1>{p.h1}</h1>
-      <p class="baj">
-        Contanos qué necesitás resolver y te decimos qué equipo conviene, cuánto sale y si lo tenemos hoy.
-      </p>
-      <div class="fila">
-        <BotonWhatsApp mensaje="Hola Discar, estoy buscando: " texto="Decinos qué buscás" />
-        <a class="d-boton d-boton--linea" href="/contacto/">
-          Venir al local
-        </a>
-      </div>
-    </div>
-  </section>
+  <Popurri titulo={p.h1} bajada={p.bajada} principal />
   <section class="s">
     <div class="w">
-      <div class="g4" style="margin-top:0">
+      <h2>Buscá por rubro</h2>
+      <div class="g4">
         {RUBROS.map((r) => (
           <TarjetaRubro rubro={r} />
         ))}

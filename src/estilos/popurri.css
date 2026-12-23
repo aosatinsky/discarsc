@@ -1,0 +1,117 @@
+/* Franja amarilla con los productos amontonados */
+.pop {
+  background: var(--led);
+  color: var(--sobre-led);
+  overflow: hidden;
+  padding: clamp(48px, 6.4vw, 92px) max(5vw, 18px);
+}
+.pop > .w {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+.pop__pila {
+  position: relative;
+  aspect-ratio: 1.42;
+}
+.pop__pila img {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 14px #1a171838);
+}
+/* De atrás para adelante */
+.pop__pila img:nth-child(3) {
+  left: 31%;
+  top: 0;
+  height: 84%;
+  z-index: 1;
+}
+.pop__pila img:nth-child(6) {
+  right: 3%;
+  top: 9%;
+  height: 52%;
+  z-index: 1;
+}
+.pop__pila img:nth-child(8) {
+  left: 1%;
+  top: 10%;
+  height: 50%;
+  z-index: 1;
+}
+.pop__pila img:nth-child(7) {
+  right: 1%;
+  bottom: 1%;
+  height: 40%;
+  z-index: 3;
+}
+.pop__pila img:nth-child(5) {
+  left: 61%;
+  top: 25%;
+  height: 58%;
+  transform: rotate(9deg);
+  z-index: 2;
+}
+.pop__pila img:nth-child(1) {
+  left: 21%;
+  bottom: 6%;
+  height: 60%;
+  transform: rotate(-9deg);
+  z-index: 3;
+}
+.pop__pila img:nth-child(4) {
+  left: 38%;
+  bottom: 0;
+  height: 42%;
+  z-index: 4;
+}
+.pop__pila img:nth-child(2) {
+  left: 0;
+  bottom: 0;
+  height: 42%;
+  z-index: 4;
+}
+.pop__lista {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: clamp(28px, 4vw, 44px) 0 0 !important;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font: 700 clamp(17px, 1.7vw, 21px)/1.35 var(--font-titulo);
+  letter-spacing: -0.01em;
+}
+.pop__lista li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pop__lista li:not(:last-child)::after {
+  content: "";
+  width: 8px;
+  height: 12px;
+  border-radius: 0 7px 7px 0;
+  background: var(--rojo);
+}
+.d-base .pop__mas {
+  grid-column: 1 / -1;
+  margin-top: clamp(20px, 2.6vw, 30px);
+  font: 800 clamp(28px, 4vw, 46px)/1.05 var(--font-titulo);
+  letter-spacing: -0.024em;
+}
+.pop__mas span {
+  display: block;
+  margin-top: 10px;
+  font: 600 clamp(17px, 1.6vw, 20px)/1.45 var(--font-texto);
+  letter-spacing: 0;
+}
+@media (max-width: 860px) {
+  .pop > .w {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pop__pila {
+    margin-top: 30px;
+    aspect-ratio: 1.25;
+  }
+}

@@ -12,7 +12,7 @@ const logo = readFileSync(new URL("./logo-sobre-rojo.svg", import.meta.url), "ut
 const CORTOS = {
   "": "Seguridad y comunicación en Tucumán",
   payway: "Cobrá con tarjeta en tu negocio",
-  productos: "Telefonía, radios y tecnología",
+  productos: "Electrónica de todo tipo, hasta pilas",
 };
 const PIE = { payway: "Tucumán, Salta, Jujuy, Catamarca y La Rioja" };
 const EQUIPO = { productos: "inalambrico", contacto: "telefono" };

@@ -8,6 +8,7 @@ import Edificio from "../componentes/Edificio.astro";
 import Guias from "../componentes/Guias.astro";
 import MarcaPayway from "../componentes/MarcaPayway.astro";
 import NosotrosBreve from "../componentes/NosotrosBreve.astro";
+import Popurri from "../componentes/Popurri.astro";
 import Preguntas from "../componentes/Preguntas.astro";
 import Recorrido from "../componentes/Recorrido.astro";
 import TarjetaPagina from "../componentes/TarjetaPagina.astro";
@@ -83,20 +84,21 @@ import { ruta } from "../util/enlaces";
   <BandaEdificio />
   <ComoTrabajamos conFoto />
   <NosotrosBreve />
+  <Popurri
+    titulo="También vendemos de todo, hasta pilas"
+    bajada="Un popurrí de electrónica para tu casa y tu negocio: teléfonos, luces led, cables, ventiladores de pie y lo que se te ocurra. Vení al local o preguntanos."
+  />
   <section class="s">
     <div class="w">
-      <h2>También en el mostrador</h2>
-      <p class="baj">
-        Además de instalar, vendemos equipos y accesorios. Contanos qué buscás y te decimos qué conviene.
-      </p>
+      <h2>Buscá por rubro</h2>
       <div class="g4">
-        {RUBROS.slice(0, 4).map((r) => (
+        {RUBROS.slice(0, 8).map((r) => (
           <TarjetaRubro rubro={r} />
         ))}
       </div>
       <div class="fila">
         <a class="d-boton d-boton--carbon" href="/productos/">
-          Ver todos los rubros
+          Ver todo lo que vendemos
         </a>
       </div>
     </div>
