@@ -1,0 +1,51 @@
+---
+// El edificio de la portada: ventanas con forma de D y botones que explican cada solución.
+import { EDIFICIO } from "../datos/inicio";
+import { ruta } from "../util/enlaces";
+const PRENDIDAS = ["2,0", "1,2", "3,1", "0,1"];
+const ventanas = [0, 1, 2, 3].flatMap((j) =>
+  [0, 1, 2, 3].map((i) => ({
+    d: `M${118 + i * 98} ${112 + j * 102}H${118 + i * 98 + 37}A29 29 0 0 1 ${118 + i * 98 + 37} ${112 + j * 102 + 58}H${118 + i * 98}Z`,
+    color: PRENDIDAS.includes(`${i},${j}`) ? "#e2f23c" : "#1a1718",
+  })),
+);
+const [primero] = EDIFICIO;
+---
+
+<div>
+  <div class="edi">
+    <img class="pegada" src="/img/o-camara.webp" alt="" />
+    <svg viewBox="0 0 600 640" aria-hidden="true">
+      <path stroke="#1a1718" stroke-width="7" d="M160 70V14M140 24H180M146 40H174"></path>
+      <path fill="#fff" d="M86 70H520V620H86Z"></path>
+      <path fill="#d8d6d3" d="M486 70H520V620H486Z"></path>
+      <path fill="#1a1718" d="M74 62H532V80H74Z"></path>
+      {ventanas.map((v) => (
+        <path data-ventana fill={v.color} d={v.d}></path>
+      ))}
+      <path fill="#f1f1ef" d="M86 520H520V620H86Z"></path>
+      <path fill="#1a1718" d="M86 514H520V522H86Z"></path>
+      <path fill="#1a1718" d="M236 540H290A40 40 0 0 1 290 620H236Z"></path>
+      <path stroke="#fff" stroke-width="4" d="M262 566V594"></path>
+      <path fill="#1a1718" d="M20 618H580V632H20Z"></path>
+    </svg>
+    {EDIFICIO.map((p, i) => (
+      <button
+        type="button"
+        class="pin"
+        style={`left:${p.x}%;top:${p.y}%`}
+        aria-pressed={i === 0 ? "true" : "false"}
+        data-t={p.titulo}
+        data-d={p.texto}
+        data-l={ruta(p.slug)}
+      >
+        <img src={`/img/${p.icono}.svg`} alt={p.titulo} />
+      </button>
+    ))}
+  </div>
+  <div class="pie" aria-live="polite">
+    <b>{primero.titulo}</b>
+    <p>{primero.texto}</p>
+    <a href={ruta(primero.slug)}>Ver {primero.titulo.toLowerCase()}</a>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+---
+import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
+import Migas from "../componentes/Migas.astro";
+import Opciones from "../componentes/Opciones.astro";
+import Preguntas from "../componentes/Preguntas.astro";
+import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
+import Ventana from "../componentes/Ventana.astro";
+import { SOPORTE as p } from "../datos/paginas";
+import Base from "../layouts/Base.astro";
+---
+
+<Base seo={p.seo} nombre={p.nombre} preguntas={p.preguntas}>
+  <Migas nombre={p.nombre} />
+  <section class="s int">
+    <div class="w dos">
+      <div>
+        <h1>{p.h1}</h1>
+        <p class="baj">Contanos marca, modelo y qué le pasa. Te decimos si conviene traerlo, repararlo o cambiarlo.</p>
+        <div class="fila">
+          <BotonWhatsApp
+            mensaje="Hola Discar, necesito soporte técnico. Equipo: … Marca y modelo: … Falla: …"
+            texto="Contanos la falla"
+          />
+        </div>
+      </div>
+      <Ventana imagen={{ equipo: "radio" }} />
+    </div>
+  </section>
+  <RespuestaDirecta respuesta={p.respuesta} />
+  <Opciones titulo="Qué revisamos" lista={p.revisamos} />
+  <Preguntas lista={p.preguntas} niebla />
+</Base>

@@ -1,0 +1,45 @@
+---
+import BotonWhatsApp from "./BotonWhatsApp.astro";
+import { SOLUCIONES } from "../datos/soluciones";
+import { ruta } from "../util/enlaces";
+const actual = Astro.url.pathname;
+const MENU = [
+  ["edificios-y-consorcios", "Edificios"],
+  ["empresas-y-comercios", "Empresas"],
+  ["productos", "Productos"],
+  ["soporte-tecnico", "Soporte"],
+  ["payway", "Payway"],
+  ["contacto", "Contacto"],
+];
+const aca = (slug: string) => (actual === ruta(slug) ? "page" : undefined);
+---
+
+<header class="cab">
+  <div class="w">
+    <a class="lg" href="/" aria-label="Discar, inicio">
+      <img src="/img/discar-logo.svg" alt="Discar Soluciones Tecnológicas" width="206" height="36" />
+    </a>
+    <button class="bm" type="button" aria-expanded="false" aria-controls="men">
+      Menú
+    </button>
+    <nav id="men" aria-label="Principal">
+      <details>
+        <summary>Soluciones</summary>
+        <div class="sub">
+          {SOLUCIONES.map((s) => (
+            <a href={ruta(s.slug)} aria-current={aca(s.slug)}>
+              {s.nombre}
+            </a>
+          ))}
+        </div>
+      </details>
+      {MENU.map(([slug, texto]) => (
+        <a href={ruta(slug)} aria-current={aca(slug)}>
+          {texto}
+        </a>
+      ))}
+      <BotonWhatsApp mensaje="Hola Discar, quiero hacer una consulta. " texto="WhatsApp" />
+    </nav>
+  </div>
+  <hr class="d-doble" />
+</header>

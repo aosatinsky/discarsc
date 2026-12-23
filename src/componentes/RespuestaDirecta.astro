@@ -1,0 +1,25 @@
+---
+import { ACTUALIZADO } from "../datos/negocio";
+import type { Respuesta } from "../datos/tipos";
+interface Props {
+  respuesta: Respuesta;
+  style?: string;
+}
+const { respuesta, style } = Astro.props;
+const fecha = new Date(`${ACTUALIZADO}T12:00:00Z`).toLocaleDateString("es-AR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<section class="s resp" style={style}>
+  <div class="w">
+    <div class="d-resp">
+      <h2>{respuesta.pregunta}</h2>
+      <p>{respuesta.texto}</p>
+      <small>Actualizado el {fecha}</small>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import IconoWhatsApp from "./IconoWhatsApp.astro";
+import { LUGARES, NECESIDADES, NEGOCIO } from "../datos/negocio";
+interface Props {
+  preseleccion?: string[];
+}
+const { preseleccion = [] } = Astro.props;
+---
+
+<form class="arm" data-arm>
+  <fieldset>
+    <legend>¿Para dónde es?</legend>
+    <div class="chips">
+      {LUGARES.map(([t, v], i) => (
+        <label>
+          <input type="radio" name="lugar" value={v} checked={i === 1} />
+          <span>{t}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>¿Qué necesitás?</legend>
+    <div class="chips">
+      {NECESIDADES.map(([t, v]) => (
+        <label>
+          <input type="checkbox" name="necesita" value={v} checked={preseleccion.includes(t)} />
+          <span>{t}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <p class="msj" aria-live="polite"></p>
+  <a class="d-boton" href={`https://wa.me/${NEGOCIO.whatsappEnlace}`}>
+    <IconoWhatsApp />
+    Mandar por WhatsApp
+  </a>
+</form>

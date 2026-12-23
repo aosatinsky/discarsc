@@ -1,0 +1,17 @@
+---
+import type { Rubro } from "../datos/tipos";
+import { whatsapp } from "../util/enlaces";
+interface Props {
+  rubro: Rubro;
+}
+const { rubro } = Astro.props;
+---
+
+<a class="rub" href={whatsapp(`Hola Discar, busco algo de ${rubro.nombre.toLowerCase()}: `)}>
+  <span class="rub__f">
+    <img src={`/img/o-${rubro.equipo}.webp`} alt="" loading="lazy" />
+  </span>
+  <h3>{rubro.nombre}</h3>
+  <p>{rubro.texto}</p>
+  <span class="d-ir">Consultar</span>
+</a>

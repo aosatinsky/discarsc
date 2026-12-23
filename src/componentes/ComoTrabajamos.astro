@@ -1,0 +1,25 @@
+---
+import Ventana from "./Ventana.astro";
+import { PASOS } from "../datos/inicio";
+interface Props {
+  conFoto?: boolean;
+}
+const { conFoto } = Astro.props;
+---
+
+<section class:list={["s", "carb", { confoto: conFoto }]}>
+  <div class:list={["w", { dos: conFoto }]}>
+    {conFoto && <Ventana imagen={{ foto: "instalador" }} />}
+    <div>
+      <h2>Un solo equipo, de la consulta al soporte</h2>
+      <ol class="pasos">
+        {PASOS.map((p) => (
+          <li>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

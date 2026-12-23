@@ -1,0 +1,59 @@
+---
+import ArmarConsulta from "./ArmarConsulta.astro";
+import BotonWhatsApp from "./BotonWhatsApp.astro";
+import Migas from "./Migas.astro";
+import Opciones from "./Opciones.astro";
+import Preguntas from "./Preguntas.astro";
+import RespuestaDirecta from "./RespuestaDirecta.astro";
+import TarjetaPagina from "./TarjetaPagina.astro";
+import Ventana from "./Ventana.astro";
+import type { Sector } from "../datos/tipos";
+import { enFrase } from "../util/enlaces";
+interface Props {
+  sector: Sector;
+}
+const { sector: s } = Astro.props;
+---
+
+<Migas nombre={s.nombre} />
+<section class="s rojo hero">
+  <div class="w">
+    <div>
+      <h1>{s.h1}</h1>
+      <p class="baj" style="font-weight:600;max-width:27em">
+        {s.bajada}
+      </p>
+      <div class="fila">
+        <BotonWhatsApp
+          mensaje={`Hola Discar, quiero un presupuesto para ${enFrase(s.nombre)}. `}
+          texto="Pedí un presupuesto"
+          clase="d-boton--blanco"
+        />
+      </div>
+    </div>
+    <Ventana imagen={s.imagen} clara prioridad />
+  </div>
+</section>
+<div style="height:clamp(36px,5vw,64px)"></div>
+<RespuestaDirecta respuesta={s.respuesta} />
+<Opciones {...s.opciones} />
+<section class="s nieb">
+  <div class="w">
+    <h2>Lo que instalamos</h2>
+    <div class="g3">
+      {s.instalamos.map((slug) => (
+        <TarjetaPagina slug={slug} />
+      ))}
+    </div>
+  </div>
+</section>
+<section class="s carb">
+  <div class="w dos">
+    <div>
+      <h2>Armá tu consulta en un minuto</h2>
+      <p class="baj">Elegí y mandala. Nos llega ordenada y te respondemos más rápido.</p>
+    </div>
+    <ArmarConsulta preseleccion={s.preseleccion} />
+  </div>
+</section>
+<Preguntas lista={s.preguntas} />

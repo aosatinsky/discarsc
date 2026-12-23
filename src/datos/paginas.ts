@@ -1,0 +1,162 @@
+// Productos, Soporte técnico, Payway y Contacto.
+export const PRODUCTOS = {
+  slug: "productos",
+  nombre: "Productos",
+  icono: "radio",
+  corta: "Teléfonos, radios, alarmas y tecnología, para llevar o encargar.",
+  seo: {
+    titulo: "Telefonía, radios, alarmas y tecnología en Tucumán | Discar",
+    descripcion:
+      "Teléfonos, handies, radios, alarmas, hogar inteligente, redes y accesorios. Vení a vernos a Córdoba 429, San Miguel de Tucumán.",
+  },
+  h1: "Telefonía, radios y tecnología",
+  respuesta: {
+    pregunta: "¿Dónde comprar teléfonos, handies y alarmas en Tucumán?",
+    texto:
+      "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos telefonía, radios, alarmas, cámaras, equipos de red, hogar inteligente y accesorios. Te ayudamos a elegir y, si hace falta, lo instalamos. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
+  },
+  preguntas: [
+    {
+      pregunta: "¿Cómo sé el precio?",
+      respuesta:
+        "Escribinos por WhatsApp con lo que buscás. Te respondemos con opciones, precio y disponibilidad del día.",
+    },
+    {
+      pregunta: "¿Me ayudan a elegir?",
+      respuesta: "Sí. Contanos para qué lo necesitás y te recomendamos lo que te sirve, sin venderte de más.",
+    },
+    {
+      pregunta: "¿Lo pueden instalar?",
+      respuesta: "Sí, si es un equipo que lleva instalación. También podés llevarlo e instalarlo vos.",
+    },
+    {
+      pregunta: "¿Consiguen repuestos o equipos por encargo?",
+      respuesta: "Muchas veces sí. Mandanos marca, modelo o una foto y lo buscamos.",
+    },
+  ],
+};
+
+export const SOPORTE = {
+  slug: "soporte-tecnico",
+  nombre: "Soporte técnico",
+  icono: "service",
+  corta: "Revisamos teléfonos, radios, porteros, cámaras y redes.",
+  seo: {
+    titulo: "Soporte técnico en Tucumán: telefonía y radios | Discar",
+    descripcion:
+      "Soporte técnico de centrales, teléfonos, radios, porteros, cámaras y redes en Tucumán. Traé tu equipo a Córdoba 429.",
+  },
+  h1: "Soporte técnico en Tucumán",
+  respuesta: {
+    pregunta: "¿Dónde llevar a reparar un teléfono, un portero o un handy en Tucumán?",
+    texto:
+      "En Discar, Córdoba 429, San Miguel de Tucumán, damos soporte técnico a centrales telefónicas, teléfonos, radios, porteros, cámaras, controles de acceso y redes. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
+  },
+  revisamos: [
+    {
+      titulo: "Centrales y teléfonos",
+      texto: "Panasonic, Nexo, Motorola y otras marcas.",
+    },
+    {
+      titulo: "Radios y handies",
+      texto: "Programación, accesorios y reparación.",
+    },
+    {
+      titulo: "Porteros y videoporteros",
+      texto: "No suena, no abre o no se escucha.",
+    },
+    {
+      titulo: "Cámaras y grabadores",
+      texto: "Sin imagen, sin grabar o sin acceso desde el celular.",
+    },
+    {
+      titulo: "Control de acceso",
+      texto: "Altas, bajas y equipos que no responden.",
+    },
+    {
+      titulo: "Redes y wifi",
+      texto: "Cortes, zonas sin señal y equipos mal configurados.",
+    },
+  ],
+  preguntas: [
+    {
+      pregunta: "¿Reparan equipos que no compré ahí?",
+      respuesta: "Consultanos con marca, modelo y falla. Te decimos si podemos revisarlo.",
+    },
+    {
+      pregunta: "¿Tengo que llevar el equipo?",
+      respuesta: "Lo portátil, sí: teléfonos, radios y handies. Para instalaciones fijas, escribinos primero.",
+    },
+  ],
+};
+
+export const PAYWAY = {
+  slug: "payway",
+  nombre: "Payway",
+  icono: "posnet",
+  corta: "Tarjeta, QR y sin contacto, con soporte acá en Tucumán.",
+  seo: {
+    titulo: "Payway en Tucumán: posnet para tu comercio | Discar",
+    descripcion:
+      "Somos representantes de Payway en Tucumán. Alta y soporte de tu terminal para cobrar con tarjeta, QR y sin contacto.",
+  },
+  h1: "Payway en Tucumán: cobrá con tarjeta y QR",
+  respuesta: {
+    pregunta: "¿Cómo conseguir un posnet Payway en Tucumán?",
+    texto:
+      "Discar es representante de Payway en Tucumán. Podés pedir la terminal para tu comercio en Córdoba 429, San Miguel de Tucumán, o por WhatsApp al 381 593-8628. Con ella cobrás con débito, crédito, QR y pagos sin contacto, y tenés soporte local.",
+  },
+  incluye: [
+    {
+      titulo: "Tarjetas",
+      texto: "Débito y crédito de las principales marcas.",
+    },
+    {
+      titulo: "QR",
+      texto: "Tus clientes pagan con su billetera digital.",
+    },
+    {
+      titulo: "Sin contacto",
+      texto: "Con tarjeta, celular o reloj.",
+    },
+    {
+      titulo: "Control de ventas",
+      texto: "Consultás los movimientos desde la aplicación o la web.",
+    },
+    {
+      titulo: "Alta",
+      texto: "Te decimos qué documentación hace falta.",
+    },
+    {
+      titulo: "Soporte",
+      texto: "Si la terminal falla, nos escribís a nosotros.",
+    },
+  ],
+  preguntas: [
+    {
+      pregunta: "¿Discar es Payway?",
+      respuesta: "No. Discar es una empresa tucumana que actúa como representante de Payway en la provincia.",
+    },
+    {
+      pregunta: "¿Qué costos y plazos tiene?",
+      respuesta: "Dependen del plan y del rubro. Escribinos y te pasamos las condiciones vigentes.",
+    },
+    {
+      pregunta: "¿Dan soporte si mi terminal ya es de Payway?",
+      respuesta: "Sí. Decinos el modelo de la terminal y qué mensaje aparece.",
+    },
+  ],
+};
+
+export const CONTACTO = {
+  slug: "contacto",
+  nombre: "Contacto",
+  icono: "ubicacion",
+  corta: "",
+  seo: {
+    titulo: "Contacto, horarios y cómo llegar | Discar Tucumán",
+    descripcion:
+      "Córdoba 429, San Miguel de Tucumán. Lunes a viernes 8:30 a 13 y 17 a 20:30, sábados 9 a 13. WhatsApp 381 593-8628.",
+  },
+  h1: "Estamos en Córdoba 429",
+};

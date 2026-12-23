@@ -1,0 +1,37 @@
+---
+// Las escenas que se expanden como una onda al bajar. La animación está en scripts/movimiento.ts.
+import { RECORRIDO } from "../datos/inicio";
+import { ruta } from "../util/enlaces";
+const TONO = { rojo: "r", niebla: "ni", led: "l", carbon: "c" };
+---
+
+<section class="rec" aria-label="Todo conectado">
+  <div class="fijo">
+    {RECORRIDO.map((e) => (
+      <div class:list={["capa", TONO[e.tono]]}>
+        <svg class="ondas" viewBox="-500 -500 1000 1000" aria-hidden="true">
+          {[190, 290, 390, 480].map((r) => (
+            <circle r={r} pathLength="100"></circle>
+          ))}
+        </svg>
+        <div class="w">
+          <div class="txt">
+            <h2>{e.titulo}</h2>
+            <p class="baj">{e.texto}</p>
+            <a class="d-boton" href={ruta(e.slug)}>
+              {e.enlace}
+            </a>
+          </div>
+          <div class="eq">
+            <img src={`/img/o-${e.equipo}.webp`} alt="" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    ))}
+    <div class="guia" aria-hidden="true">
+      {RECORRIDO.map(() => (
+        <i></i>
+      ))}
+    </div>
+  </div>
+</section>

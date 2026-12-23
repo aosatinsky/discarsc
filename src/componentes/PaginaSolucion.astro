@@ -1,0 +1,49 @@
+---
+import BotonWhatsApp from "./BotonWhatsApp.astro";
+import ComoTrabajamos from "./ComoTrabajamos.astro";
+import Ejemplos from "./Ejemplos.astro";
+import Migas from "./Migas.astro";
+import Opciones from "./Opciones.astro";
+import Preguntas from "./Preguntas.astro";
+import RespuestaDirecta from "./RespuestaDirecta.astro";
+import TarjetaPagina from "./TarjetaPagina.astro";
+import Ventana from "./Ventana.astro";
+import type { Solucion } from "../datos/tipos";
+import { enFrase } from "../util/enlaces";
+interface Props {
+  solucion: Solucion;
+}
+const { solucion: s } = Astro.props;
+---
+
+<Migas nombre={s.nombre} />
+<section class="s int">
+  <div class="w dos">
+    <div>
+      <h1>{s.h1}</h1>
+      <p class="baj">{s.bajada}</p>
+      <div class="fila">
+        <BotonWhatsApp mensaje={`Hola Discar, quiero consultar por ${enFrase(s.nombre)} para `} />
+        <a class="d-boton d-boton--linea" href="/contacto/">
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+    <Ventana imagen={s.imagen} prioridad />
+  </div>
+</section>
+<RespuestaDirecta respuesta={s.respuesta} />
+<Opciones {...s.opciones} />
+<Ejemplos solucion={s} />
+<ComoTrabajamos />
+<Preguntas lista={s.preguntas} />
+<section class="s nieb">
+  <div class="w">
+    <h2>Suele ir de la mano con</h2>
+    <div class="g3">
+      {s.relacionadas.map((slug) => (
+        <TarjetaPagina slug={slug} />
+      ))}
+    </div>
+  </div>
+</section>

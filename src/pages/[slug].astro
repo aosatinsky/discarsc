@@ -1,0 +1,21 @@
+---
+// Una página por cada solución y cada sector de src/datos/.
+import PaginaSector from "../componentes/PaginaSector.astro";
+import PaginaSolucion from "../componentes/PaginaSolucion.astro";
+import { SECTORES } from "../datos/sectores";
+import { SOLUCIONES } from "../datos/soluciones";
+import Base from "../layouts/Base.astro";
+
+export const getStaticPaths = () => [
+  ...SOLUCIONES.map((p) => ({ params: { slug: p.slug } })),
+  ...SECTORES.map((p) => ({ params: { slug: p.slug } })),
+];
+const solucion = SOLUCIONES.find((p) => p.slug === Astro.params.slug);
+const sector = SECTORES.find((p) => p.slug === Astro.params.slug);
+const p = (solucion ?? sector)!;
+---
+
+<Base seo={p.seo} nombre={p.nombre} preguntas={p.preguntas} servicio={solucion}>
+  {solucion && <PaginaSolucion solucion={solucion} />}
+  {sector && <PaginaSector sector={sector} />}
+</Base>

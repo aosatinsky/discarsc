@@ -1,0 +1,48 @@
+---
+import { HORARIO_TEXTO, NEGOCIO } from "../datos/negocio";
+import { SECTORES } from "../datos/sectores";
+import { SOLUCIONES } from "../datos/soluciones";
+import { pagina, ruta } from "../util/enlaces";
+const COLUMNAS = [
+  { titulo: "Soluciones", enlaces: SOLUCIONES },
+  { titulo: "Para quién", enlaces: SECTORES },
+  { titulo: "Más", enlaces: ["productos", "soporte-tecnico", "payway", "contacto"].map(pagina) },
+];
+---
+
+<footer class="s carb foot">
+  <div class="w">
+    <img
+      src="/img/discar-logo-negativo.svg"
+      alt="Discar Soluciones Tecnológicas"
+      width="270"
+      height="48"
+      loading="lazy"
+    />
+    <div class="cols">
+      {COLUMNAS.map((c) => (
+        <div>
+          <h3>{c.titulo}</h3>
+          {c.enlaces.map((p) => (
+            <a href={ruta(p.slug)}>{p.nombre}</a>
+          ))}
+        </div>
+      ))}
+      <div>
+        <h3>Discar</h3>
+        <p>
+          {NEGOCIO.calle}, {NEGOCIO.ciudad}
+          <br />
+          {HORARIO_TEXTO.semana}
+          <br />
+          {HORARIO_TEXTO.sabado}
+        </p>
+        <a href={`tel:${NEGOCIO.telefonoEnlace}`}>{NEGOCIO.telefono}</a>
+        <a href={`https://wa.me/${NEGOCIO.whatsappEnlace}`}>WhatsApp {NEGOCIO.whatsapp}</a>
+      </div>
+    </div>
+    <p class="n" style="margin-top:34px">
+      {NEGOCIO.razonSocial} Las imágenes son ilustrativas.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  nombre: string;
+}
+const { nombre } = Astro.props;
+---
+
+<nav class="mig" aria-label="Camino">
+  <div class="w">
+    <ol class="d-migas">
+      <li>
+        <a href="/">Inicio</a>
+      </li>
+      <li aria-current="page">{nombre}</li>
+    </ol>
+  </div>
+</nav>

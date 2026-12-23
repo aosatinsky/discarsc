@@ -1,0 +1,55 @@
+---
+import ArmarConsulta from "../componentes/ArmarConsulta.astro";
+import Migas from "../componentes/Migas.astro";
+import { HORARIO_TEXTO, NEGOCIO } from "../datos/negocio";
+import { CONTACTO as p } from "../datos/paginas";
+import Base from "../layouts/Base.astro";
+---
+
+<Base seo={p.seo} nombre={p.nombre}>
+  <Migas nombre={p.nombre} />
+  <section class="s int">
+    <div class="w dos" style="align-items:start">
+      <div>
+        <h1>{p.h1}</h1>
+        <p class="baj">En pleno centro de San Miguel de Tucumán, con estacionamiento.</p>
+        <dl class="mapa" style="margin-top:28px">
+          <dt style="margin-top:0">Ahora</dt>
+          <dd>
+            <span class="d-est" data-hora style="color:#fff">
+              Lunes a sábado
+            </span>
+          </dd>
+          <dt>Dirección</dt>
+          <dd>
+            {NEGOCIO.calle}, {NEGOCIO.ciudad}
+            <br />
+            <a href={NEGOCIO.mapa}>Abrir en Google Maps</a>
+          </dd>
+          <dt>Horario</dt>
+          <dd>
+            {HORARIO_TEXTO.semana}
+            <br />
+            {HORARIO_TEXTO.sabado}
+          </dd>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a href={`https://wa.me/${NEGOCIO.whatsappEnlace}`}>{NEGOCIO.whatsapp}</a>
+          </dd>
+          <dt>Teléfono</dt>
+          <dd>
+            <a href={`tel:${NEGOCIO.telefonoEnlace}`}>{NEGOCIO.telefono}</a>
+          </dd>
+          <dt>Correo</dt>
+          <dd>
+            <a href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a>
+          </dd>
+        </dl>
+      </div>
+      <div class="nieb" style="padding:clamp(16px,3vw,34px)">
+        <h2 style="margin-bottom:20px">Armá tu consulta</h2>
+        <ArmarConsulta />
+      </div>
+    </div>
+  </section>
+</Base>

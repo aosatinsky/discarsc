@@ -1,0 +1,16 @@
+---
+import { enFrase, pagina, ruta } from "../util/enlaces";
+interface Props {
+  slug: string;
+}
+const p = pagina(Astro.props.slug);
+---
+
+<a class="d-serv" href={ruta(p.slug)}>
+  <span class="d-serv__ic">
+    <img src={`/img/${p.icono}.svg`} alt="" width="38" height="38" />
+  </span>
+  <h3>{p.nombre}</h3>
+  <p>{p.corta}</p>
+  <span class="d-ir">Ver {enFrase(p.nombre)}</span>
+</a>

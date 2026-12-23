@@ -1,0 +1,410 @@
+/* Discar: componentes. Los valores salen de tokens.json */
+* {
+  box-sizing: border-box;
+}
+.d-base {
+  font: 400 17px/1.55 var(--font-texto);
+  color: var(--texto);
+  background: var(--fondo);
+}
+.d-base :focus-visible,
+.d-boton:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+.d-base h1,
+.d-base h2,
+.d-base h3,
+.d-base p,
+.d-base ul,
+.d-base dl,
+.d-base dd {
+  margin: 0;
+}
+.d-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 30px 12px 22px;
+  border: 0;
+  border-radius: var(--radio-recto) var(--radio-d) var(--radio-d) var(--radio-recto);
+  background: var(--rojo-accion);
+  color: var(--sobre-rojo);
+  font: 700 17px/1.2 var(--font-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: padding-right 0.18s;
+}
+.d-boton:hover {
+  padding-right: 40px;
+}
+.d-boton svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.d-boton--carbon {
+  background: var(--texto);
+  color: var(--fondo);
+}
+.d-boton--linea {
+  background: transparent;
+  color: var(--texto);
+  box-shadow: inset 0 0 0 2px var(--borde-control);
+}
+.d-boton--blanco {
+  background: #fff;
+  color: var(--carbon);
+}
+.d-boton[disabled] {
+  background: var(--niebla);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+  padding-right: 30px;
+}
+.d-cab {
+  background: #fff;
+  color: var(--carbon);
+}
+.d-cab__fila {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  flex-wrap: wrap;
+}
+.d-cab__fila > img,
+.d-cab__fila > a > img {
+  display: block;
+  width: 196px;
+  height: auto;
+}
+.d-cab nav {
+  display: flex;
+  gap: 4px 22px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.d-cab nav a {
+  color: var(--carbon);
+  font: 600 16px/1.2 var(--font-texto);
+  text-decoration: none;
+  padding: 12px 0;
+}
+.d-cab nav a:hover,
+.d-cab nav a[aria-current] {
+  box-shadow: inset 0 -3px var(--rojo);
+}
+.d-doble {
+  border: 0;
+  height: 9px;
+  margin: 0;
+  border-top: var(--trazo-rojo) solid var(--rojo);
+  border-bottom: var(--trazo-gris) solid var(--gris-logo);
+  background: transparent;
+}
+.d-ventana {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.07;
+  width: 100%;
+  container-type: inline-size;
+}
+.d-ventana__d {
+  position: absolute;
+  inset: 0 25.2% 0 0;
+  background: #f1f1ef;
+  border-radius: 0 46.7cqw 46.7cqw 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.d-ventana__d img {
+  width: 82%;
+  height: 86%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.d-ventana__a {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--rojo);
+}
+.d-serv {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-chico) var(--radio-chico) var(--radio-esquina) var(--radio-chico);
+  padding: 24px;
+  text-decoration: none;
+  height: 100%;
+}
+.d-serv__ic {
+  width: 60px;
+  height: 60px;
+  background: #f1f1ef;
+  border-radius: 0 30px 30px 0;
+  display: grid;
+  place-items: center;
+  padding-right: 4px;
+}
+.d-serv__ic img {
+  width: 38px;
+  height: 38px;
+}
+.d-serv h3,
+.d-prod h3,
+.d-preg summary {
+  font: 700 19px/1.25 var(--font-titulo);
+  letter-spacing: -0.01em;
+}
+.d-serv p {
+  color: var(--texto-suave);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.d-ir {
+  margin-top: auto;
+  font: 700 16px/1.3 var(--font-texto);
+  color: var(--rojo-texto);
+}
+.d-ir::after {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 12px;
+  margin-left: 8px;
+  background: currentColor;
+  border-radius: 0 7px 7px 0;
+  vertical-align: -1px;
+}
+a.d-serv:hover {
+  border-color: var(--rojo);
+}
+a.d-serv:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.d-prod {
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-chico) var(--radio-chico) var(--radio-esquina) var(--radio-chico);
+  overflow: hidden;
+  height: 100%;
+}
+.d-prod__foto {
+  background: #f1f1ef;
+  aspect-ratio: 1.25;
+  display: grid;
+  place-items: center;
+}
+.d-prod__foto img {
+  width: 78%;
+  height: 86%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.d-prod__txt {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.d-prod__txt > span.m {
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+.d-prod .p {
+  font: 800 26px/1.1 var(--font-titulo);
+  letter-spacing: -0.02em;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.d-prod .p--c {
+  font-size: 19px;
+  color: var(--rojo-texto);
+}
+.d-est {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1.3 var(--font-texto);
+  color: var(--texto);
+  align-self: flex-start;
+}
+.d-est::before {
+  content: "";
+  width: 13px;
+  height: 14px;
+  border-radius: 0 7px 7px 0;
+  background: var(--led);
+  box-shadow: 0 0 0 2px var(--carbon);
+}
+.d-est--pedido::before {
+  background: #fff;
+}
+.d-est--cerrado::before {
+  background: var(--carbon);
+  box-shadow: 0 0 0 2px var(--gris-logo);
+}
+.d-resp {
+  background: var(--niebla);
+  border-radius: 0 0 var(--radio-esquina) 0;
+  padding: 28px 30px;
+  display: grid;
+  gap: 12px;
+  color: var(--texto);
+}
+.d-resp > p {
+  font-size: 20px;
+  line-height: 1.45;
+  max-width: 62ch;
+}
+.d-resp small {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+.d-preg {
+  border-top: 1px solid var(--linea);
+  color: var(--texto);
+}
+.d-preg:last-of-type {
+  border-bottom: 1px solid var(--linea);
+}
+.d-preg summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 40px 18px 0;
+  position: relative;
+}
+.d-preg summary::-webkit-details-marker {
+  display: none;
+}
+.d-preg summary::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 24px;
+  width: 12px;
+  height: 16px;
+  border-radius: 0 9px 9px 0;
+  background: var(--rojo);
+  transition: transform 0.18s;
+}
+.d-preg[open] summary::after {
+  transform: rotate(90deg);
+}
+.d-preg p {
+  padding: 0 40px 20px 0;
+  max-width: 66ch;
+  color: var(--texto-suave);
+}
+.d-local {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px 30px;
+  background: var(--carbon);
+  color: #fff;
+  padding: 32px 30px;
+  border-radius: 0 0 var(--radio-esquina) 0;
+}
+.d-local dt {
+  font-size: 15px;
+  color: #c9c5c4;
+  margin-bottom: 3px;
+}
+.d-local dd {
+  font: 600 17px/1.45 var(--font-texto);
+}
+.d-local a {
+  color: #fff;
+  text-underline-offset: 3px;
+}
+.d-local .d-est {
+  color: #fff;
+}
+.d-local a:focus-visible {
+  outline-color: var(--led);
+}
+.d-migas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  font-size: 15px;
+  color: var(--texto-suave);
+}
+.d-migas li + li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 9px;
+  border-radius: 0 5px 5px 0;
+  background: var(--rojo);
+  margin-right: 8px;
+  margin-left: 2px;
+}
+.d-migas a {
+  color: inherit;
+}
+.d-campo {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  color: var(--texto);
+}
+.d-campo label {
+  font: 600 16px/1.3 var(--font-texto);
+}
+.d-campo__f {
+  display: flex;
+}
+.d-campo input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  font: 400 17px/1.3 var(--font-texto);
+  background: var(--superficie);
+  color: var(--texto);
+  border: 2px solid var(--borde-control);
+  border-radius: var(--radio-chico);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.d-campo input::placeholder {
+  color: var(--texto-suave);
+}
+.d-campo__f input:not(:last-child) {
+  border-right: 0;
+  border-radius: 3px 0 0 3px;
+}
+.d-campo small {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+.d-campo--error input {
+  border-color: var(--rojo-texto);
+}
+.d-campo--error small {
+  color: var(--rojo-texto);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .d-boton,
+  .d-preg summary::after {
+    transition: none;
+  }
+}

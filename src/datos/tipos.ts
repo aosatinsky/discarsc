@@ -1,0 +1,50 @@
+export interface Texto {
+  titulo: string;
+  texto: string;
+}
+export interface Pregunta {
+  pregunta: string;
+  respuesta: string;
+}
+export interface Respuesta {
+  pregunta: string;
+  texto: string;
+}
+/** "foto" busca en src/assets/fotos/; "equipo" busca en public/img/o-*.webp */
+export type Imagen = { foto: string } | { equipo: string };
+export interface Ejemplo {
+  titulo: string;
+  icono: string;
+  incluye: string[];
+}
+
+interface Base {
+  slug: string;
+  nombre: string;
+  icono: string;
+  /** Frase corta para las tarjetas */
+  corta: string;
+  /** Título hasta 62 caracteres, descripción hasta 158 */
+  seo: { titulo: string; descripcion: string };
+  h1: string;
+  bajada: string;
+  imagen: Imagen;
+  /** Respuesta directa: es lo que citan Google y los asistentes de IA */
+  respuesta: Respuesta;
+  opciones: { titulo: string; lista: Texto[] };
+  preguntas: Pregunta[];
+}
+export interface Solucion extends Base {
+  ejemplos: Ejemplo[];
+  marcas: string[];
+  relacionadas: string[];
+}
+export interface Sector extends Base {
+  instalamos: string[];
+  preseleccion: string[];
+}
+export interface Rubro {
+  equipo: string;
+  nombre: string;
+  texto: string;
+}

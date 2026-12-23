@@ -1,0 +1,34 @@
+---
+import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
+import Migas from "../componentes/Migas.astro";
+import Opciones from "../componentes/Opciones.astro";
+import Preguntas from "../componentes/Preguntas.astro";
+import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
+import Ventana from "../componentes/Ventana.astro";
+import { PAYWAY as p } from "../datos/paginas";
+import Base from "../layouts/Base.astro";
+---
+
+<Base seo={p.seo} nombre={p.nombre} preguntas={p.preguntas}>
+  <Migas nombre={p.nombre} />
+  <section class="s int">
+    <div class="w dos">
+      <div>
+        <h1>{p.h1}</h1>
+        <p class="baj">
+          Somos representantes de Payway. Te ayudamos con el alta y con el soporte de tu terminal, acá, en Tucumán.
+        </p>
+        <div class="fila">
+          <BotonWhatsApp
+            mensaje="Hola Discar, quiero una terminal Payway para mi comercio. Rubro: …"
+            texto="Quiero mi terminal"
+          />
+        </div>
+      </div>
+      <Ventana imagen={{ foto: "comercio" }} prioridad />
+    </div>
+  </section>
+  <RespuestaDirecta respuesta={p.respuesta} />
+  <Opciones titulo="Qué vas a poder hacer" lista={p.incluye} />
+  <Preguntas lista={p.preguntas} niebla />
+</Base>

@@ -1,0 +1,14 @@
+---
+const PALABRAS = ["Cámaras", "Porteros", "Videoporteros", "Accesos", "Centrales IP", "Redes", "Radios", "Payway"];
+---
+
+<div class="cinta" aria-hidden="true">
+  <div>
+    {[...PALABRAS, ...PALABRAS].map((t) => (
+      <>
+        <span>{t}</span>
+        <i></i>
+      </>
+    ))}
+  </div>
+</div>

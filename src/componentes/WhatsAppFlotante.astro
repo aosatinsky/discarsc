@@ -1,0 +1,11 @@
+---
+import IconoWhatsApp from "./IconoWhatsApp.astro";
+import { whatsapp } from "../util/enlaces";
+---
+
+<a class="wsp" href={whatsapp("Hola Discar, quiero hacer una consulta. ")} aria-label="Escribinos por WhatsApp">
+  <span>¿Te ayudamos?</span>
+  <b>
+    <IconoWhatsApp />
+  </b>
+</a>

@@ -1,0 +1,39 @@
+---
+import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
+import TarjetaPagina from "../componentes/TarjetaPagina.astro";
+import { SOLUCIONES } from "../datos/soluciones";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  seo={{
+    titulo: "No encontramos esa página | Discar",
+    descripcion: "La página que buscás cambió de lugar o ya no existe.",
+  }}
+  noindex
+>
+  <section class="s int">
+    <div class="w">
+      <h1>Acá no atiende nadie</h1>
+      <p class="baj">
+        La página que buscás cambió de lugar o ya no existe. Decinos qué necesitás o elegí por dónde seguir.
+      </p>
+      <div class="fila">
+        <BotonWhatsApp mensaje="Hola Discar, estoy buscando: " />
+        <a class="d-boton d-boton--linea" href="/">
+          Ir al inicio
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="s nieb">
+    <div class="w">
+      <h2>Nuestras especialidades</h2>
+      <div class="g3">
+        {SOLUCIONES.map((s) => (
+          <TarjetaPagina slug={s.slug} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

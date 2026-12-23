@@ -1,0 +1,22 @@
+---
+import type { Texto } from "../datos/tipos";
+interface Props {
+  titulo: string;
+  lista: Texto[];
+}
+const { titulo, lista } = Astro.props;
+---
+
+<section class="s">
+  <div class="w">
+    <h2>{titulo}</h2>
+    <ul class="tipos">
+      {lista.map((o) => (
+        <li>
+          <h3>{o.titulo}</h3>
+          <p>{o.texto}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

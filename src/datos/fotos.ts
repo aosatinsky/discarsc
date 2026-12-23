@@ -1,0 +1,17 @@
+// Texto alternativo de cada imagen. Las fotos actuales son ilustrativas (IA):
+// para poner una real, reemplazá el archivo en src/assets/fotos/ y ajustá el texto.
+export const FOTOS: Record<string, string> = {
+  portero: "Una mano toca el timbre de un portero con cámara",
+  instalador: "Un técnico coloca una cámara domo en el techo",
+  oficina: "Teléfono IP en la recepción de una oficina",
+  rack: "Rack de red con los cables ordenados",
+  casa: "Frente de una casa al atardecer",
+  comercio: "Pago sin contacto en un almacén",
+  industria: "Un operario usa un handy en una planta de limones",
+  edificio: "Edificio de departamentos al anochecer",
+};
+export const EQUIPOS: Record<string, string> = {
+  facial: "Terminal de reconocimiento facial",
+  monitor: "Monitor de videoportero",
+  radio: "Radio portátil profesional",
+};

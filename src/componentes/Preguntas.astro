@@ -1,0 +1,22 @@
+---
+import type { Pregunta } from "../datos/tipos";
+interface Props {
+  lista: Pregunta[];
+  niebla?: boolean;
+}
+const { lista, niebla } = Astro.props;
+---
+
+<section class:list={["s", { nieb: niebla }]}>
+  <div class="w">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      {lista.map((p, i) => (
+        <details class="d-preg" open={i === 0}>
+          <summary>{p.pregunta}</summary>
+          <p>{p.respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+// La "ventana D": una foto recortada en forma de D, o un equipo que se sale del marco.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { EQUIPOS, FOTOS } from "../datos/fotos";
+import type { Imagen } from "../datos/tipos";
+interface Props {
+  imagen: Imagen;
+  clara?: boolean;
+  prioridad?: boolean;
+}
+const { imagen, clara, prioridad } = Astro.props;
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../assets/fotos/*.webp", { eager: true });
+const foto = "foto" in imagen ? fotos[`../assets/fotos/${imagen.foto}.webp`]?.default : undefined;
+if ("foto" in imagen && !foto) throw new Error(`Falta src/assets/fotos/${imagen.foto}.webp`);
+---
+
+<div class:list={["d-ventana", { clara }]}>
+  {"foto" in imagen ? (
+    <div class="d-ventana__d foto">
+      <Image
+        src={foto!}
+        alt={FOTOS[imagen.foto]}
+        widths={[480, 800, 1300]}
+        sizes="(max-width: 860px) 90vw, 560px"
+        loading={prioridad ? "eager" : "lazy"}
+        fetchpriority={prioridad ? "high" : "auto"}
+        data-px=".1"
+      />
+    </div>
+  ) : (
+    <div class="d-ventana__d"></div>
+  )}
+  <svg class="d-ventana__a" viewBox="0 0 107 100" aria-hidden="true">
+    <path d="M63.166 0H88.558A77 77 0 0 1 88.558 100H63.166A60 60 0 0 0 63.166 0Z"></path>
+  </svg>
+  {"equipo" in imagen && (
+    <img class="sale" data-px="-.08" src={`/img/o-${imagen.equipo}.webp`} alt={EQUIPOS[imagen.equipo]} />
+  )}
+</div>

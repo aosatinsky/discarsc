@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+import edificio from "../assets/fotos/edificio.webp";
+import { FOTOS } from "../datos/fotos";
+---
+
+<section class="banda">
+  <Image src={edificio} alt={FOTOS.edificio} widths={[640, 1100, 1700]} sizes="100vw" loading="lazy" data-px=".16" />
+  <div class="cartel">
+    <h2>Todo un edificio, una sola empresa</h2>
+    <p>Entrada, palieres, cochera, wifi y teléfonos. Un proyecto, un equipo y un número para llamar.</p>
+    <a class="d-boton" href="/edificios-y-consorcios/">
+      Soluciones para edificios
+    </a>
+  </div>
+</section>
