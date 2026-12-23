@@ -4,6 +4,8 @@ Web de [Discar](https://discarsc.com.ar): seguridad, porteros, telefonía IP y r
 
 Hecha con [Astro](https://astro.build) y lista para Cloudflare Workers. Es un sitio estático: no hay servidor, base de datos ni claves.
 
+**¿Vas a cambiar algo?** Leé primero [AGENTS.md](AGENTS.md): lineamientos, design system y qué revisar. Vale para personas y para agentes de IA.
+
 ## Empezar
 
 Hace falta Node 22.23.4 o más nuevo.
@@ -33,12 +35,14 @@ Al cambiar textos, actualizá la fecha `ACTUALIZADO` en `src/datos/negocio.ts`.
 
 ## Comandos
 
-| Comando          | Qué hace                          |
-| ---------------- | --------------------------------- |
-| `npm run dev`    | Abre el sitio en la computadora   |
-| `npm run check`  | Revisa errores de tipos           |
-| `npm run build`  | Genera el sitio en `dist/`        |
-| `npm run deploy` | Compila y despliega en Cloudflare |
+| Comando           | Qué hace                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| `npm run dev`     | Abre el sitio en la computadora                                                            |
+| `npm run check`   | Revisa errores de tipos                                                                    |
+| `npm run build`   | Genera el sitio en `dist/`                                                                 |
+| `npm run revisar` | Busca enlaces rotos, errores de SEO y redirecciones que tapan páginas (después de `build`) |
+| `npm run formato` | Ordena el código con Prettier                                                              |
+| `npm run deploy`  | Compila y despliega en Cloudflare                                                          |
 
 ### Blog
 

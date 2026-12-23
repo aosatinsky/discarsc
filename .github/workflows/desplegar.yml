@@ -24,8 +24,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npx prettier --check .
       - run: npm run check
       - run: npx cf build
+      - run: npm run revisar
       - run: npx cf deploy --prebuilt --dry-run
 
   # Solo main. La clave vive en el entorno "produccion" de GitHub.

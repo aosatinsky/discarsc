@@ -11,6 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "revisar": "node herramientas/revisar.mjs",
+    "formato": "prettier --write .",
     "deploy": "cf deploy"
   },
   "dependencies": {
