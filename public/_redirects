@@ -143,3 +143,6 @@
 /electricidad/* /productos/ 301
 /herramientas/* /productos/ 301
 /varios/* /productos/ 301
+# Archivos del logo anterior
+/img/logo-discar.svg /img/discar.svg 301
+/img/logo-discar-negativo.svg /img/discar-negativo.svg 301

@@ -60,7 +60,7 @@ Lo que se ve al mandar un enlace por WhatsApp está en `public/compartir/`, una 
 
 ### Logo
 
-Es provisorio, hasta que el local elija el definitivo. Son tres archivos en `public/img/` (`logo-discar.svg`, `logo-discar-negativo.svg` e `icono-discar.svg`) y uno en `herramientas/` para las imágenes de compartir. Al cambiarlo, usá nombres de archivo nuevos: el navegador guarda los viejos por un día.
+Es provisorio, hasta que el local elija el definitivo. Son tres archivos en `public/img/` (`discar.svg`, `discar-negativo.svg` e `icono-discar.svg`) y uno en `herramientas/` para las imágenes de compartir. Al cambiarlo, usá nombres de archivo nuevos: el navegador guarda los viejos por un día.
 
 ### Payway
 
