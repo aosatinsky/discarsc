@@ -4,7 +4,7 @@ import Migas from "../componentes/Migas.astro";
 import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
 import Treinta from "../componentes/Treinta.astro";
 import Ventana from "../componentes/Ventana.astro";
-import { ATENCION, HISTORIA, LOCAL, MARCAS, NOSOTROS as p } from "../datos/nosotros";
+import { ATENCION, HISTORIA, MARCAS, NOSOTROS as p } from "../datos/nosotros";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -86,41 +86,15 @@ import Base from "../layouts/Base.astro";
     </div>
   </section>
 
-  <section class="s nieb">
-    <div class="w dos">
-      <div>
-        <h2>Más de 180 m² para atenderte</h2>
-        <p class="baj">
-          Estamos en Córdoba 429, en pleno centro. Todo pasa en el mismo lugar: te asesoramos, preparamos tu proyecto y
-          revisamos tus equipos.
-        </p>
-        <div class="fila">
-          <a class="d-boton d-boton--carbon" href="/contacto/">
-            Cómo llegar
-          </a>
-        </div>
-      </div>
-      <ul class="plano" aria-label="Áreas del local">
-        {LOCAL.map((l) => (
-          <li>
-            <h3>{l.area}</h3>
-            <p>{l.texto}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <div style="height:clamp(36px,5vw,64px)"></div>
   <RespuestaDirecta respuesta={p.respuesta} />
 
   <section class="s rojo cierre">
     <div class="w">
       <h2>¿Escribimos el próximo capítulo juntos?</h2>
-      <p class="baj">Contanos qué querés cuidar o conectar.</p>
+      <p class="baj">Contanos qué necesitás.</p>
       <div class="fila">
         <BotonWhatsApp mensaje="Hola Discar, quiero hacer una consulta. " clase="d-boton--blanco" />
-        <a class="d-boton d-boton--carbon" href="/#especialidades">
+        <a class="d-boton d-boton--carbon" href="/#que-hacemos">
           Ver qué hacemos
         </a>
       </div>

@@ -256,18 +256,6 @@ img {
   overflow: hidden;
   padding-block: clamp(40px, 5vw, 72px);
 }
-.hero > svg.arcos {
-  position: absolute;
-  right: -4%;
-  top: 0;
-  height: 100%;
-  width: 64%;
-  opacity: 0.95;
-}
-.hero > svg.arcos path {
-  fill: none;
-  stroke-width: 34;
-}
 .hero .w {
   position: relative;
   display: grid;
@@ -356,13 +344,6 @@ img {
 @media (max-width: 860px) {
   .hero .w {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .hero > svg.arcos {
-    width: 120%;
-    right: -58%;
-  }
-  .hero > svg.arcos path:not(:last-child) {
-    display: none;
   }
 }
 .g3 {
@@ -479,11 +460,8 @@ img {
   color: var(--carbon);
 }
 .para a:nth-child(4) {
-  background: #fff;
-  color: var(--carbon);
-}
-.para a:nth-child(4) .ico {
   background: var(--niebla);
+  color: var(--carbon);
 }
 .para .ico {
   width: 74px;
@@ -689,14 +667,6 @@ img {
     opacity: 0;
   }
 }
-.port .w {
-  z-index: 1;
-}
-.flota {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform;
-}
 .edi {
   isolation: isolate;
 }
@@ -708,47 +678,10 @@ img {
   width: 43%;
   scale: -1 1;
 }
-.flota.b {
-  width: clamp(110px, 12.5vw, 210px);
-  left: 33%;
-  bottom: -13%;
-  z-index: 0;
-}
 @media (max-width: 860px) {
-  .flota.b {
-    left: auto;
-    right: -26px;
-    top: 352px;
-    bottom: auto;
-    width: 118px;
-  }
   .edi .pegada {
     width: 34%;
   }
-}
-.cinta {
-  background: var(--led);
-  color: var(--carbon);
-  overflow: hidden;
-  padding: clamp(14px, 1.8vw, 24px) 0;
-}
-.cinta div {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  will-change: transform;
-}
-.cinta span {
-  font: 800 clamp(24px, 3.4vw, 46px)/1 var(--font-titulo);
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-}
-.cinta i {
-  width: clamp(16px, 2vw, 28px);
-  aspect-ratio: 0.72;
-  border-radius: 0 99px 99px 0;
-  background: var(--rojo);
-  margin: 0 clamp(20px, 2.4vw, 36px);
 }
 .capa {
   position: relative;
@@ -832,8 +765,8 @@ img {
   display: none;
 }
 .rec.on {
-  height: calc(100vh * 6.6);
-  height: calc(100svh * 6.6);
+  height: calc(100vh * 7.2);
+  height: calc(100svh * 7.2);
 }
 .rec.on .fijo {
   position: sticky;
@@ -1107,9 +1040,6 @@ a.d-serv:hover .d-ir::after {
   .wsp b::after,
   .vivo .d-ventana__a {
     animation: none;
-  }
-  .cinta div {
-    transform: none !important;
   }
   @view-transition {
     navigation: none;

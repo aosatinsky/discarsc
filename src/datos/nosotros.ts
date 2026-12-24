@@ -84,10 +84,3 @@ export const ATENCION = [
   { titulo: "Nos ocupamos de todo", texto: "Equipos, instalación, configuración y puesta en marcha." },
   { titulo: "Seguimos estando", texto: "Nuestro soporte técnico te responde también después de la venta." },
 ];
-
-export const LOCAL = [
-  { area: "Ventas", texto: "Vení, mirá los equipos y preguntá lo que quieras." },
-  { area: "Soporte técnico", texto: "Revisamos y programamos tus equipos." },
-  { area: "Depósito", texto: "Lo que tu proyecto necesita, a mano." },
-  { area: "Administración", texto: "Presupuestos y papeles en orden." },
-];

@@ -6,7 +6,7 @@ export const NEGOCIO = {
   fundacion: "1996",
   url: "https://discarsc.com.ar",
   descripcion:
-    "Empresa de seguridad y comunicación de San Miguel de Tucumán, Argentina. Vende, instala y repara a domicilio cámaras, alarmas, porteros, videoporteros, cerraduras inteligentes, control de acceso, centrales telefónicas y redes. En su local también vende teléfonos, radios, cables, ventiladores, iluminación led y solar, pilas y accesorios de computación. Representante de Payway, para que los comercios cobren con tarjeta, en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
+    "Empresa de seguridad, comunicación y electrónica de San Miguel de Tucumán, Argentina. Vende, instala y repara a domicilio cámaras, alarmas, porteros, videoporteros, cerraduras inteligentes, control de acceso, centrales telefónicas y redes. En su local también vende teléfonos, radios, cables, ventiladores, iluminación led y solar, pilas y accesorios de computación. Representante de Payway, para que los comercios cobren con tarjeta, en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
   calle: "Córdoba 429",
   ciudad: "San Miguel de Tucumán",
   provincia: "Tucumán",
@@ -31,6 +31,12 @@ const SEMANA = [
   ["17:00", "20:30"],
 ];
 export const HORARIOS: string[][][] = [[], SEMANA, SEMANA, SEMANA, SEMANA, SEMANA, [["09:00", "13:00"]]];
+/** Días con horario distinto (AAAA-MM-DD). Sin turnos es cerrado. Los que ya pasaron se pueden borrar. */
+export const EXCEPCIONES: Record<string, string[][]> = {
+  "2026-12-24": [["08:30", "14:00"]],
+  "2026-12-25": [],
+  "2027-01-01": [],
+};
 export const HORARIO_TEXTO = {
   semana: "Lunes a viernes, 8:30 a 13 y 17 a 20:30",
   sabado: "Sábados, 9 a 13",

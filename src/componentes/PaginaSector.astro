@@ -1,6 +1,7 @@
 ---
 import ArmarConsulta from "./ArmarConsulta.astro";
 import BotonWhatsApp from "./BotonWhatsApp.astro";
+import Edificio from "./Edificio.astro";
 import Guias from "./Guias.astro";
 import Migas from "./Migas.astro";
 import Opciones from "./Opciones.astro";
@@ -32,7 +33,7 @@ const { sector: s } = Astro.props;
         />
       </div>
     </div>
-    <Ventana imagen={s.imagen} clara prioridad />
+    {s.slug === "edificios-y-consorcios" ? <Edificio /> : <Ventana imagen={s.imagen} clara prioridad />}
   </div>
 </section>
 <div style="height:clamp(36px,5vw,64px)"></div>

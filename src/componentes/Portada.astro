@@ -1,0 +1,100 @@
+---
+// El encabezado de la portada: un mensaje general y seis rubros que cambian el
+// título, la foto y el botón. Los datos están en datos/inicio.ts y el cambio en scripts/portada.ts.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BotonWhatsApp from "./BotonWhatsApp.astro";
+import { FOTOS } from "../datos/fotos";
+import { PILA, PORTADA } from "../datos/inicio";
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../assets/fotos/*.webp", { eager: true });
+const archivo = (n: string) => {
+  const f = fotos[`../assets/fotos/${n}.webp`]?.default;
+  if (!f) throw new Error(`Falta src/assets/fotos/${n}.webp`);
+  return f;
+};
+// El primero es el mensaje general; el resto tiene su botón en la franja.
+const rubros = PORTADA.slice(1);
+---
+
+<section class="s rojo hero por">
+  <div class="w">
+    <div class="por__t" id="portada" aria-live="polite">
+      {PORTADA.map((p, i) => {
+        const Titulo = i ? "h2" : "h1";
+        return (
+          <div class:list={["por__m", { si: !i }]} inert={i > 0}>
+            <Titulo class="por__h">
+              {`${p.titulo[0]} `}
+              <em>{p.titulo[1]}</em>
+            </Titulo>
+            <p class="baj">{p.texto}</p>
+            <div class="fila">
+              <BotonWhatsApp mensaje={p.mensaje} clase="d-boton--blanco" />
+              <a class="d-boton d-boton--carbon" href={p.enlace.ruta}>
+                {p.enlace.texto}
+              </a>
+            </div>
+          </div>
+        );
+      })}
+      <p class="por__d">
+        Desde 1996 en Córdoba 429. <span data-hora="cerca"></span>
+      </p>
+    </div>
+    <div class="por__v">
+      <div class="d-ventana clara">
+        <div class="d-ventana__d foto">
+          {PORTADA.map((p, i) =>
+            p.foto ? (
+              <Image
+                class="por__f"
+                data-f={i}
+                src={archivo(p.foto)}
+                alt={FOTOS[p.foto]}
+                widths={[480, 800, 1300]}
+                sizes="(max-width: 860px) 90vw, 560px"
+                loading="lazy"
+                fetchpriority="low"
+                style={p.foco && `object-position:${p.foco}`}
+              />
+            ) : null,
+          )}
+        </div>
+        <svg class="d-ventana__a" viewBox="0 0 107 100" aria-hidden="true">
+          <path d="M63.166 0H88.558A77 77 0 0 1 88.558 100H63.166A60 60 0 0 0 63.166 0Z"></path>
+        </svg>
+        <div class="por__p si" aria-hidden="true">
+          {PILA.map((o) => (
+            <img
+              src={`/img/o-${o.equipo}.webp`}
+              alt=""
+              data-px={o.px}
+              data-mx={o.mx}
+              style={`left:${o.x}%;top:${o.y}%;height:${o.alto}%;rotate:${o.giro}deg`}
+            />
+          ))}
+        </div>
+        {PORTADA.map((p, i) =>
+          p.lista ? (
+            <ul class="por__l" data-f={i} inert>
+              {p.lista.map(([texto, ruta]) => (
+                <li>
+                  <a href={ruta}>{texto}</a>
+                </li>
+              ))}
+            </ul>
+          ) : null,
+        )}
+      </div>
+    </div>
+  </div>
+  <div class="por__r" role="group" aria-label="Elegí un rubro">
+    <div>
+      {rubros.map((p, i) => (
+        <button type="button" aria-pressed="false" aria-controls="portada" data-i={i + 1}>
+          {p.nombre}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

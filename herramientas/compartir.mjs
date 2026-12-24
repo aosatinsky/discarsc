@@ -10,7 +10,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.env.BASE ?? "http://localhost:4400";
 const logo = readFileSync(new URL("./logo-sobre-rojo.svg", import.meta.url), "utf8");
 const CORTOS = {
-  "": "Seguridad y comunicación en Tucumán",
+  "": "Si tiene cable, pila o señal, es lo nuestro",
   payway: "Cobrá con tarjeta en tu negocio",
   productos: "Electrónica de todo tipo, hasta pilas",
 };
@@ -50,7 +50,7 @@ await Promise.all(
           .di{position:absolute;left:56px;bottom:44px;font:700 27px var(--font-texto);margin:0}
           .fi{position:absolute;right:0;top:0;width:520px;height:630px}
           .fi.v .d-ventana{position:absolute;left:30px;top:66px;width:500px}.fi .d-ventana__a{fill:var(--led)!important}
-          .fi.v .d-ventana__d:not(.foto){background:#fff}.fi .d-ventana .sale{transform:none!important}
+          .fi.v .d-ventana__d:not(.foto){background:#fff}.fi .por__f,.fi .por__l{display:none}.fi .por__p img{transform:none!important}.fi .d-ventana .sale{transform:none!important}
           .fi.e .edi{position:absolute;left:26px;top:36px;width:440px;max-width:none;margin:0}
           .fi.t .treinta{position:absolute;left:-40px;top:178px;width:560px}
           .fi.p{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px}.fi.p img:first-child{width:320px}

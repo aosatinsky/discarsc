@@ -46,7 +46,8 @@ npm run revisar    # enlaces, SEO, imágenes y redirecciones (después de build)
 
 | Qué                                        | Dónde                                       |
 | ------------------------------------------ | ------------------------------------------- |
-| Teléfonos, dirección, horarios, provincias | `src/datos/negocio.ts`                      |
+| Teléfonos, dirección, horarios y feriados  | `src/datos/negocio.ts`                      |
+| Encabezado, escenas y textos de la portada | `src/datos/inicio.ts`                       |
 | Servicios (cámaras, alarmas, porteros…)    | `src/datos/soluciones.ts`                   |
 | Páginas por cliente (edificios, casas…)    | `src/datos/sectores.ts`                     |
 | Productos, Soporte, Payway, Contacto       | `src/datos/paginas.ts`                      |
@@ -116,6 +117,7 @@ Reutilizá antes de crear.
 | `TarjetaPagina`, `TarjetaNota` | Enlaces a páginas y a notas                                           |
 | `Guias`                        | Notas relacionadas con la página                                      |
 | `Popurri`                      | La franja de "vendemos de todo"                                       |
+| `Portada`                      | El encabezado de la portada, con los seis rubros                      |
 
 Botones: `.d-boton`, con `--carbon`, `--linea` o `--blanco`. Un botón principal por bloque y, como mucho, uno secundario.
 
@@ -135,6 +137,7 @@ Un solo `h1` por página, títulos en orden, `alt` en cada imagen (vacío si es 
 
 Como alguien del mostrador que sabe y no te apura.
 
+- **Discar no es solo seguridad.** Seguridad, comunicación, redes, productos, cobros y soporte pesan lo mismo, sobre todo en la portada.
 - De vos: "contanos", "vení", "te decimos". Español de Argentina.
 - Frases cortas, sin tecnicismos o con el tecnicismo explicado.
 - Primero lo que le sirve al cliente, después el equipo.

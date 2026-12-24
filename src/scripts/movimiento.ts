@@ -18,7 +18,6 @@ const ANGOSTA = 860;
 
 export function movimiento() {
   const cabecera = $(".cab")!;
-  const cinta = $(".cinta div");
   const recorrido = $(".rec");
   const escenas = $$(".capa").map((el) => ({
     el,
@@ -98,7 +97,6 @@ export function movimiento() {
     cabecera.style.setProperty("--p", String(limitar(y / Math.max(1, document.body.scrollHeight - alto), 0, 1)));
     if (quieto.matches) return;
     pintarCapas(y, alto, ancho < ANGOSTA ? 0.6 : 1);
-    if (cinta) cinta.style.transform = `translate3d(${-((y * 0.55) % (cinta.scrollWidth / 2)).toFixed(1)}px,0,0)`;
     pintarRecorrido(ancho, alto);
     pintarHilo(alto);
   }
@@ -121,7 +119,7 @@ export function movimiento() {
 
   function prepararApariciones() {
     $$(
-      ".g3>*,.g4>*,.tipos>li,.pasos>li,.para>a,.d-resp,.s h2,.arm,.pay>div,.cartel,.hito__tx,.marcario>li,.trato>li,.plano>li,.datos>div",
+      ".g3>*,.g4>*,.tipos>li,.pasos>li,.para>a,.d-resp,.s h2,.arm,.pay>div,.cartel,.hito__tx,.marcario>li,.trato>li,.datos>div",
     ).forEach((el) => {
       if (el.classList.contains("ya") || el.classList.contains("sube") || el.closest(".rec")) return;
       if (el.getBoundingClientRect().top < innerHeight * 0.95) return el.classList.add("ya");
