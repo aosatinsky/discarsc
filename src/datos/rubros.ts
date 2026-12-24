@@ -22,12 +22,12 @@ export const RUBROS: Rubro[] = [
   {
     equipo: "ventilador",
     nombre: "Ventiladores y calor",
-    texto: "Ventiladores de pie, caloventores y más, según la temporada.",
+    texto: "Ventiladores, climatizadores, caloventores y estufas, según la temporada.",
   },
   {
     equipo: "luz",
     nombre: "Iluminación led",
-    texto: "Focos, apliques, linternas y luces de emergencia.",
+    texto: "Paneles, focos, apliques, linternas y luces de emergencia.",
   },
   {
     equipo: "energia",
@@ -42,7 +42,7 @@ export const RUBROS: Rubro[] = [
   {
     equipo: "hogar",
     nombre: "Hogar inteligente",
-    texto: "Cerraduras, enchufes y luces que manejás con el celular.",
+    texto: "Interruptores, enchufes y luces que manejás con el celular.",
   },
   {
     equipo: "domo",
@@ -64,21 +64,44 @@ export const RUBROS: Rubro[] = [
     nombre: "Redes y wifi",
     texto: "Routers, repetidores, switches y accesorios.",
   },
+  {
+    equipo: "cerradura",
+    nombre: "Cerraduras inteligentes",
+    texto: "Con huella, clave o tarjeta. También las instalamos.",
+  },
+  {
+    equipo: "solar",
+    nombre: "Luces solares",
+    texto: "Reflectores y estacas para patios y entradas, sin cables.",
+  },
+  {
+    equipo: "luminaria",
+    nombre: "Luminarias para obras",
+    texto: "Para calles, predios y loteos, por mayor.",
+  },
+  {
+    equipo: "comercio",
+    nombre: "Comercio y oficina",
+    texto: "Contadoras de billetes, calculadoras e intercomunicadores de ventanilla.",
+  },
 ];
 
-/** La lista larga del popurrí. Todo esto se vendía en la tienda anterior. */
+/** La lista larga del popurrí. Salió de la tienda anterior y del Instagram del local. */
 export const POPURRI = [
   "Teléfonos inalámbricos",
   "Handies",
   "Luces led",
+  "Reflectores solares",
   "Cables de red",
   "Ventiladores de pie",
+  "Climatizadores",
   "Cargadores",
   "Auriculares",
   "Parlantes",
   "Linternas",
   "Zapatillas",
   "Estabilizadores",
+  "Protectores de tensión",
   "Teclados y mouse",
   "Monitores",
   "Soportes de TV",
@@ -87,7 +110,11 @@ export const POPURRI = [
   "Luces de emergencia",
   "Cables de audio y video",
   "Relojes inteligentes",
-  "Caloventores",
+  "Cerraduras con huella",
+  "Interruptores inteligentes",
+  "Caloventores y estufas",
+  "Calculadoras",
+  "Contadoras de billetes",
   "Herramientas",
   "Fichas y fuentes",
   "Pilas",

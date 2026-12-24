@@ -1,4 +1,5 @@
 ---
+import Guias from "../componentes/Guias.astro";
 import Migas from "../componentes/Migas.astro";
 import Popurri from "../componentes/Popurri.astro";
 import Preguntas from "../componentes/Preguntas.astro";
@@ -24,4 +25,5 @@ import Base from "../layouts/Base.astro";
   </section>
   <RespuestaDirecta respuesta={p.respuesta} style="padding-top:0" />
   <Preguntas lista={p.preguntas} niebla />
+  <Guias titulo="Guías para decidir mejor" pagina={p.slug} />
 </Base>

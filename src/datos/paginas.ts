@@ -15,7 +15,7 @@ export const PRODUCTOS = {
   respuesta: {
     pregunta: "¿Dónde comprar productos de electrónica en Tucumán?",
     texto:
-      "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos teléfonos, radios, cables, ventiladores de pie, iluminación led, estabilizadores, pilas, accesorios de computación, cámaras, alarmas y equipos de red. Te ayudamos a elegir y, si hace falta, lo instalamos. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
+      "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos teléfonos, radios, cables, ventiladores de pie, climatizadores, iluminación led y solar, estabilizadores, pilas, accesorios de computación, cerraduras inteligentes, cámaras, alarmas y equipos de red. Te ayudamos a elegir y, si hace falta, lo instalamos. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
   },
   preguntas: [
     {
@@ -27,6 +27,16 @@ export const PRODUCTOS = {
       pregunta: "¿Cómo sé el precio?",
       respuesta:
         "Escribinos por WhatsApp con lo que buscás. Te respondemos con opciones, precio y disponibilidad del día.",
+    },
+    {
+      pregunta: "¿Se puede pagar en cuotas?",
+      respuesta:
+        "Sí, con tarjeta de crédito. Las cuotas y los descuentos van cambiando, así que preguntanos cuáles hay hoy para lo que buscás.",
+    },
+    {
+      pregunta: "¿Venden iluminación para obras o loteos?",
+      respuesta:
+        "Sí, luminarias led para calles, predios y loteos, por mayor. Contanos la cantidad y para qué lugar son, y te pasamos un presupuesto.",
     },
     {
       pregunta: "¿Me ayudan a elegir?",

@@ -132,7 +132,7 @@ export const PREGUNTAS_INICIO = [
   {
     pregunta: "¿Qué hace Discar?",
     respuesta:
-      "Vendemos, instalamos y damos soporte a cámaras de seguridad, alarmas, porteros, videoporteros, control de acceso, centrales telefónicas y redes. Vamos a domicilio. En el local también vendemos teléfonos, radios, cables, ventiladores, luces led, pilas y accesorios de computación. Y con Payway ayudamos a los comercios a cobrar con tarjeta en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
+      "Vendemos, instalamos y damos soporte a cámaras de seguridad, alarmas, porteros, videoporteros, cerraduras inteligentes, control de acceso, centrales telefónicas y redes. Vamos a domicilio. En el local también vendemos teléfonos, radios, cables, ventiladores, luces led, pilas y accesorios de computación. Y con Payway ayudamos a los comercios a cobrar con tarjeta en Tucumán, Salta, Jujuy, Catamarca y La Rioja.",
   },
   {
     pregunta: "¿Dónde están y en qué horario atienden?",

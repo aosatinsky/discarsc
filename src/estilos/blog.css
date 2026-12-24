@@ -167,6 +167,12 @@
     display: block;
     overflow-x: auto;
   }
+  .prosa th,
+  .prosa td {
+    min-width: 0;
+    padding-right: 10px;
+    font-size: 14px;
+  }
   .prosa .corta {
     font-size: 18px;
     padding: 20px 22px;

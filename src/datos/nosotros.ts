@@ -72,6 +72,10 @@ export const MARCAS = [
   "Porterito",
   "Netyer",
   "Nisuta",
+  "Ezviz",
+  "Baofeng",
+  "Silver Light",
+  "Pronext",
 ];
 
 export const ATENCION = [

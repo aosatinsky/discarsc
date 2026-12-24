@@ -60,7 +60,7 @@ npm run revisar    # enlaces, SEO, imágenes y redirecciones (después de build)
 
 El contenido va en `src/datos/`, no suelto en los `.astro`. Un teléfono o un horario se escribe una sola vez, en `negocio.ts`; si aparece dentro de una respuesta y cambia, buscalo en todo el repo.
 
-**Sumar un servicio:** agregá la entrada en `soluciones.ts` y su ícono en `public/img/`. La página, el menú, el pie, la portada, el sitemap y `llms.txt` salen solos. Son ocho para que la grilla quede pareja.
+**Sumar un servicio:** agregá la entrada en `soluciones.ts` y su ícono en `public/img/`. La página, el menú, el pie, la portada, el sitemap y `llms.txt` salen solos. Son nueve: la grilla de tres columnas queda pareja.
 
 **Sumar una nota:** copiá una de `src/contenido/blog/`. Si falta un dato, la compilación avisa.
 
@@ -145,7 +145,7 @@ Como alguien del mostrador que sabe y no te apura.
 
 Precios, plazos, garantías, descuentos, cantidad de clientes, reseñas, certificaciones ni trabajos hechos. Si no está en el repo ni lo confirmó el local, no va. En la duda, escribí "consultanos".
 
-Hoy no se menciona monitoreo de alarmas ni marcas de alarmas, porque falta confirmarlo.
+Hoy no se menciona monitoreo de alarmas, porque falta confirmarlo. Para saber qué vende el local, mirá su Instagram (@discar.tuc): lo que publica ahí se puede nombrar, sin precio ni modelo.
 
 Los datos legales o técnicos del blog llevan su fuente en `fuentes`, oficial si existe.
 

@@ -1116,7 +1116,8 @@ a.d-serv:hover .d-ir::after {
   }
 }
 
-.g4:has(> :nth-child(6):last-child) {
+.g4:has(> :nth-child(6):last-child),
+.g4:has(> :nth-child(9):last-child) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 @media (max-width: 1060px) {
@@ -1127,8 +1128,12 @@ a.d-serv:hover .d-ir::after {
 }
 @media (max-width: 860px) {
   .g3:has(> :nth-child(4)),
-  .g4:has(> :nth-child(6):last-child) {
+  .g4:has(> :nth-child(6):last-child),
+  .g4:has(> :nth-child(9):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .g4 > :first-child:has(~ :nth-child(9):last-child) {
+    grid-column: 1 / -1;
   }
   .g3:not(:has(> :nth-child(4))) {
     grid-template-columns: minmax(0, 1fr);
@@ -1137,7 +1142,9 @@ a.d-serv:hover .d-ir::after {
 @media (max-width: 600px) {
   .para,
   .g3:has(> :nth-child(n)),
-  .g4:has(> :nth-child(n)) {
+  .g4:has(> :nth-child(n)),
+  .g4:has(> :nth-child(6):last-child),
+  .g4:has(> :nth-child(9):last-child) {
     grid-template-columns: minmax(0, 1fr);
   }
   .para a {

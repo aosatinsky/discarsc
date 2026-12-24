@@ -201,7 +201,7 @@ export const SECTORES: Sector[] = [
     instalamos: [
       "camaras-de-seguridad",
       "videoporteros",
-      "porteros-electricos",
+      "cerraduras-inteligentes",
       "redes-y-wifi",
       "alarmas",
       "servicio-tecnico-a-domicilio",

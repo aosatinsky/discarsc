@@ -13,6 +13,8 @@ export const FOTOS: Record<string, string> = {
   reparacion: "Un técnico repara el frente de un portero eléctrico",
   noche: "Cámara de seguridad bajo el alero de una casa al anochecer",
   tubo: "Una mano levanta el tubo de un portero eléctrico en la cocina",
+  cerradura: "Una mano apoya el pulgar en una cerradura con huella",
+  cortes: "Una computadora sigue encendida con una UPS durante un corte de luz",
   router: "Router wifi en un estante, con el pasillo de la casa detrás",
 };
 export const EQUIPOS: Record<string, string> = {

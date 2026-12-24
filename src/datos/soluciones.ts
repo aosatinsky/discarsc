@@ -1,4 +1,4 @@
-// Las especialidades. Conviene que sean un número par: la grilla va de a cuatro. Cada una genera su página en /slug/.
+// Las especialidades. Son nueve y la grilla va de a tres: si sumás, que no quede una sola en la última fila. Cada una genera su página en /slug/.
 import type { Solucion } from "./tipos";
 
 export const SOLUCIONES: Solucion[] = [
@@ -20,7 +20,7 @@ export const SOLUCIONES: Solucion[] = [
     respuesta: {
       pregunta: "¿Dónde comprar e instalar cámaras de seguridad en Tucumán?",
       texto:
-        "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos, instalamos y configuramos cámaras de seguridad y sistemas de CCTV para casas, comercios, edificios y empresas. Trabajamos con Imou y Hikvision, desde una cámara wifi hasta sistemas con grabador y varias cámaras.",
+        "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos, instalamos y configuramos cámaras de seguridad y sistemas de CCTV para casas, comercios, edificios y empresas. Trabajamos con Imou, Ezviz y Hikvision, desde una cámara wifi hasta sistemas con grabador y varias cámaras.",
     },
     opciones: {
       titulo: "Qué cámara va en cada lugar",
@@ -92,7 +92,7 @@ export const SOLUCIONES: Solucion[] = [
         ],
       },
     ],
-    marcas: ["Hikvision", "Imou"],
+    marcas: ["Hikvision", "Imou", "Ezviz"],
     preguntas: [
       {
         pregunta: "¿Instalan las cámaras?",
@@ -357,6 +357,14 @@ export const SOLUCIONES: Solucion[] = [
           titulo: "Gestión a distancia",
           texto: "Teclados con internet para abrir y administrar usuarios desde el celular.",
         },
+        {
+          titulo: "Portones y barreras",
+          texto: "Un equipo con chip reconoce tu número: llamás desde el celular y abre.",
+        },
+        {
+          titulo: "Una sola puerta",
+          texto: "Una cerradura inteligente, con huella, clave o tarjeta, suele alcanzar.",
+        },
       ],
     },
     ejemplos: [
@@ -404,11 +412,120 @@ export const SOLUCIONES: Solucion[] = [
         respuesta: "Sí, en la entrada, la cochera, el gimnasio o la terraza, con permisos distintos para cada vecino.",
       },
       {
+        pregunta: "¿Puedo abrir el portón desde el celular?",
+        respuesta:
+          "Sí. Se conecta un controlador con un chip de celular al motor del portón, a la barrera o a la cerradura. Llamás, reconoce tu número y abre, estés donde estés. Solo pueden abrir los números que autorizás.",
+      },
+      {
         pregunta: "¿Funciona a la intemperie?",
         respuesta: "Hay lectores preparados para exterior. Contanos dónde va y te recomendamos el indicado.",
       },
     ],
-    relacionadas: ["porteros-electricos", "camaras-de-seguridad", "empresas-y-comercios"],
+    relacionadas: ["cerraduras-inteligentes", "porteros-electricos", "camaras-de-seguridad"],
+  },
+  {
+    slug: "cerraduras-inteligentes",
+    nombre: "Cerraduras inteligentes",
+    icono: "cerradura",
+    corta: "Abrís con la huella, una clave o una tarjeta. Las vendemos y las instalamos.",
+    seo: {
+      titulo: "Cerraduras inteligentes en Tucumán, con instalación | Discar",
+      descripcion:
+        "Cerraduras con huella, clave y tarjeta para casas, alquileres y oficinas de Tucumán. Te decimos cuál va en tu puerta y la instalamos. Córdoba 429.",
+    },
+    h1: "Cerraduras inteligentes en Tucumán",
+    bajada: "Entrás con la huella, una clave o una tarjeta. Vemos cuál va en tu puerta y te la dejamos colocada.",
+    imagen: {
+      foto: "cerradura",
+    },
+    respuesta: {
+      pregunta: "¿Dónde comprar e instalar una cerradura inteligente en Tucumán?",
+      texto:
+        "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos e instalamos cerraduras inteligentes para casas, oficinas y edificios, que abren con huella, clave, tarjeta o celular según el modelo. Mandanos una foto de tu puerta y te decimos cuál le va y si hay que adaptar algo.",
+    },
+    opciones: {
+      titulo: "Cómo podés abrir",
+      lista: [
+        {
+          titulo: "Huella",
+          texto: "Lo más rápido para la familia. Se carga la de cada persona.",
+        },
+        {
+          titulo: "Clave",
+          texto: "Útil para quien no quiere llevar nada encima. La cambiás cuando quieras.",
+        },
+        {
+          titulo: "Tarjeta",
+          texto: "Para chicos, personas mayores o visitas frecuentes. Si se pierde, se da de baja.",
+        },
+        {
+          titulo: "Celular",
+          texto: "Desde la aplicación, según el modelo. Algunas también muestran quién entró.",
+        },
+        {
+          titulo: "Llave de respaldo",
+          texto: "Muchos modelos traen una llave común para emergencias. Guardala fuera de tu casa.",
+        },
+        {
+          titulo: "Solo la puerta o todo un lugar",
+          texto: "Si son varias puertas o mucho personal, conviene un control de acceso.",
+        },
+      ],
+    },
+    ejemplos: [
+      {
+        titulo: "Una casa",
+        icono: "casa",
+        incluye: ["Huella para cada uno de la familia", "Una clave para quien trabaja en casa", "Llave de respaldo"],
+      },
+      {
+        titulo: "Un departamento en alquiler",
+        icono: "edificio",
+        incluye: [
+          "Una clave nueva para cada huésped",
+          "Sin juntarse para entregar la llave",
+          "Sin cambiar la cerradura si no la devuelven",
+        ],
+      },
+      {
+        titulo: "Una oficina o un consultorio",
+        icono: "empresa",
+        incluye: [
+          "Una clave o tarjeta por persona",
+          "Altas y bajas sin hacer copias de llaves",
+          "Se puede sumar un videoportero",
+        ],
+      },
+    ],
+    marcas: ["Ezviz"],
+    preguntas: [
+      {
+        pregunta: "¿Qué pasa si se queda sin pilas?",
+        respuesta:
+          "Suelen avisar con tiempo cuando queda poca batería. Si igual se agota, muchos modelos abren con una llave común. Antes de que la compres te mostramos cómo se abre la tuya en una emergencia.",
+      },
+      {
+        pregunta: "¿Funciona si se corta la luz o internet?",
+        respuesta:
+          "Sí. Trabajan con pilas o batería, así que un corte de luz no las afecta. La huella, la clave y la tarjeta tampoco necesitan internet. Solo hace falta para manejarlas a distancia desde el celular, en los modelos que lo permiten.",
+      },
+      {
+        pregunta: "¿Sirve para mi puerta?",
+        respuesta:
+          "Depende del material, del espesor y de la cerradura que tenés hoy. Mandanos por WhatsApp una foto del frente, otra del canto y el espesor en centímetros, y te decimos cuál va.",
+      },
+      {
+        pregunta: "¿Hay que cambiar la puerta?",
+        respuesta:
+          "Casi siempre se usa la misma. A veces hay que agrandar el hueco o tapar el agujero de la cerradura vieja. Te lo decimos antes de empezar.",
+      },
+      {
+        pregunta: "¿Puedo darle acceso a alguien por unos días?",
+        respuesta:
+          "Sí. Le creás una clave y la borrás cuando se va. Algunos modelos hacen claves que vencen solas: si es para un alquiler, pedí uno de esos.",
+      },
+    ],
+    relacionadas: ["videoporteros", "control-de-acceso", "alarmas"],
   },
   {
     slug: "centrales-telefonicas",
@@ -460,6 +577,14 @@ export const SOLUCIONES: Solucion[] = [
         {
           titulo: "Teléfonos IP",
           texto: "De escritorio, para recepción y para salas de reunión.",
+        },
+        {
+          titulo: "Vinchas y auriculares",
+          texto: "Para quien atiende todo el día y necesita las manos libres.",
+        },
+        {
+          titulo: "Intercomunicador de ventanilla",
+          texto: "Para que se escuche claro a través del vidrio en farmacias, clínicas y bancos.",
         },
       ],
     },
@@ -680,7 +805,7 @@ export const SOLUCIONES: Solucion[] = [
         ],
       },
     ],
-    marcas: [],
+    marcas: ["Pronext"],
     preguntas: [
       {
         pregunta: "¿Conviene una alarma inalámbrica o una cableada?",
