@@ -32,6 +32,7 @@
 }
 .d-base .por__m .baj {
   font-weight: 600;
+  text-wrap: pretty;
   margin-top: 18px;
 }
 .d-base .por__d {
@@ -210,5 +211,47 @@
 @media (min-width: 600px) and (max-width: 860px) {
   .por__r > div {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* En la computadora ocupa justo la pantalla. --cab es el alto de la cabecera.
+   El dibujo crece o se achica según el alto que queda. */
+@media (min-width: 861px) {
+  .s.por {
+    min-height: calc(100vh - var(--cab));
+    min-height: calc(100svh - var(--cab));
+    display: flex;
+    flex-direction: column;
+    --cab: 86px;
+    --ancho: clamp(1200px, 74vw, 1760px);
+  }
+  .por > .w {
+    flex: 1;
+    width: 100%;
+    max-width: var(--ancho);
+  }
+  .por__r > div {
+    max-width: var(--ancho);
+  }
+  .d-base .por__h {
+    font-size: clamp(40px, min(4.7vw, 8.4vh, var(--ancho) * 0.055), 96px);
+  }
+  .d-base .por__m .baj {
+    font-size: clamp(20px, 1.2vw, 26px);
+  }
+  .por__v .d-ventana {
+    max-width: clamp(380px, calc((100vh - 270px) * 1.07), 840px);
+    max-width: clamp(380px, calc((100svh - 270px) * 1.07), 840px);
+  }
+}
+/* Lugar para el botón flotante de WhatsApp, que cae sobre la franja. */
+@media (min-width: 861px) and (max-width: 1480px) {
+  .por__r {
+    padding-right: 116px;
+  }
+}
+@media (min-width: 861px) and (max-width: 1120px) {
+  .s.por {
+    --cab: 81px;
   }
 }
