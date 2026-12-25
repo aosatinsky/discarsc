@@ -10,7 +10,7 @@ Discar es un local de San Miguel de Tucumán, abierto en 1996. Vende, instala y 
 
 La web busca dos cosas: que lo encuentren en Google y en los asistentes de IA, y que escriban por WhatsApp. No es una tienda online: **no se muestran precios, stock ni modelos**.
 
-- Astro estático con TypeScript, en Cloudflare Workers. Sin servidor, base de datos ni claves.
+- Astro estático con TypeScript, en Cloudflare Workers. Sin servidor, base de datos ni claves. Lo único aparte es la medición.
 - CSS propio, sin Tailwind ni librerías. JavaScript solo para menú, parallax, horario en vivo y armador de consultas.
 - No sumes dependencias sin necesidad real. Explicala en el pull request.
 - Todo en español: textos, archivos, variables, clases, comentarios y commits.
@@ -169,6 +169,13 @@ Son estrictos con su marca y el material tiene autorización.
 - Al editar textos, actualizá `ACTUALIZADO` en `negocio.ts`. En una nota, usá `actualizado`.
 - **Si cambia una dirección, agregá su redirección** en `public/_redirects`.
 - En Cloudflare, una redirección le gana a una página que existe. Una regla como `/blog/*` ya dejó inaccesible el blog entero sin dar ningún error. `npm run revisar` lo detecta.
+
+## Medición
+
+- `src/scripts/medir.ts` cuenta visitas y toques en WhatsApp, teléfono, correo, mapa y redes. No usa cookies ni guarda datos de las personas: **que siga así**, porque el pie lo promete.
+- Lo recibe un Worker aparte (`medicion/`), que solo suma totales por día en una base D1. El panel está en `/panel` y pide clave.
+- Si sumás un lugar nuevo con botón de contacto, agregalo en `lugar()` para distinguirlo en el panel.
+- `medicion/` no se publica con la web: `cd medicion && npx cf deploy`.
 
 ## No tocar sin avisar
 

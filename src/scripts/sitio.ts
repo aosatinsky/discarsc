@@ -1,6 +1,7 @@
 import { armador } from "./armador";
 import { edificio } from "./edificio";
 import { horario } from "./horario";
+import { medir } from "./medir";
 import { menu } from "./menu";
 import { movimiento } from "./movimiento";
 import { portada } from "./portada";
@@ -12,6 +13,7 @@ portada();
 armador();
 horario();
 movimiento();
+medir();
 
 // El cartel "¿Te ayudamos?" aparece un rato y se va. En la portada no: taparía los rubros.
 const flotante = $(".por") ? null : $(".wsp");
