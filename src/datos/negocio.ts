@@ -19,7 +19,8 @@ export const NEGOCIO = {
   whatsapp: "381 593-8628",
   whatsappEnlace: "5493815938628",
   correo: "info@discarsc.com.ar",
-  redes: ["https://www.instagram.com/discar.tuc/", "https://www.facebook.com/DiscarSC"],
+  instagram: "https://www.instagram.com/discar.tuc/",
+  facebook: "https://www.facebook.com/DiscarSC",
 } as const;
 
 /** Provincias donde Discar representa a Payway. El resto de los servicios es en Tucumán. */

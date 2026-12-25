@@ -601,7 +601,48 @@ img {
 }
 .foot img {
   width: 270px;
-  margin-bottom: 18px;
+}
+.foot__c {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+.redes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 !important;
+  padding: 0;
+}
+.redes a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px 0 14px;
+  border: 2px solid #4b4748;
+  border-radius: 0 99px 99px 0;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.redes a:hover {
+  background: var(--led);
+  border-color: var(--led);
+  color: var(--carbon);
+  text-decoration: none;
+}
+.redes svg {
+  width: 21px;
+  height: 21px;
 }
 .d-est {
   align-items: center;

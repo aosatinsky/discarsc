@@ -38,7 +38,7 @@ const negocio = () => ({
   geo: { "@type": "GeoCoordinates", latitude: NEGOCIO.lat, longitude: NEGOCIO.lng },
   openingHoursSpecification: horarios(),
   areaServed: ZONA,
-  sameAs: NEGOCIO.redes,
+  sameAs: [NEGOCIO.instagram, NEGOCIO.facebook],
 });
 
 export interface Articulo {

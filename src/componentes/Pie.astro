@@ -1,4 +1,5 @@
 ---
+import Redes from "./Redes.astro";
 import { HORARIO_TEXTO, NEGOCIO } from "../datos/negocio";
 import { SECTORES } from "../datos/sectores";
 import { SOLUCIONES } from "../datos/soluciones";
@@ -15,7 +16,10 @@ const COLUMNAS = [
 
 <footer class="s carb foot">
   <div class="w">
-    <img src="/img/discar-negativo.svg" alt="Discar" width="270" height="35" loading="lazy" />
+    <div class="foot__c">
+      <img src="/img/discar-negativo.svg" alt="Discar" width="270" height="35" loading="lazy" />
+      <Redes />
+    </div>
     <div class="cols">
       {COLUMNAS.map((c) => (
         <div>

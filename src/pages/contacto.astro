@@ -4,6 +4,7 @@ import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
 import Migas from "../componentes/Migas.astro";
 import { HORARIO_TEXTO, NEGOCIO } from "../datos/negocio";
 import { CONTACTO as p } from "../datos/paginas";
+import Redes from "../componentes/Redes.astro";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -46,6 +47,10 @@ import Base from "../layouts/Base.astro";
           <dt>Correo</dt>
           <dd>
             <a href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a>
+          </dd>
+          <dt>Redes</dt>
+          <dd>
+            <Redes />
           </dd>
         </dl>
       </div>
