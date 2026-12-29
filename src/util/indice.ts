@@ -3,6 +3,7 @@ import { SEO_INICIO } from "../datos/inicio";
 import { ACTUALIZADO, NEGOCIO } from "../datos/negocio";
 import { CONTACTO, PAYWAY, PRODUCTOS, SOPORTE } from "../datos/paginas";
 import { NOSOTROS } from "../datos/nosotros";
+import { MOSTRADOR } from "../datos/mostrador";
 import { SECTORES } from "../datos/sectores";
 import { SOLUCIONES } from "../datos/soluciones";
 import { diaISO, notas, revisada, rutaNota } from "./blog";
@@ -14,6 +15,7 @@ export const INDICE = [
   ...SOLUCIONES,
   ...SECTORES,
   PRODUCTOS,
+  ...MOSTRADOR,
   SOPORTE,
   PAYWAY,
   NOSOTROS,

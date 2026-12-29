@@ -1,4 +1,5 @@
 import { HORARIO_TEXTO, NEGOCIO as n } from "../datos/negocio";
+import { MOSTRADOR } from "../datos/mostrador";
 import { PAYWAY, PRODUCTOS, SOPORTE } from "../datos/paginas";
 import { SECTORES } from "../datos/sectores";
 import { SOLUCIONES } from "../datos/soluciones";
@@ -39,7 +40,7 @@ ${(await indiceBlog()).map(lista).join("\n")}
 ## Preguntas y respuestas
 
 ${[
-  ...[...SOLUCIONES, ...SECTORES, PRODUCTOS, SOPORTE, PAYWAY].map((p) =>
+  ...[...SOLUCIONES, ...SECTORES, PRODUCTOS, ...MOSTRADOR, SOPORTE, PAYWAY].map((p) =>
     respuesta(p.respuesta.pregunta, p.respuesta.texto, ruta(p.slug)),
   ),
   ...(await notas()).map((nota) => respuesta(nota.data.titulo, nota.data.respuesta, rutaNota(nota))),

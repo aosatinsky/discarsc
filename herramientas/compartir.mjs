@@ -14,7 +14,7 @@ const recorte = (nombre) =>
 const CORTOS = {
   "": "Si tiene cable, pila o señal, es lo nuestro",
   payway: "Cobrá con tarjeta en tu negocio",
-  productos: "Electrónica de todo tipo, hasta pilas",
+  productos: "Electrónica en\u00a0Tucumán, hasta pilas",
 };
 const PIE = { payway: "Tucumán, Salta, Jujuy, Catamarca y La Rioja" };
 const EQUIPO = { productos: "inalambrico", contacto: "telefono" };

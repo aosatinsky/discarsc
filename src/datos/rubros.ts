@@ -8,11 +8,13 @@ export const RUBROS: Rubro[] = [
     equipo: "inalambrico",
     nombre: "Teléfonos",
     texto: "Inalámbricos, de mesa, con teclas grandes, con chip y repuestos.",
+    pagina: "telefonos",
   },
   {
     equipo: "radio",
     nombre: "Radios y handies",
     texto: "Para seguridad, obras, eventos y campo. Los programamos.",
+    pagina: "radios-y-handies",
   },
   {
     equipo: "cables",
@@ -28,11 +30,13 @@ export const RUBROS: Rubro[] = [
     equipo: "luz",
     nombre: "Iluminación led",
     texto: "Paneles, focos, apliques, linternas y luces de emergencia.",
+    pagina: "iluminacion",
   },
   {
     equipo: "energia",
     nombre: "Energía y pilas",
     texto: "UPS, estabilizadores, protectores, zapatillas y pilas.",
+    pagina: "ups-y-estabilizadores",
   },
   {
     equipo: "compu",
@@ -78,11 +82,13 @@ export const RUBROS: Rubro[] = [
     equipo: "solar",
     nombre: "Luces solares",
     texto: "Reflectores y estacas para patios y entradas, sin cables.",
+    pagina: "iluminacion",
   },
   {
     equipo: "luminaria",
     nombre: "Luminarias para obras",
     texto: "Para calles, predios y loteos, por mayor.",
+    pagina: "iluminacion",
   },
   {
     equipo: "comercio",

@@ -12,6 +12,10 @@
 /img/*
   Cache-Control: public, max-age=86400
 
+# Sin esto los acentos salen rotos
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
 # Las direcciones de prueba no se indexan: Google solo tiene que ver discarsc.com.ar
 https://:worker.:cuenta.workers.dev/*
   X-Robots-Tag: noindex

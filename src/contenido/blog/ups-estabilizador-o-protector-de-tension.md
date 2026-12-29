@@ -5,7 +5,7 @@ descripcion: "Qué hace cada uno cuando se corta la luz o baja la tensión, y cu
 bajada: "Los tres cuidan tus aparatos, pero solo uno los deja prendidos cuando se corta la luz."
 fecha: 2026-12-24
 foto: cortes
-paginas: [productos, casas, empresas-y-comercios, camaras-de-seguridad]
+paginas: [ups-y-estabilizadores, productos, casas, empresas-y-comercios, camaras-de-seguridad]
 mensaje: "Hola Discar, quiero proteger de los cortes de luz: "
 respuesta: "El protector de tensión corta la corriente cuando sube o baja demasiado: es para la heladera y el aire. El estabilizador corrige las variaciones, pero se apaga con el corte. La UPS tiene batería y te da unos minutos más: es para la compu, el router, las cámaras y la caja."
 preguntas:

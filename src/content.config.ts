@@ -5,10 +5,11 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { FOTOS } from "./datos/fotos";
 import { PRODUCTOS } from "./datos/paginas";
+import { MOSTRADOR } from "./datos/mostrador";
 import { SECTORES } from "./datos/sectores";
 import { SOLUCIONES } from "./datos/soluciones";
 
-const slugs = [...SOLUCIONES, ...SECTORES, PRODUCTOS].map((p) => p.slug) as [string, ...string[]];
+const slugs = [...SOLUCIONES, ...SECTORES, ...MOSTRADOR, PRODUCTOS].map((p) => p.slug) as [string, ...string[]];
 const fotos = Object.keys(FOTOS) as [string, ...string[]];
 
 const blog = defineCollection({
