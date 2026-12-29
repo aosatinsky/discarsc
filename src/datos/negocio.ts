@@ -44,7 +44,7 @@ export const HORARIO_TEXTO = {
 };
 
 /** Última revisión de los textos. Cambiala cuando edites contenido. */
-export const ACTUALIZADO = "2026-12-24";
+export const ACTUALIZADO = "2026-12-29";
 
 /** Lo que se puede elegir en "Armá tu consulta": texto del botón y cómo se escribe en el mensaje. */
 export const LUGARES = [
