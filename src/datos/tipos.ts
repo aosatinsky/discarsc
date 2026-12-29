@@ -37,7 +37,7 @@ interface Base {
 export interface Solucion extends Base {
   ejemplos: Ejemplo[];
   /** Para cambiar los textos de la sección de ejemplos. "mensaje" es el inicio del WhatsApp. */
-  textosEjemplos?: { titulo: string; bajada: string; boton: string; mensaje: string };
+  textosEjemplos?: { titulo: string; bajada: string; boton: string; mensaje: string; cierre?: string };
   marcas: string[];
   relacionadas: string[];
 }
