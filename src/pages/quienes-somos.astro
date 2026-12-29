@@ -1,5 +1,6 @@
 ---
 import BotonWhatsApp from "../componentes/BotonWhatsApp.astro";
+import Equipo from "../componentes/Equipo.astro";
 import Migas from "../componentes/Migas.astro";
 import RespuestaDirecta from "../componentes/RespuestaDirecta.astro";
 import Treinta from "../componentes/Treinta.astro";
@@ -40,7 +41,7 @@ import Base from "../layouts/Base.astro";
           {HISTORIA.map((h) => (
             <li class="hito">
               <div class="hito__eq">
-                <img src={`/img/o-${h.equipo}.webp`} alt="" loading="lazy" data-px="-.07" />
+                <Equipo nombre={h.equipo} data-px="-.07" sizes="(max-width: 860px) 45vw, 300px" />
               </div>
               <div class="hito__tx">
                 <span class="hito__mo">{h.momento}</span>

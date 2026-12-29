@@ -1,5 +1,6 @@
 ---
 // El edificio dibujado de la página de edificios: ventanas con forma de D y botones que explican cada solución.
+import Equipo from "./Equipo.astro";
 import { EDIFICIO } from "../datos/inicio";
 import { ruta } from "../util/enlaces";
 const PRENDIDAS = ["2,0", "1,2", "3,1", "0,1"];
@@ -14,7 +15,7 @@ const [primero] = EDIFICIO;
 
 <div>
   <div class="edi">
-    <img class="pegada" src="/img/o-camara.webp" alt="" />
+    <Equipo class="pegada" nombre="camara" loading="eager" sizes="(max-width: 860px) 34vw, 260px" />
     <svg viewBox="0 0 600 640" aria-hidden="true">
       <path stroke="#1a1718" stroke-width="7" d="M160 70V14M140 24H180M146 40H174"></path>
       <path fill="#fff" d="M86 70H520V620H86Z"></path>

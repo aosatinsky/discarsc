@@ -1,0 +1,19 @@
+---
+// Un producto recortado, de src/assets/equipos/. Baja del tamaño en que se ve: el archivo entero pesa hasta cinco veces más.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { HTMLAttributes } from "astro/types";
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "alt" | "width" | "height"> {
+  nombre: string;
+  alt?: string;
+  /** Ancho con el que se ve, como en el atributo sizes */
+  sizes: string;
+}
+const { nombre, alt = "", loading = "lazy", ...resto } = Astro.props;
+const equipos = import.meta.glob<{ default: ImageMetadata }>("../assets/equipos/*.webp", { eager: true });
+const equipo = equipos[`../assets/equipos/${nombre}.webp`]?.default;
+if (!equipo) throw new Error(`Falta src/assets/equipos/${nombre}.webp`);
+const widths = [160, 240, 340, 460].filter((ancho) => ancho < equipo.width);
+---
+
+<Image src={equipo} alt={alt} widths={[...widths, equipo.width]} loading={loading} {...resto} />

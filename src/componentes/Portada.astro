@@ -4,6 +4,7 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import BotonWhatsApp from "./BotonWhatsApp.astro";
+import Equipo from "./Equipo.astro";
 import { FOTOS } from "../datos/fotos";
 import { PILA, PORTADA } from "../datos/inicio";
 const fotos = import.meta.glob<{ default: ImageMetadata }>("../assets/fotos/*.webp", { eager: true });
@@ -65,9 +66,10 @@ const rubros = PORTADA.slice(1);
         </svg>
         <div class="por__p si" aria-hidden="true">
           {PILA.map((o) => (
-            <img
-              src={`/img/o-${o.equipo}.webp`}
-              alt=""
+            <Equipo
+              nombre={o.equipo}
+              loading="eager"
+              sizes="(max-width: 860px) 46vw, 260px"
               data-px={o.px}
               data-mx={o.mx}
               style={`left:${o.x}%;top:${o.y}%;height:${o.alto}%;rotate:${o.giro}deg`}

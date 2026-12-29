@@ -1186,12 +1186,19 @@ h1[tabindex="-1"]:focus {
 .marcas b {
   color: var(--texto);
 }
-.rub {
+.rub__c {
   color: inherit;
   text-decoration: none;
   display: flex;
   flex-direction: column;
   gap: 7px;
+}
+.rub__v {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--rojo-texto);
+  font-size: 16px;
+  text-underline-offset: 4px;
 }
 .rub__f {
   background: var(--niebla);
@@ -1209,13 +1216,13 @@ h1[tabindex="-1"]:focus {
   margin-right: 8%;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rub:hover .rub__f {
+.rub__c:hover .rub__f {
   background: var(--led);
 }
-.rub:nth-child(3n + 2):hover .rub__f {
+.rub:nth-child(3n + 2) .rub__c:hover .rub__f {
   background: var(--rojo);
 }
-.rub:hover img {
+.rub__c:hover img {
   transform: translateY(-8px) rotate(-5deg) scale(1.08);
 }
 .rub p {
@@ -1226,7 +1233,7 @@ h1[tabindex="-1"]:focus {
 .rub h3 {
   font-size: 21px !important;
 }
-.rub:hover h3 {
+.rub__c:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;

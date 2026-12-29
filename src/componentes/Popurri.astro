@@ -1,6 +1,7 @@
 ---
 // La franja de "vendemos de todo": productos amontonados y una lista larga.
 import BotonWhatsApp from "./BotonWhatsApp.astro";
+import Equipo from "./Equipo.astro";
 import { POPURRI } from "../datos/rubros";
 interface Props {
   titulo: string;
@@ -33,7 +34,7 @@ const EQUIPOS = ["inalambrico", "luz", "ventilador", "cables", "radio", "energia
     </div>
     <div class="pop__pila" aria-hidden="true">
       {EQUIPOS.map((e) => (
-        <img src={`/img/o-${e}.webp`} alt="" loading={principal ? "eager" : "lazy"} />
+        <Equipo nombre={e} loading={principal ? "eager" : "lazy"} sizes="(max-width: 860px) 42vw, 260px" />
       ))}
     </div>
     <ul class="pop__lista" aria-label="Algunos de los productos que vendemos">

@@ -41,7 +41,8 @@ const imagen = new URL(`/compartir/${noindex || !slug ? "inicio" : slug}.jpg`, A
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{seo.titulo}</title>
     <meta name="description" content={seo.descripcion} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
+    {!noindex && <link rel="canonical" href={url} />}
     <meta property="og:type" content={articulo ? "article" : "website"} />
     {articulo && <meta property="article:published_time" content={articulo.publicado} />}
     {articulo && <meta property="article:modified_time" content={articulo.modificado} />}
