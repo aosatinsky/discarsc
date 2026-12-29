@@ -39,6 +39,7 @@ const { solucion: s, mostrador } = Astro.props;
 <RespuestaDirecta respuesta={s.respuesta} />
 <Opciones {...s.opciones} />
 <Ejemplos solucion={s} />
+{s.antes && <Opciones {...s.antes} />}
 {!mostrador && <ComoTrabajamos />}
 <Preguntas lista={s.preguntas} />
 <Guias titulo="Guías para decidir mejor" pagina={s.slug} />

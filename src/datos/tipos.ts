@@ -1,6 +1,8 @@
 export interface Texto {
   titulo: string;
   texto: string;
+  /** En las opciones: la página del sitio que lo cuenta mejor */
+  pagina?: string;
 }
 export interface Pregunta {
   pregunta: string;
@@ -38,6 +40,8 @@ export interface Solucion extends Base {
   ejemplos: Ejemplo[];
   /** Para cambiar los textos de la sección de ejemplos. "mensaje" es el inicio del WhatsApp. */
   textosEjemplos?: { titulo: string; bajada: string; boton: string; mensaje: string; cierre?: string };
+  /** Lo que conviene saber antes de comprar. Va después de los ejemplos. */
+  antes?: { titulo: string; lista: Texto[] };
   marcas: string[];
   relacionadas: string[];
 }

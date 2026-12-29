@@ -5,7 +5,7 @@ descripcion: "Antes de comprar un repetidor, probá esto. Diferencias entre repe
 bajada: "A veces alcanza con mover el router. Si no, hay tres soluciones y no son lo mismo."
 fecha: 2026-12-23
 foto: router
-paginas: [redes-y-wifi, casas, empresas-y-comercios]
+paginas: [redes-y-wifi, casas, empresas-y-comercios, hogar-inteligente]
 mensaje: "Hola Discar, el wifi no me llega a toda la casa / el local. Son … ambientes y el router está en "
 respuesta: "Primero mové el router a un lugar alto, central y despejado. Si no alcanza, un repetidor resuelve una habitación, un sistema mesh cubre una casa entera con una sola red y un access point conectado por cable es lo más estable para locales, oficinas y edificios."
 preguntas:

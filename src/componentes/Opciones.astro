@@ -1,5 +1,6 @@
 ---
 import type { Texto } from "../datos/tipos";
+import { enFrase, pagina, ruta } from "../util/enlaces";
 interface Props {
   titulo: string;
   lista: Texto[];
@@ -15,6 +16,11 @@ const { titulo, lista } = Astro.props;
         <li>
           <h3>{o.titulo}</h3>
           <p>{o.texto}</p>
+          {o.pagina && (
+            <a class="d-ir" href={ruta(o.pagina)}>
+              Ver {enFrase(pagina(o.pagina).nombre)}
+            </a>
+          )}
         </li>
       ))}
     </ul>
