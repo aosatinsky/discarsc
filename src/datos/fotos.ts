@@ -23,4 +23,7 @@ export const EQUIPOS: Record<string, string> = {
   facial: "Terminal de reconocimiento facial",
   monitor: "Monitor de videoportero",
   radio: "Radio portátil profesional",
+  inalambrico: "Teléfono inalámbrico en su base",
+  luz: "Foco led y luz de emergencia",
+  energia: "UPS y zapatilla con enchufes",
 };

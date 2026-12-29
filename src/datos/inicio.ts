@@ -49,8 +49,8 @@ export const PORTADA: Portada[] = [
     foto: "industria",
     lista: [
       ["Centrales telefónicas", "/centrales-telefonicas/"],
-      ["Radios y handies", "/productos/"],
-      ["Teléfonos", "/productos/"],
+      ["Radios y handies", "/radios-y-handies/"],
+      ["Teléfonos", "/telefonos/"],
     ],
     enlace: { texto: "Ver centrales e IP", ruta: "/centrales-telefonicas/" },
     mensaje: "Hola Discar, quiero consultar por teléfonos o radios para ",
@@ -176,8 +176,8 @@ export const RECORRIDO = [
     tono: "led",
     titulo: "El handy avisa",
     texto: "En la obra, el campo, un evento o la guardia. Te lo programamos para que salga hablando.",
-    slug: "productos",
-    enlace: "Ver radios y más productos",
+    slug: "radios-y-handies",
+    enlace: "Ver radios y handies",
   },
   {
     equipo: "telefono",

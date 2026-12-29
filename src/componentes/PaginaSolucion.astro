@@ -9,15 +9,18 @@ import Preguntas from "./Preguntas.astro";
 import RespuestaDirecta from "./RespuestaDirecta.astro";
 import TarjetaPagina from "./TarjetaPagina.astro";
 import Ventana from "./Ventana.astro";
+import { PRODUCTOS } from "../datos/paginas";
 import type { Solucion } from "../datos/tipos";
 import { enFrase } from "../util/enlaces";
 interface Props {
   solucion: Solucion;
+  /** Un producto del mostrador: cuelga de Productos y no lleva los pasos de instalación. */
+  mostrador?: boolean;
 }
-const { solucion: s } = Astro.props;
+const { solucion: s, mostrador } = Astro.props;
 ---
 
-<Migas nombre={s.nombre} />
+<Migas nombre={s.nombre} seccion={mostrador ? PRODUCTOS : undefined} />
 <section class="s int">
   <div class="w dos">
     <div>
@@ -36,7 +39,7 @@ const { solucion: s } = Astro.props;
 <RespuestaDirecta respuesta={s.respuesta} />
 <Opciones {...s.opciones} />
 <Ejemplos solucion={s} />
-<ComoTrabajamos />
+{!mostrador && <ComoTrabajamos />}
 <Preguntas lista={s.preguntas} />
 <Guias titulo="Guías para decidir mejor" pagina={s.slug} />
 <section class="s nieb">

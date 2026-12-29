@@ -1,21 +1,23 @@
 ---
-// Una página por cada solución y cada sector de src/datos/.
+// Una página por cada solución, cada sector y cada rubro del mostrador de src/datos/.
 import PaginaSector from "../componentes/PaginaSector.astro";
 import PaginaSolucion from "../componentes/PaginaSolucion.astro";
+import { MOSTRADOR } from "../datos/mostrador";
+import { PRODUCTOS } from "../datos/paginas";
 import { SECTORES } from "../datos/sectores";
 import { SOLUCIONES } from "../datos/soluciones";
 import Base from "../layouts/Base.astro";
 
-export const getStaticPaths = () => [
-  ...SOLUCIONES.map((p) => ({ params: { slug: p.slug } })),
-  ...SECTORES.map((p) => ({ params: { slug: p.slug } })),
-];
+export const getStaticPaths = () =>
+  [...SOLUCIONES, ...SECTORES, ...MOSTRADOR].map((p) => ({ params: { slug: p.slug } }));
 const solucion = SOLUCIONES.find((p) => p.slug === Astro.params.slug);
 const sector = SECTORES.find((p) => p.slug === Astro.params.slug);
-const p = (solucion ?? sector)!;
+const rubro = MOSTRADOR.find((p) => p.slug === Astro.params.slug);
+const p = (solucion ?? sector ?? rubro)!;
 ---
 
-<Base seo={p.seo} nombre={p.nombre} preguntas={p.preguntas} servicio={solucion}>
+<Base seo={p.seo} nombre={p.nombre} preguntas={p.preguntas} servicio={solucion} seccion={rubro && PRODUCTOS}>
   {solucion && <PaginaSolucion solucion={solucion} />}
   {sector && <PaginaSector sector={sector} />}
+  {rubro && <PaginaSolucion solucion={rubro} mostrador />}
 </Base>

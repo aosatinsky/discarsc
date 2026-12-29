@@ -49,6 +49,7 @@ npm run revisar    # enlaces, SEO, imágenes y redirecciones (después de build)
 | Teléfonos, dirección, horarios y feriados  | `src/datos/negocio.ts`                      |
 | Encabezado, escenas y textos de la portada | `src/datos/inicio.ts`                       |
 | Servicios (cámaras, alarmas, porteros…)    | `src/datos/soluciones.ts`                   |
+| Productos con página propia                | `src/datos/mostrador.ts`                    |
 | Páginas por cliente (edificios, casas…)    | `src/datos/sectores.ts`                     |
 | Productos, Soporte, Payway, Contacto       | `src/datos/paginas.ts`                      |
 | Rubros y lista larga de productos          | `src/datos/rubros.ts`                       |

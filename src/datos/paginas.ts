@@ -9,13 +9,13 @@ export const PRODUCTOS = {
     descripcion:
       "Teléfonos, handies, cables, ventiladores, luces led, pilas, computación y más. Vení al local: Córdoba 429, San Miguel de Tucumán.",
   },
-  h1: "Electrónica de todo tipo, hasta pilas",
+  h1: "Electrónica en Tucumán, hasta pilas",
   bajada:
     "Teléfonos, radios, luces led, cables, ventiladores y mucho más de lo que ves acá. Contanos qué buscás y te decimos cuánto sale y si lo tenemos hoy.",
   respuesta: {
-    pregunta: "¿Dónde comprar productos de electrónica en Tucumán?",
+    pregunta: "¿Dónde hay una casa de electrónica en Tucumán?",
     texto:
-      "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos teléfonos, radios, cables, ventiladores de pie, climatizadores, iluminación led y solar, estabilizadores, pilas, accesorios de computación, cerraduras inteligentes, cámaras, alarmas y equipos de red. Te ayudamos a elegir y, si hace falta, lo instalamos. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
+      "Discar es una casa de electrónica en Córdoba 429, San Miguel de Tucumán, abierta desde 1996. Vendemos teléfonos, radios, cables, ventiladores de pie, climatizadores, iluminación led y solar, estabilizadores, pilas, accesorios de computación, cerraduras inteligentes, cámaras, alarmas y equipos de red. Te ayudamos a elegir y, si hace falta, lo instalamos. Atendemos de lunes a viernes de 8:30 a 13 y de 17 a 20:30, y sábados de 9 a 13.",
   },
   preguntas: [
     {
