@@ -13,7 +13,7 @@ const textos = textosEjemplos ?? {
 const mensaje = (t: string) =>
   whatsapp(
     textosEjemplos
-      ? `${textosEjemplos.mensaje} ${enFrase(t)}. Qué pasa: `
+      ? `${textosEjemplos.mensaje} ${enFrase(t)}. ${textosEjemplos.cierre ? `${textosEjemplos.cierre} ` : ""}`
       : `Hola Discar, vi en la web un ejemplo de ${enFrase(nombre)} para ${enFrase(t)}. Quiero algo así. `,
   );
 ---

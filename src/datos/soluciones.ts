@@ -884,6 +884,7 @@ export const SOLUCIONES: Solucion[] = [
       bajada: "¿Te pasa algo parecido? Contanos cuál es el equipo y desde cuándo falla.",
       boton: "Pedir una visita",
       mensaje: "Hola Discar, necesito una visita técnica en",
+      cierre: "Qué pasa:",
     },
     ejemplos: [
       {
