@@ -3,6 +3,8 @@
 export const NEGOCIO = {
   nombre: "Discar",
   razonSocial: "DISCAR S.A.S.",
+  /** Cómo figura en Google Maps y en Facebook, para que se entienda que es el mismo local. */
+  otrosNombres: ["Discar SC", "DISCAR S.A.S."],
   fundacion: "1996",
   url: "https://discarsc.com.ar",
   descripcion:

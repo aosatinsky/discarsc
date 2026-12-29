@@ -17,6 +17,7 @@
 }
 .pop__pila img {
   position: absolute;
+  width: auto;
   object-fit: contain;
   filter: drop-shadow(0 14px 14px #1a171838);
 }

@@ -1,17 +1,26 @@
 ---
+import Equipo from "./Equipo.astro";
 import type { Rubro } from "../datos/tipos";
-import { whatsapp } from "../util/enlaces";
+import { enFrase, pagina, ruta, whatsapp } from "../util/enlaces";
 interface Props {
   rubro: Rubro;
 }
 const { rubro } = Astro.props;
+const propia = rubro.pagina && pagina(rubro.pagina);
 ---
 
-<a class="rub" href={whatsapp(`Hola Discar, busco algo de ${rubro.nombre.toLowerCase()}: `)}>
-  <span class="rub__f">
-    <img src={`/img/o-${rubro.equipo}.webp`} alt="" loading="lazy" />
-  </span>
-  <h3>{rubro.nombre}</h3>
-  <p>{rubro.texto}</p>
-  <span class="d-ir">Consultar</span>
-</a>
+<div class="rub">
+  <a class="rub__c" href={whatsapp(`Hola Discar, busco algo de ${rubro.nombre.toLowerCase()}: `)}>
+    <span class="rub__f">
+      <Equipo nombre={rubro.equipo} sizes="(max-width: 600px) 32vw, 200px" />
+    </span>
+    <h3>{rubro.nombre}</h3>
+    <p>{rubro.texto}</p>
+    <span class="d-ir">Consultar</span>
+  </a>
+  {propia && (
+    <a class="rub__v" href={ruta(propia.slug)}>
+      Ver {enFrase(propia.nombre)}
+    </a>
+  )}
+</div>

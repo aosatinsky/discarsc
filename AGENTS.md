@@ -54,7 +54,8 @@ npm run revisar    # enlaces, SEO, imágenes y redirecciones (después de build)
 | Rubros y lista larga de productos          | `src/datos/rubros.ts`                       |
 | Notas del blog, una por archivo            | `src/contenido/blog/*.md`                   |
 | Fotos y su texto alternativo               | `src/assets/fotos/`, `src/datos/fotos.ts`   |
-| Productos recortados (`o-*.webp`) e íconos | `public/img/`                               |
+| Productos recortados                       | `src/assets/equipos/`                       |
+| Logo e íconos                              | `public/img/`                               |
 | Colores, tipografías y medidas             | `src/estilos/tokens.css`                    |
 | Datos estructurados, sitemap y `llms.txt`  | `src/util/esquema.ts`, `src/util/indice.ts` |
 | Redirecciones de la tienda anterior        | `public/_redirects`                         |
@@ -117,6 +118,7 @@ Reutilizá antes de crear.
 | `TarjetaPagina`, `TarjetaNota` | Enlaces a páginas y a notas                                           |
 | `Guias`                        | Notas relacionadas con la página                                      |
 | `Popurri`                      | La franja de "vendemos de todo"                                       |
+| `Equipo`                       | Un producto recortado, en el tamaño justo para cada pantalla          |
 | `Portada`                      | El encabezado de la portada, con los seis rubros                      |
 
 Botones: `.d-boton`, con `--carbon`, `--linea` o `--blanco`. Un botón principal por bloque y, como mucho, uno secundario.
@@ -125,7 +127,7 @@ Botones: `.d-boton`, con `--carbon`, `--linea` o `--blanco`. Un botón principal
 
 - Íconos: SVG de `48×48`, trazo carbón de 3, esquinas rectas y un solo detalle rojo. Sin emojis.
 - Fotos: luz natural, estilo documental, manos y equipos, sin marcas ni texto legible. Las actuales son ilustrativas (IA): **no las presentes como trabajos de Discar**. Van en WebP de 1300×975.
-- Productos: recorte con fondo transparente, hasta 700 px, con algo rojo.
+- Productos: recorte con fondo transparente, hasta 700 px, con algo rojo. Se muestran con `Equipo`, que genera los tamaños chicos: no los pongas con `<img>`.
 - El movimiento ya está en `movimiento.ts`. Respetá `prefers-reduced-motion`: sin animaciones, todo se tiene que ver y usar igual.
 - Cortes: 1120 px (menú), 1060 (grillas), 860 (principal) y 600 (celular).
 
@@ -165,7 +167,8 @@ Son estrictos con su marca y el material tiene autorización.
 
 - Cada página responde una búsqueda real. No hagas dos para la misma.
 - Título hasta 62 caracteres y descripción hasta 158, únicos. Nombrá Tucumán donde corresponda.
-- `respuesta` contesta en dos o tres frases y se entiende sola: es lo que citan Google y las IA.
+- `respuesta` contesta en dos o tres frases y se entiende sola: es lo que citan Google y las IA. También sale en `llms.txt`.
+- Si un rubro de Productos tiene página, poné su `pagina` en `rubros.ts` para que la tarjeta la enlace.
 - Al editar textos, actualizá `ACTUALIZADO` en `negocio.ts`. En una nota, usá `actualizado`.
 - **Si cambia una dirección, agregá su redirección** en `public/_redirects`.
 - En Cloudflare, una redirección le gana a una página que existe. Una regla como `/blog/*` ya dejó inaccesible el blog entero sin dar ningún error. `npm run revisar` lo detecta.

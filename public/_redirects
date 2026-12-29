@@ -143,6 +143,22 @@
 /electricidad/* /productos/ 301
 /herramientas/* /productos/ 301
 /varios/* /productos/ 301
+# Lo mismo, escrito sin la barra del final
+/telefonia /productos/ 301
+/porteros /porteros-electricos/ 301
+/computacion /productos/ 301
+/controles-de-acceso /control-de-acceso/ 301
+/radios-comunicacion /productos/ 301
+/iluminacion-led /productos/ 301
+/sistema-de-camaras /camaras-de-seguridad/ 301
+/pilas /productos/ 301
+/electricidad /productos/ 301
+/herramientas /productos/ 301
+/varios /productos/ 301
+/oportunidades-outlet /productos/ 301
+/smart-home-nuevo /productos/ 301
+/alarmas/cableadas /alarmas/ 301
+/alarmas/inalambricas /alarmas/ 301
 # Archivos del logo anterior
 /img/logo-discar.svg /img/discar.svg 301
 /img/logo-discar-negativo.svg /img/discar-negativo.svg 301

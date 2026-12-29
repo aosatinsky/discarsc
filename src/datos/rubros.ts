@@ -48,26 +48,31 @@ export const RUBROS: Rubro[] = [
     equipo: "domo",
     nombre: "Cámaras",
     texto: "Para instalar vos o que las instalemos nosotros.",
+    pagina: "camaras-de-seguridad",
   },
   {
     equipo: "monitor",
     nombre: "Porteros",
     texto: "Kits completos, teléfonos internos y cerraduras.",
+    pagina: "porteros-electricos",
   },
   {
     equipo: "alarma",
     nombre: "Alarmas",
     texto: "Inalámbricas y cableadas, con sensores y sirena.",
+    pagina: "alarmas",
   },
   {
     equipo: "router",
     nombre: "Redes y wifi",
     texto: "Routers, repetidores, switches y accesorios.",
+    pagina: "redes-y-wifi",
   },
   {
     equipo: "cerradura",
     nombre: "Cerraduras inteligentes",
     texto: "Con huella, clave o tarjeta. También las instalamos.",
+    pagina: "cerraduras-inteligentes",
   },
   {
     equipo: "solar",

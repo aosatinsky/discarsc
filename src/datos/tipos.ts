@@ -10,7 +10,7 @@ export interface Respuesta {
   pregunta: string;
   texto: string;
 }
-/** "foto" busca en src/assets/fotos/; "equipo" busca en public/img/o-*.webp */
+/** "foto" busca en src/assets/fotos/; "equipo" busca en src/assets/equipos/ */
 export type Imagen = { foto: string } | { equipo: string };
 export interface Ejemplo {
   titulo: string;
@@ -49,4 +49,6 @@ export interface Rubro {
   equipo: string;
   nombre: string;
   texto: string;
+  /** La página del servicio, si tiene */
+  pagina?: string;
 }

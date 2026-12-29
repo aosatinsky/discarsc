@@ -1,8 +1,10 @@
-import { HORARIOS, NEGOCIO } from "../datos/negocio";
+import { EXCEPCIONES, HORARIOS, NEGOCIO } from "../datos/negocio";
 import type { Pregunta, Solucion } from "../datos/tipos";
 
 const DIAS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const LOCAL = `${NEGOCIO.url}/#local`;
+const SITIO = `${NEGOCIO.url}/#sitio`;
+const HOY = new Date().toISOString().slice(0, 10);
 const ZONA = "Tucumán, Argentina";
 
 const horarios = () => {
@@ -16,10 +18,26 @@ const horarios = () => {
   });
 };
 
+/** Feriados y días con otro horario. Sin turnos, schema.org pide abrir y cerrar a la misma hora. */
+const excepciones = () =>
+  Object.entries(EXCEPCIONES)
+    .filter(([dia]) => dia >= HOY)
+    .flatMap(([dia, turnos]) =>
+      (turnos.length ? turnos : [["00:00", "00:00"]]).map(([opens, closes]) => ({
+        "@type": "OpeningHoursSpecification",
+        validFrom: dia,
+        validThrough: dia,
+        opens,
+        closes,
+      })),
+    );
+
 const negocio = () => ({
-  "@type": "LocalBusiness",
+  "@type": "ElectronicsStore",
   "@id": LOCAL,
   name: NEGOCIO.nombre,
+  alternateName: NEGOCIO.otrosNombres,
+  description: NEGOCIO.descripcion,
   legalName: NEGOCIO.razonSocial,
   foundingDate: NEGOCIO.fundacion,
   url: `${NEGOCIO.url}/`,
@@ -36,9 +54,30 @@ const negocio = () => ({
     addressCountry: "AR",
   },
   geo: { "@type": "GeoCoordinates", latitude: NEGOCIO.lat, longitude: NEGOCIO.lng },
+  hasMap: NEGOCIO.mapa,
   openingHoursSpecification: horarios(),
+  specialOpeningHoursSpecification: excepciones(),
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    name: "WhatsApp",
+    telephone: `+${NEGOCIO.whatsappEnlace}`,
+    url: `https://wa.me/${NEGOCIO.whatsappEnlace}`,
+    availableLanguage: "es",
+  },
   areaServed: ZONA,
   sameAs: [NEGOCIO.instagram, NEGOCIO.facebook],
+});
+
+/** El nombre del sitio, como tiene que salir en Google. */
+const sitio = () => ({
+  "@type": "WebSite",
+  "@id": SITIO,
+  name: NEGOCIO.nombre,
+  alternateName: NEGOCIO.otrosNombres,
+  url: `${NEGOCIO.url}/`,
+  inLanguage: "es-AR",
+  publisher: { "@id": LOCAL },
 });
 
 export interface Articulo {
@@ -74,7 +113,7 @@ export const esquema = ({
   imagen,
   descripcion,
 }: Opciones) => {
-  const grafo: object[] = [negocio()];
+  const grafo: object[] = [negocio(), sitio()];
   if (tipo) grafo.push({ "@type": tipo, name: nombre, url, mainEntity: { "@id": LOCAL } });
   if (servicio)
     grafo.push({

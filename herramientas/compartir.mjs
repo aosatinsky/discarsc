@@ -9,6 +9,8 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.env.BASE ?? "http://localhost:4400";
 const logo = readFileSync(new URL("./logo-sobre-rojo.svg", import.meta.url), "utf8");
+const recorte = (nombre) =>
+  `data:image/webp;base64,${readFileSync(new URL(`../src/assets/equipos/${nombre}.webp`, import.meta.url), "base64")}`;
 const CORTOS = {
   "": "Si tiene cable, pila o señal, es lo nuestro",
   payway: "Cobrá con tarjeta en tu negocio",
@@ -30,7 +32,7 @@ await Promise.all(
     const p = await ctx.newPage();
     await p.goto(`${BASE}/${slug ? `${slug}/` : ""}`);
     await p.evaluate(
-      ({ logo, titulo, equipo, pie }) => {
+      ({ logo, titulo, equipo, suelto, pie }) => {
         const dibujo = document
           .querySelector("main .edi, main .treinta, main .d-ventana, main .pw-hero .pw-logo")
           ?.cloneNode(true);
@@ -60,14 +62,20 @@ await Promise.all(
         const h1 = document.querySelector("h1");
         h1.textContent = texto;
         const fi = document.querySelector(".fi");
-        if (equipo || !dibujo) fi.innerHTML = `<div class="suelto"><img src="/img/o-${equipo ?? "camara"}.webp"></div>`;
+        if (equipo || !dibujo) fi.innerHTML = `<div class="suelto"><img src="${suelto}"></div>`;
         else if (clase === "p")
           fi.innerHTML = `<img src="/img/payway/logo.svg"><img class="pw-foto" src="/img/payway/terminal.webp">`;
         else fi.append(dibujo);
         for (let t = 82; t > 44 && (h1.offsetHeight > 340 || h1.scrollWidth > 612); t -= 2)
           h1.style.setProperty("font-size", `${t}px`, "important");
       },
-      { logo, titulo: CORTOS[slug], equipo: EQUIPO[slug], pie: PIE[slug] ?? "Córdoba 429, San Miguel de Tucumán" },
+      {
+        logo,
+        titulo: CORTOS[slug],
+        equipo: EQUIPO[slug],
+        suelto: recorte(EQUIPO[slug] ?? "camara"),
+        pie: PIE[slug] ?? "Córdoba 429, San Miguel de Tucumán",
+      },
     );
     await p.evaluate(() =>
       Promise.all([
