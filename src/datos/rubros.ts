@@ -47,6 +47,7 @@ export const RUBROS: Rubro[] = [
     equipo: "hogar",
     nombre: "Hogar inteligente",
     texto: "Interruptores, enchufes y luces que manejás con el celular.",
+    pagina: "hogar-inteligente",
   },
   {
     equipo: "domo",

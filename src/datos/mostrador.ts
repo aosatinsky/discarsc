@@ -257,7 +257,7 @@ export const MOSTRADOR: Solucion[] = [
           "Sí, luminarias led para calles, predios y loteos. Contanos la cantidad y para qué lugar son, y te pasamos un presupuesto.",
       },
     ],
-    relacionadas: ["ups-y-estabilizadores", "productos", "camaras-de-seguridad"],
+    relacionadas: ["hogar-inteligente", "ups-y-estabilizadores", "camaras-de-seguridad"],
   },
   {
     slug: "ups-y-estabilizadores",
@@ -349,5 +349,171 @@ export const MOSTRADOR: Solucion[] = [
       },
     ],
     relacionadas: ["camaras-de-seguridad", "redes-y-wifi", "iluminacion"],
+  },
+  {
+    slug: "hogar-inteligente",
+    nombre: "Hogar inteligente",
+    icono: "hogar",
+    corta: "Luces, enchufes, cámaras y cerraduras que manejás desde el celular.",
+    seo: {
+      titulo: "Domótica y hogar inteligente en Tucumán | Discar",
+      descripcion:
+        "Focos, enchufes, interruptores, cámaras y cerraduras que manejás desde el celular. Te decimos por dónde empezar. Discar, Córdoba 429, Tucumán.",
+    },
+    h1: "Hogar inteligente y domótica en Tucumán",
+    bajada: "Prendé la luz, abrí la puerta y mirá tu casa desde el celular. Podés empezar con un solo equipo.",
+    imagen: { foto: "hogar" },
+    respuesta: {
+      pregunta: "¿Dónde comprar equipos para una casa inteligente en Tucumán?",
+      texto:
+        "En Discar, Córdoba 429, San Miguel de Tucumán. Vendemos focos, interruptores y enchufes inteligentes, y vendemos e instalamos cámaras, alarmas, videoporteros y cerraduras que manejás desde el celular. No hace falta cambiar todo: se empieza con un equipo y se suma de a poco. Escribinos por WhatsApp al 381 593-8628.",
+    },
+    opciones: {
+      titulo: "Qué podés manejar desde el celular",
+      lista: [
+        {
+          titulo: "Las luces",
+          texto: "Focos que cambian de intensidad y de color. Van en el portalámparas que ya tenés.",
+          pagina: "iluminacion",
+        },
+        {
+          titulo: "Los interruptores",
+          texto: "Prendés las luces desde la aplicación o con horario. Hay con sensor, que prenden cuando llegás.",
+        },
+        {
+          titulo: "Los enchufes",
+          texto: "Para la lámpara, el ventilador o la cafetera. Se enchufan y listo, sin obra.",
+        },
+        {
+          titulo: "La puerta",
+          texto: "Abrís con huella, clave o celular, según el modelo. Y le das una clave a quien vos quieras.",
+          pagina: "cerraduras-inteligentes",
+        },
+        {
+          titulo: "Las cámaras y la alarma",
+          texto: "Mirás tu casa desde donde estés y te llega un aviso si pasa algo.",
+          pagina: "camaras-de-seguridad",
+        },
+        {
+          titulo: "El portón",
+          texto: "Un controlador con chip reconoce tu número: llamás y abre.",
+          pagina: "control-de-acceso",
+        },
+      ],
+    },
+    textosEjemplos: {
+      titulo: "Por dónde empezar",
+      bajada: "Elegí una sola cosa que te simplifique el día. Después se suma. Estos son ejemplos para orientarte.",
+      boton: "Consultar",
+      mensaje: "Hola Discar, quiero armar un hogar inteligente. Me interesa",
+      cierre: "Hoy tengo",
+    },
+    ejemplos: [
+      {
+        titulo: "Empezar con poco",
+        icono: "luz",
+        incluye: [
+          "Un foco inteligente en el living",
+          "Un enchufe para la lámpara o el ventilador",
+          "Lo ponés vos, sin obra",
+        ],
+      },
+      {
+        titulo: "Que la casa no parezca vacía",
+        icono: "casa",
+        incluye: [
+          "Luces que se prenden a la hora que elegís",
+          "Una cámara para mirar desde el celular",
+          "Alarma con aviso si alguien entra",
+        ],
+      },
+      {
+        titulo: "Entrar sin llaves",
+        icono: "cerradura",
+        incluye: [
+          "Cerradura con huella o clave",
+          "Videoportero para ver quién toca",
+          "La luz de la entrada con horario",
+        ],
+      },
+    ],
+    antes: {
+      titulo: "Qué mirar antes de comprar",
+      lista: [
+        {
+          titulo: "Que llegue el wifi",
+          texto: "Muchos equipos usan solo la red de 2,4 GHz. Si tu router muestra dos redes, conectalos a esa.",
+          pagina: "redes-y-wifi",
+        },
+        {
+          titulo: "El cable neutro",
+          texto:
+            "Muchos interruptores lo necesitan en la caja de la luz y en las casas viejas puede faltar. Hay modelos que andan sin neutro.",
+        },
+        {
+          titulo: "La llave de la pared",
+          texto: "Un foco inteligente tiene que estar con corriente. Si apagás la llave, el celular no lo encuentra.",
+        },
+        {
+          titulo: "Cuánto consume",
+          texto: "Cada enchufe tiene un máximo. Una estufa pide mucho más que una lámpara: mirá la etiqueta.",
+        },
+        {
+          titulo: "Que usen la misma aplicación",
+          texto: "Así manejás todo junto. Antes de sumar un equipo, decinos cuál usás hoy.",
+        },
+        {
+          titulo: "Quién lo conecta",
+          texto:
+            "Focos y enchufes los ponés vos. Si el interruptor va a los cables de la pared, dejáselo a un electricista.",
+        },
+      ],
+    },
+    marcas: [],
+    preguntas: [
+      {
+        pregunta: "¿Qué es la domótica?",
+        respuesta:
+          "Es manejar cosas de la casa desde el celular, o dejar que se prendan y se apaguen solas. Una casa inteligente es eso mismo: luces, enchufes, cámaras o cerraduras conectados a una aplicación.",
+      },
+      {
+        pregunta: "¿Cuánto cuesta una casa inteligente?",
+        respuesta:
+          "Depende de cuántos equipos quieras. No hace falta comprar todo junto: podés arrancar con un foco o un enchufe y seguir cuando quieras. Contanos qué te gustaría manejar y te pasamos el precio de hoy.",
+      },
+      {
+        pregunta: "¿Necesito una aplicación para cada equipo?",
+        respuesta:
+          "No, si elegís equipos compatibles entre sí. Por ejemplo, muchas marcas funcionan con Smart Life: juntás luces, enchufes, cámaras, cerraduras y alarmas en un solo lugar y compartís el control con tu familia.",
+      },
+      {
+        pregunta: "¿Qué pasa si se corta internet o la luz?",
+        respuesta:
+          "Sin internet no lo manejás a distancia. Los horarios guardados en el equipo siguen andando; los que dependen de la nube, no. Sin luz se apaga lo que no tiene batería, y cuando vuelve conviene revisar los horarios. Una UPS mantiene encendidos el router y las cámaras por un rato.",
+      },
+      {
+        pregunta: "¿Se puede manejar con la voz?",
+        respuesta:
+          "Sí, con los equipos que funcionan con Alexa o con el asistente de Google. No son todos, así que decinos cuál tenés en tu casa y buscamos uno compatible.",
+      },
+      {
+        pregunta: "¿Lo instalan ustedes?",
+        respuesta:
+          "Las cámaras, las alarmas, los videoporteros y las cerraduras, sí. Por los interruptores de luz, consultanos: mandanos una foto de la caja y vemos qué hace falta.",
+      },
+      {
+        pregunta: "¿Puedo manejar el aire acondicionado o las persianas?",
+        respuesta:
+          "Existen equipos para las dos cosas: uno que imita al control remoto del aire y motores para las persianas. Consultanos por tu caso y te decimos qué se puede hacer.",
+      },
+    ],
+    relacionadas: [
+      "cerraduras-inteligentes",
+      "camaras-de-seguridad",
+      "videoporteros",
+      "alarmas",
+      "redes-y-wifi",
+      "iluminacion",
+    ],
   },
 ];

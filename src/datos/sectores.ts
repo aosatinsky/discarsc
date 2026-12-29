@@ -195,6 +195,7 @@ export const SECTORES: Sector[] = [
         {
           titulo: "Hogar inteligente",
           texto: "Luces, enchufes y persianas desde el celular.",
+          pagina: "hogar-inteligente",
         },
       ],
     },

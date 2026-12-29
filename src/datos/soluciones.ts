@@ -461,6 +461,7 @@ export const SOLUCIONES: Solucion[] = [
         {
           titulo: "Celular",
           texto: "Desde la aplicación, según el modelo. Algunas también muestran quién entró.",
+          pagina: "hogar-inteligente",
         },
         {
           titulo: "Llave de respaldo",

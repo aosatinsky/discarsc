@@ -16,6 +16,7 @@ export const FOTOS: Record<string, string> = {
   cerradura: "Una mano apoya el pulgar en una cerradura con huella",
   cortes: "Una computadora sigue encendida con una UPS durante un corte de luz",
   router: "Router wifi en un estante, con el pasillo de la casa detrás",
+  hogar: "Una mano con un celular en un living al anochecer, con las lámparas encendidas",
   mascota: "Un perro echado en un almohadón, con una cámara wifi en el estante de arriba",
 };
 export const EQUIPOS: Record<string, string> = {

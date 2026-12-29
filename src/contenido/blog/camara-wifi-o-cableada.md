@@ -5,7 +5,7 @@ descripcion: "Cuándo alcanza con una cámara wifi y cuándo conviene pasar cabl
 bajada: "Las dos ven bien. La diferencia aparece cuando son varias, están lejos o no pueden fallar."
 fecha: 2026-12-23
 foto: casa
-paginas: [camaras-de-seguridad, casas]
+paginas: [camaras-de-seguridad, casas, hogar-inteligente]
 mensaje: "Hola Discar, no sé si me conviene cámara wifi o cableada. Es para … y quiero cubrir "
 respuesta: "Para un departamento o una casa con una a cuatro cámaras cerca del router, suele alcanzar con wifi. Para un comercio, un edificio, un depósito o más de cuatro cámaras, conviene un sistema cableado con grabador: no depende de la señal y guarda todo en un solo lugar."
 preguntas:
